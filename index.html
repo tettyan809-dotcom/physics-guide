@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高校物理 状況別攻略図鑑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 問題を前にした受験生の横で、図を描きながら教える先生。
+   IDEA: 入試問題の「よく出る状況」を集めた図鑑。1状況＝1枚の大きな図＋見るべき点＋立てる式＋例題。
+   PICTURE: 各状況の力・速度を描き込んだ図。冒頭はその図を並べた状況マップ。
+   COLOUR and TYPE: 方眼紙の白、墨 #10131a、力は赤 #c1121f、速度・加速度は青 #0b4f8a。見出しは明朝、本文ゴシック。
+   LAYOUT: 状況マップ → 分野ごとに状況カード（図が左で大きく、右に考え方）。スマホは図→考え方→例題の順。 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5a6170,#9aa1b0);
+--red:light-dark(#c1121f,#ff6b72);--blue:light-dark(#0b4f8a,#7cb6ee);
+--grid:light-dark(#e8eef5,#1a2029);--card:light-dark(#ffffff,#151a22);--line:light-dark(#d3d9e2,#2c3340);
+--obj:light-dark(#dfe6ee,#2b3442);--gas:light-dark(#e3effa,#16263a);--soft:light-dark(#f3f7fb,#18202b);--rs:light-dark(#fdeeee,#2a1a1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;line-height:1.2;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container[display=true]{margin:.3em 0!important}
+
+/* 図の共通スタイル */
+svg.d{display:block;width:100%;height:auto}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.th{stroke:var(--ink);stroke-width:5;fill:none;stroke-linecap:round}
+.ob{fill:var(--obj);stroke:var(--ink);stroke-width:2}
+.gas{fill:var(--gas)}
+.aux{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.F{stroke:var(--red);stroke-width:3;fill:none;marker-end:url(#aR)}
+.Fc{stroke:var(--red);stroke-width:2;stroke-dasharray:5 3;fill:none;marker-end:url(#aR)}
+.V{stroke:var(--blue);stroke-width:3;fill:none;marker-end:url(#aB)}
+.K{stroke:var(--ink);stroke-width:1.5;fill:none;marker-end:url(#aK);marker-start:url(#aK)}
+text{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;fill:var(--ink)}
+text.v{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:17px}
+.r{fill:var(--red)}.b{fill:var(--blue)}.m{fill:var(--mute)}
+.dot{fill:var(--ink)}
+
+/* hero */
+.hero h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+.hero h1 span{display:block;font-size:.46em;color:var(--mute);font-weight:600;margin-bottom:.5em}
+.lead{font-size:17px;max-width:44em;margin:16px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0 0;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;background:currentColor}
+.legend .lr{color:var(--red)}.legend .lb{color:var(--blue)}.legend .lk::before{background:none;border-top:2px dashed currentColor;height:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
+.chips button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.tile .tp{padding:6px 8px 0;border-bottom:1px solid var(--line);background:var(--card)}
+.tile .tt{padding:8px 12px 10px;line-height:1.4}
+.tile .tt b{display:block;font-size:15px}
+.tile .tt small{color:var(--mute);font-size:13px}
+.tile:hover,.tile:focus-visible{border-color:var(--ink);outline:2px solid var(--ink)}
+.tile .no{color:var(--red);font-weight:700;font-size:13px}
+
+/* 分野見出し */
+.fh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;border-top:2px solid var(--ink);padding-top:22px;margin:24px 0 22px}
+.fh h2{font-size:clamp(30px,4vw,44px)}
+.fh p{margin:0;color:var(--mute)}
+
+/* 状況カード */
+.sit{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,30px);margin-bottom:26px}
+.sh{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.sh .n{flex:none;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--red)}
+.sh h3{font-size:clamp(23px,2.8vw,30px)}
+.cue{margin:6px 0 0;color:var(--mute);font-size:15px}
+.body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.dg{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px}
+.dg figcaption{font-size:14px;color:var(--mute);padding:6px 6px 2px;line-height:1.5}
+.txt h4{margin:0 0 6px;font-size:16px;color:var(--blue)}
+.pt{padding-left:1.3em;margin:0 0 16px}
+.pt li{margin:5px 0}
+.pt b{color:var(--red)}
+.eq{background:var(--rs);border-left:4px solid var(--red);border-radius:4px 10px 10px 4px;padding:4px 14px;margin:0 0 14px}
+.eq mjx-container{color:var(--red)}
+.trap{font-size:15px;margin:0;padding:10px 12px;border:1.5px dashed var(--red);border-radius:10px}
+.trap::before{content:"ひっかけ注意　";font-weight:700;color:var(--red)}
+.ex{margin-top:20px;background:var(--soft);border-radius:12px;padding:14px 18px}
+.ex h4{margin:0 0 4px;font-size:16px}
+.ex>p{margin:0 0 6px}
+details{border-top:1px dashed var(--line);margin-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--red)}
+summary:focus-visible{outline:2px solid var(--blue);border-radius:6px}
+details p{margin:.45em 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
+.hide{display:none!important}
+.grp{font-size:21px;margin:34px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.grp small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;color:var(--mute);font-weight:400}
+footer{border-top:2px solid var(--ink);color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+.note{font-size:15px;color:var(--mute);max-width:44em;margin:8px 0 0}.note b{color:var(--blue)}.dp{color:var(--blue);font-weight:700;margin-left:8px}.deep{margin-top:20px;border:1.5px solid var(--blue);border-radius:12px;background:var(--card);padding:0 clamp(12px,2vw,20px)}.deep>summary{color:var(--blue);font-size:17px;min-height:54px;gap:10px;line-height:1.4;padding:6px 0}.deep>summary::-webkit-details-marker{display:none}.deep>summary::before{content:'＋';display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:var(--bg);font-size:17px;line-height:1}.deep[open]>summary::before{content:'−'}.deep .body{padding:4px 0 18px}.deep .dfigs{display:grid;gap:14px}.deep .txt>p:not(.trap){margin:0 0 12px}.deep .txt h4:not(:first-child){margin-top:16px}@media(max-width:860px){.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .tt small{display:none}.sh{gap:10px}.ex{padding:12px}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--blue)"/></marker>
+<marker id="aK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+</defs></svg>
+
+<header class="band hero"><div class="wrap">
+<h1><span>公式からではなく、問題の「状況」から引く</span>高校物理 状況別攻略図鑑</h1>
+<p class="lead">試験に出る物理の問題の多くは、よく出る52の「状況」の組み合わせです。問題文を読んだら、下の図からいちばん近い状況を選んでください。図のどこを見て、どの式を立てればよいかがわかります。</p>
+<p class="note">電磁気のカードと 07 には、条件が増えたり変わったりしたときの考え方をまとめた<b>「もう一歩」</b>がついています（状況マップの「＋もう一歩」が目印）。</p><p class="legend"><span class="lr">力</span><span class="lb">速度・加速度</span><span class="lk">補助線・分解した成分</span></p>
+<div class="chips" role="group" aria-label="分野で絞り込み">
+<button aria-pressed="true" data-f="all">すべて</button><button aria-pressed="false" data-f="mech">力学</button><button aria-pressed="false" data-f="heat">熱</button><button aria-pressed="false" data-f="wave">波</button><button aria-pressed="false" data-f="elec">電磁気</button><button aria-pressed="false" data-f="atom">原子</button>
+</div>
+<nav class="map" id="map" aria-label="状況マップ"></nav>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+
+<!-- ======================= 力学 ======================= -->
+<div class="fh" data-f="mech"><h2>力学</h2><p>まず図に力をすべて描く。式はそのあと。</p></div>
+
+<h3 class="grp" data-f="mech">力のつりあい<small>静止している → 力の和が 0</small></h3>
+<section class="sit" id="s01" data-f="mech">
+<div class="sh"><span class="n">01</span><div><h3>2本の糸でつるした物体</h3><p class="cue">「鉛直と 30°、45° をなす2本の糸でおもりをつるした」「それぞれの糸の張力」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="2本の糸でつるしたおもり。結び目に働く3つの力と、閉じた力の三角形">
+<line x1="60" y1="30" x2="360" y2="30" class="ln" stroke-width="3"/>
+<path d="M142 30L200 130L300 30M200 130V200" class="ln" stroke-width="1.5" style="stroke:var(--mute)"/>
+<line x1="200" y1="30" x2="200" y2="130" class="aux"/>
+<text x="176" y="66" style="font-size:13px">30°</text><text x="206" y="66" style="font-size:13px">45°</text>
+<rect x="182" y="200" width="36" height="32" rx="3" class="ob"/>
+<line x1="200" y1="130" x2="178" y2="92" class="F"/><text x="172" y="116" class="v r" text-anchor="end">T₁</text>
+<line x1="200" y1="130" x2="222" y2="108" class="F"/><text x="230" y="124" class="v r">T₂</text>
+<line x1="200" y1="130" x2="200" y2="190" class="F"/><text x="208" y="176" class="v r">W</text>
+<circle cx="200" cy="130" r="4" class="dot"/><text x="192" y="146" class="m" text-anchor="end">結び目</text>
+<line x1="320" y1="110" x2="320" y2="206" class="F" style="stroke-width:2.5"/>
+<line x1="320" y1="206" x2="355" y2="171" class="F" style="stroke-width:2.5"/>
+<line x1="355" y1="171" x2="320" y2="110" class="F" style="stroke-width:2.5"/>
+<text x="312" y="164" class="v r" text-anchor="end" style="font-size:15px">W</text><text x="344" y="200" class="v r" style="font-size:15px">T₂</text><text x="346" y="136" class="v r" style="font-size:15px">T₁</text>
+<text x="330" y="238" class="m" text-anchor="middle">力の三角形が閉じる</text><text x="330" y="254" class="m" text-anchor="middle">＝ つりあい</text>
+</svg><figcaption>結び目に働く3つの力（$T_1,T_2,W$）がつりあう。右は3つの矢印をつないだもので、ぐるっと閉じれば合力 0。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>力を考える点を<b>結び目</b>に決める</li>
+<li>各力を<b>水平・鉛直に分解</b>する</li>
+<li>水平方向と鉛直方向のそれぞれで<b>つりあいの式</b></li>
+<li>角度が特別なら、<b>力の三角形</b>を描いて辺の比で解ける</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\text{水平：}T_1\sin30^\circ=T_2\sin45^\circ\qquad\text{鉛直：}T_1\cos30^\circ+T_2\cos45^\circ=W$$</div>
+<p class="trap">糸の角度が「鉛直から」か「水平から」かで sin と cos が入れかわる。図に角度を書きこんでから分解する。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>重さ $10\ \mathrm N$ のおもりを、鉛直と $30^\circ$、$45^\circ$ をなす2本の糸でつるした。それぞれの張力は？</p>
+<details><summary>解答を見る</summary><p>水平：$0.50\,T_1=0.707\,T_2$ → $T_2=0.707\,T_1$</p><p>鉛直：$0.866\,T_1+0.707\times0.707\,T_1=1.366\,T_1=10$ → $T_1\fallingdotseq\mathbf{7.3\ N}$、$T_2\fallingdotseq\mathbf{5.2\ N}$（鉛直に近い糸のほうが張力が大きい）</p></details></div>
+</section>
+
+<section class="sit" id="s02" data-f="mech">
+<div class="sh"><span class="n">02</span><div><h3>壁に立てかけたはしご（剛体のつりあい）</h3><p class="cue">「なめらかな壁とあらい床」「はしごがすべらない角度の条件」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="壁に立てかけたはしごに働く4つの力">
+<line x1="40" y1="220" x2="330" y2="220" class="ln"/>
+<line x1="320" y1="20" x2="320" y2="220" class="ln"/>
+<path d="M320 40l10 -10M320 70l10 -10M320 100l10 -10M320 130l10 -10M320 160l10 -10M320 190l10 -10" class="ln" stroke-width="1"/>
+<line x1="150" y1="220" x2="320" y2="60" class="th"/>
+<path d="M185 220A35 35 0 0 0 175.5 196" class="ln" stroke-width="1.5"/><text x="190" y="212" class="v">θ</text>
+<circle cx="235" cy="140" r="4" class="dot"/><text x="224" y="136" class="m" text-anchor="end">重心（中点）</text>
+<line x1="235" y1="140" x2="235" y2="206" class="F"/><text x="243" y="204" class="v r">mg</text>
+<line x1="150" y1="220" x2="150" y2="146" class="F"/><text x="140" y="168" class="v r" text-anchor="end">N₁</text>
+<line x1="150" y1="234" x2="204" y2="234" class="F"/><text x="212" y="240" class="v r">f</text>
+<line x1="320" y1="60" x2="262" y2="60" class="F"/><text x="276" y="50" class="v r">N₂</text>
+</svg><figcaption>床から $N_1$ と摩擦 $f$、壁から $N_2$（なめらかなので壁に垂直だけ）、重心に $mg$。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>力を4つ描く（壁がなめらかなら壁の摩擦はなし）</li>
+<li><b>水平のつりあい・鉛直のつりあい・モーメントのつりあい</b>の3式</li>
+<li>モーメントの軸は<b>力がたくさん集まる点</b>（床との接点）にとると $N_1,f$ が消える</li>
+<li>すべらない条件：$f\le\mu N_1$</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$f=N_2,\quad N_1=mg,\quad N_2\,l\sin\theta=mg\,\tfrac l2\cos\theta$$</div>
+<p class="trap">モーメントの「うでの長さ」は力の作用線までの<b>垂直距離</b>。$N_2$（水平）のうでは高さ $l\sin\theta$、$mg$（鉛直）のうでは水平距離 $\frac l2\cos\theta$。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>床との静止摩擦係数 $0.50$、壁はなめらか。はしごがすべらないための床との角度 $\theta$ の条件は？</p>
+<details><summary>解答を見る</summary><p>モーメントの式から $N_2=\frac{mg}{2\tan\theta}$。$f=N_2\le0.50\,mg$</p><p>$\frac1{2\tan\theta}\le0.50$ → $\tan\theta\ge1$ → $\mathbf{\theta\ge45^\circ}$</p></details></div>
+</section>
+
+<section class="sit" id="s03" data-f="mech">
+<div class="sh"><span class="n">03</span><div><h3>水中の物体（浮力）</h3><p class="cue">「糸でつるした物体を水中に沈めた」「水に浮かんでいる物体の、水面下の体積」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="水中の物体の上面と下面にかかる水圧の差が浮力になる">
+<rect x="40" y="95" width="230" height="140" class="gas"/>
+<path d="M40 70V235H270V70" class="ln" stroke-width="2.5"/>
+<line x1="40" y1="95" x2="270" y2="95" style="stroke:var(--blue);stroke-width:1.5"/><text x="248" y="88" class="b" text-anchor="end">水面</text>
+<line x1="155" y1="14" x2="155" y2="140" class="ln" stroke-width="1.5" style="stroke:var(--mute)"/>
+<rect x="125" y="140" width="60" height="50" rx="3" class="ob"/>
+<g class="F" style="stroke-width:2"><line x1="135" y1="122" x2="135" y2="137"/><line x1="155" y1="122" x2="155" y2="137"/><line x1="175" y1="122" x2="175" y2="137"/></g>
+<g class="F" style="stroke-width:2.5"><line x1="135" y1="222" x2="135" y2="193"/><line x1="155" y1="222" x2="155" y2="193"/><line x1="175" y1="222" x2="175" y2="193"/></g>
+<g class="F" style="stroke-width:1.5"><line x1="104" y1="165" x2="122" y2="165"/><line x1="206" y1="165" x2="188" y2="165"/></g>
+<text x="194" y="132" class="r">上面：水圧 小</text>
+<text x="190" y="216" class="r" style="font-weight:700">下面：水圧 大</text>
+<text x="300" y="58" class="m">物体だけ</text><text x="300" y="74" class="m">取り出すと</text>
+<circle cx="330" cy="150" r="4" class="dot"/>
+<line x1="322" y1="150" x2="322" y2="104" class="F"/><text x="314" y="116" class="v r" text-anchor="end">T</text>
+<line x1="338" y1="150" x2="338" y2="120" class="F"/><text x="346" y="128" class="v r">F</text>
+<line x1="330" y1="150" x2="330" y2="226" class="F"/><text x="338" y="222" class="v r">mg</text>
+<text x="346" y="146" class="r" style="font-size:12px">浮力</text>
+</svg><figcaption>深いほど水圧が大きいので、下面を押し上げる力が上面を押し下げる力より大きい。その差が浮力 $F$。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>浮力 ＝ 上下面の<b>水圧の差</b> ＝ <b>押しのけた液体の重さ</b></li>
+<li>体積 $V$ は<b>液体の中にある部分だけ</b></li>
+<li>物体に働く力（張力・浮力・重力）で<b>つりあい</b>の式</li>
+<li>浮かんで静止 → 浮力 ＝ 重力</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$F=\rho Vg\qquad T+\rho Vg=mg$$</div>
+<p class="trap">$\rho$ は<b>液体の</b>密度で、物体の密度ではない。物体の密度は重さ $mg$ のほうに入る。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>体積 $1.0\times10^{-4}\ \mathrm{m^3}$、質量 $0.50\ \mathrm{kg}$ の物体を糸でつるし、全体を水（密度 $1.0\times10^3\ \mathrm{kg/m^3}$）に沈めた。浮力と糸の張力は？</p>
+<details><summary>解答を見る</summary><p>浮力 $F=1.0\times10^3\times1.0\times10^{-4}\times9.8=\mathbf{0.98\ N}$</p><p>張力 $T=mg-F=4.9-0.98\fallingdotseq\mathbf{3.9\ N}$（空気中より軽く感じる）</p></details></div>
+</section>
+
+<h3 class="grp" data-f="mech">運動方程式<small>加速している → ma = F</small></h3>
+<section class="sit" id="s04" data-f="mech">
+<div class="sh"><span class="n">04</span><div><h3>斜面の上の物体</h3><p class="cue">「傾き θ のあらい斜面上に物体を置いた」「斜面をすべり下りる」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="斜面上の物体に働く重力、垂直抗力、摩擦力と重力の分解">
+<path d="M40 220H360V60Z" class="ob" style="fill:var(--soft)"/>
+<path d="M90 220A50 50 0 0 0 84.7 197.6" class="ln" stroke-width="1.5"/>
+<text x="96" y="214" class="v">θ</text>
+<g transform="translate(210.8 114.5) rotate(-26.57)"><rect x="-28" y="-18" width="56" height="36" rx="3" class="ob"/></g>
+<line x1="210.8" y1="114.5" x2="178.8" y2="130.5" class="Fc"/>
+<line x1="210.8" y1="114.5" x2="242.8" y2="178.4" class="Fc"/>
+<path d="M178.8 130.5L210.8 194.5L242.8 178.4" class="aux"/>
+<line x1="210.8" y1="114.5" x2="210.8" y2="194.5" class="F"/>
+<line x1="210.8" y1="114.5" x2="178.8" y2="50.6" class="F"/>
+<line x1="210.8" y1="114.5" x2="246.5" y2="96.6" class="F"/>
+<circle cx="210.8" cy="114.5" r="3" class="dot"/>
+<text x="218" y="212" class="v r">mg</text>
+<text x="168" y="44" class="v r">N</text>
+<text x="252" y="92" class="v r">f</text>
+<text x="104" y="132" class="v r" style="font-size:15px">mg sinθ</text>
+<text x="252" y="198" class="v r" style="font-size:15px">mg cosθ</text>
+</svg><figcaption>重力 $mg$ を「斜面に平行」と「斜面に垂直」に分ける（点線）。摩擦 $f$ は、すべろうとする向きの逆。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>軸は<b>斜面に平行・垂直</b>にとる（水平・鉛直にとらない）</li>
+<li>垂直方向は動かない → <b>つりあい</b>で $N$ が決まる</li>
+<li>平行方向に<b>運動方程式</b>を立てる</li>
+<li>静止している？すべっている？で摩擦の式が変わる</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$N=mg\cos\theta\qquad ma=mg\sin\theta-\mu'N$$</div>
+<p class="trap">$N=mg$ ではない。斜面では $N=mg\cos\theta$。すべり出す条件は $\tan\theta\gt\mu$（質量によらない）。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>傾き $30^\circ$、動摩擦係数 $0.20$ の斜面を物体がすべり下りる。加速度の大きさを求めよ。（$g=9.8\ \mathrm{m/s^2}$）</p>
+<details><summary>解答を見る</summary><p>斜面方向：$ma=mg\sin30^\circ-0.20\,mg\cos30^\circ$</p><p>$a=9.8\times(0.50-0.20\times0.866)\fallingdotseq\mathbf{3.2\ m/s^2}$（$m$ は消える）</p></details></div>
+</section>
+
+<section class="sit" id="s05" data-f="mech">
+<div class="sh"><span class="n">05</span><div><h3>糸でつながれた2物体（滑車）</h3><p class="cue">「机の上の物体と、滑車を通してつり下げた物体」「アトウッドの器械」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="机上の物体Aと滑車でつり下げた物体B。張力Tと重力">
+<rect x="20" y="110" width="280" height="14" class="ob" style="fill:var(--soft)"/>
+<line x1="300" y1="124" x2="312" y2="104" class="ln" stroke-width="1.5"/>
+<circle cx="312" cy="104" r="12" class="ob"/>
+<rect x="150" y="74" width="60" height="36" rx="3" class="ob"/>
+<text x="180" y="98" text-anchor="middle" style="font-size:15px;font-weight:700">A</text>
+<path d="M210 92H312M324 104V170" class="ln" stroke-width="1.2" style="stroke:var(--mute)"/>
+<rect x="304" y="170" width="40" height="40" rx="3" class="ob"/>
+<text x="324" y="196" text-anchor="middle" style="font-size:15px;font-weight:700">B</text>
+<line x1="210" y1="92" x2="262" y2="92" class="F"/><text x="232" y="84" class="v r">T</text>
+<line x1="324" y1="170" x2="324" y2="128" class="F"/><text x="314" y="156" class="v r" text-anchor="end">T</text>
+<line x1="324" y1="210" x2="324" y2="252" class="F"/><text x="334" y="246" class="v r">m<tspan dy="4" style="font-size:12px">B</tspan><tspan dy="-4">g</tspan></text>
+<line x1="150" y1="58" x2="196" y2="58" class="V"/><text x="200" y="62" class="v b">a</text>
+<line x1="362" y1="176" x2="362" y2="220" class="V"/><text x="370" y="204" class="v b">a</text>
+<text x="20" y="200" class="m">A の鉛直方向の力は</text><text x="20" y="218" class="m">つりあうので省略</text>
+</svg><figcaption>軽い糸の張力 $T$ は糸のどこでも同じ。A と B の加速度の大きさも同じ $a$。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>糸でつながっている → <b>加速度の大きさが等しい</b></li>
+<li>軽い糸・なめらかな滑車 → <b>張力は1つの $T$</b></li>
+<li>物体ごとに、動く向きを正として運動方程式</li>
+<li>連立して $T$ を消すと $a$ が出る</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\text{A}:\ m_Aa=T\qquad \text{B}:\ m_Ba=m_Bg-T$$</div>
+<p class="trap">B の張力は $m_Bg$ ではない。B は加速しているので $T\lt m_Bg$。2式を足すと $T$ が消えて $(m_A+m_B)a=m_Bg$。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>なめらかな机の上の A（$3.0\ \mathrm{kg}$）と、つり下げた B（$2.0\ \mathrm{kg}$）を糸でつなぐ。加速度と張力を求めよ。</p>
+<details><summary>解答を見る</summary><p>2式を足して $5.0a=2.0\times9.8$ → $a\fallingdotseq\mathbf{3.9\ m/s^2}$</p><p>$T=m_Aa=3.0\times3.92\fallingdotseq\mathbf{12\ N}$（$m_Bg=19.6\ \mathrm N$ より小さい ✓）</p></details></div>
+</section>
+
+<section class="sit" id="s06" data-f="mech">
+<div class="sh"><span class="n">06</span><div><h3>重なった2物体（板の上の物体）</h3><p class="cue">「板の上に物体をのせ、板を力 F で引く」「物体が板の上をすべらないための条件」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="板Bの上の物体A。接触面の摩擦力は逆向きのペア">
+<line x1="20" y1="210" x2="390" y2="210" class="ln"/>
+<rect x="60" y="186" width="280" height="24" rx="3" class="ob"/>
+<rect x="120" y="140" width="60" height="46" rx="3" class="ob"/>
+<text x="150" y="168" text-anchor="middle" style="font-size:15px;font-weight:700">A</text>
+<text x="300" y="203" text-anchor="middle" style="font-size:15px;font-weight:700">B</text>
+<line x1="340" y1="198" x2="388" y2="198" class="F"/><text x="370" y="188" class="v r">F</text>
+<line x1="140" y1="182" x2="198" y2="182" class="F"/><text x="204" y="176" class="v r">f</text><text x="216" y="176" class="r" style="font-size:12px">（A が受ける）</text>
+<line x1="160" y1="196" x2="104" y2="196" class="F"/><text x="96" y="236" class="v r">f</text><text x="108" y="236" class="r" style="font-size:12px">（B が受ける・逆向き）</text>
+<line x1="120" y1="124" x2="166" y2="124" class="V"/><text x="172" y="128" class="v b">a<tspan dy="4" style="font-size:12px">A</tspan></text>
+<line x1="250" y1="160" x2="310" y2="160" class="V"/><text x="316" y="164" class="v b">a<tspan dy="4" style="font-size:12px">B</tspan></text>
+<text x="20" y="40" class="m">床はなめらか、A と B の間に摩擦あり</text>
+</svg><figcaption>A を前へ動かすのは<b>摩擦力だけ</b>。その反作用で B は後ろ向きに $f$ を受ける。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>接触面の摩擦は<b>作用・反作用のペア</b>（逆向き同じ大きさ）</li>
+<li>まず「<b>一緒に動く</b>」と仮定して全体の $a$ を出す</li>
+<li>A に必要な静止摩擦 $m_Aa$ が<b>最大静止摩擦 $\mu m_Ag$ 以下</b>か確かめる</li>
+<li>超えたら「すべる」→ 動摩擦で A・B 別々に運動方程式</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\text{一緒：}(m_A+m_B)a=F,\quad m_Aa\le\mu m_Ag$$</div>
+<p class="trap">摩擦力の向きは「相手に対してすべろうとする向きの逆」。板が先に進むなら、A は板に対して後ろへすべろうとする → A の摩擦は前向き。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>板 B（$3.0\ \mathrm{kg}$）の上に A（$1.0\ \mathrm{kg}$）、間の静止摩擦係数 $0.50$、床はなめらか。A がすべらずに一緒に動くための $F$ の最大値は？</p>
+<details><summary>解答を見る</summary><p>一緒に動くとき $a=\frac F{4.0}$。A に必要な摩擦 $1.0\times a\le0.50\times1.0\times9.8=4.9$ → $a\le4.9\ \mathrm{m/s^2}$</p><p>$F\le4.0\times4.9\fallingdotseq\mathbf{20\ N}$</p></details></div>
+</section>
+
+<section class="sit" id="s07" data-f="mech">
+<div class="sh"><span class="n">07</span><div><h3>加速するエレベーターの中</h3><p class="cue">「上向きに加速するエレベーター内の体重計」「電車内でつり革が傾いた」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="上向きに加速するエレベーター内の物体。中から見ると下向きの慣性力が加わる">
+<line x1="200" y1="0" x2="200" y2="30" class="ln" stroke-width="1.5"/>
+<rect x="110" y="30" width="180" height="200" class="ln" stroke-width="3"/>
+<rect x="160" y="208" width="80" height="12" class="ob"/><text x="246" y="216" class="m">体重計</text>
+<rect x="178" y="160" width="44" height="48" rx="3" class="ob"/>
+<line x1="200" y1="160" x2="200" y2="96" class="F"/><text x="208" y="112" class="v r">N</text>
+<line x1="190" y1="184" x2="190" y2="226" class="F"/><text x="172" y="204" class="v r" text-anchor="end">mg</text>
+<line x1="212" y1="184" x2="212" y2="226" class="Fc"/><text x="300" y="246" class="r">ma（慣性力）</text>
+<line x1="230" y1="222" x2="296" y2="236" style="stroke:var(--red);stroke-width:1"/>
+<line x1="330" y1="170" x2="330" y2="96" class="V"/><text x="340" y="134" class="v b">a</text>
+<text x="14" y="60" class="m">外から見る</text><text x="14" y="78" class="m">→ 加速中</text>
+<text x="300" y="60" class="m">中から見る</text><text x="300" y="78" class="m">→ 静止</text>
+</svg><figcaption>中の人から見ると物体は静止している。加速度と逆向きに慣性力 $ma$（点線）を加えると、つりあいの式で扱える。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>どちらの立場で見るか</b>を決める（外 or 中）</li>
+<li>外から：運動方程式 $ma=N-mg$</li>
+<li>中から：<b>加速度と逆向き</b>に慣性力 $ma$ を加えて<b>つりあい</b></li>
+<li>どちらでも $N=m(g+a)$ ＝ 見かけの重さ</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\text{中から：}N=mg+ma\qquad\text{見かけの重力加速度 } g'=g+a$$</div>
+<p class="trap">外から見るときに慣性力を描かない。慣性力は加速している乗り物の中から見たときだけの力。下向きに加速なら $g'=g-a$、自由落下なら $0$（無重量）。</p>
+</div></div>
+<details class='deep'><summary>もう一歩：慣性力が主役になる場面（傾くつり革・回る円板）</summary><div class='body'><div class='dfigs'><figure class='dg'><svg class='d' viewBox='0 0 400 260' role='img' aria-label='右へ加速する電車の中で、つり革が後ろへ傾く。重力と慣性力の合力が見かけの重力'><rect x='40' y='26' width='320' height='214' rx='6' class='ln' stroke-width='2.5'/><line x1='200' y1='40' x2='200' y2='160' class='aux'/><line x1='200' y1='40' x2='140' y2='144' style='stroke:var(--mute);stroke-width:2.5'/><circle cx='200' cy='40' r='3' class='dot'/><path d='M200 80A40 40 0 0 1 180 74.6' class='ln' stroke-width='1.5'/><text x='207' y='82' class='v' style='font-size:15px'>θ</text><path d='M105.4 144V204H140' class='aux'/><circle cx='140' cy='144' r='9' class='ob'/><line x1='140' y1='144' x2='175' y2='83.4' class='F'/><text x='182' y='108' class='v r'>T</text><line x1='140' y1='144' x2='140' y2='204' class='F'/><text x='148' y='200' class='v r'>mg</text><line x1='140' y1='144' x2='105.4' y2='144' class='Fc'/><text x='100' y='138' class='v r' text-anchor='end'>ma</text><line x1='140' y1='144' x2='105.4' y2='204' class='Fc' style='stroke-width:3'/><text x='98' y='222' class='v r' text-anchor='end'>mg′</text><line x1='236' y1='62' x2='316' y2='62' class='V'/><text x='324' y='66' class='v b'>a</text><text x='236' y='52' class='m'>電車の加速度</text><text x='222' y='122' class='m'>中から見ると静止</text><text x='222' y='140' class='m'>mg′ が新しい“真下”</text><text x='222' y='178' class='r' style='font-weight:700'>tanθ ＝ a / g</text><text x='56' y='236' class='r' style='font-size:12px'>点線：慣性力 ma と、合力 mg′（見かけの重力）</text></svg><figcaption>電車が右へ加速 → 中から見ると、後ろ向きの慣性力 $ma$ が加わる。$mg$ と $ma$ の合力 $mg'$ の向きに糸が張られて止まる。</figcaption></figure><figure class='dg'><svg class='d' viewBox='0 0 400 200' role='img' aria-label='回る円板の上で静止した物体。外から見ると摩擦力が向心力、中から見ると遠心力と摩擦力がつりあう'><circle cx='110' cy='100' r='84' class='gas' style='stroke:var(--ink);stroke-width:2'/><path d='M56.1 23A94 94 0 0 1 163.9 23' class='V'/><text x='170' y='24' class='v b'>ω</text><circle cx='110' cy='100' r='3' class='dot'/><rect x='160' y='88' width='24' height='24' rx='3' class='ob'/><line x1='160' y1='100' x2='126' y2='100' class='F'/><text x='142' y='90' class='v r' text-anchor='middle'>f</text><line x1='184' y1='100' x2='222' y2='100' class='Fc'/><text x='206' y='90' class='v r' text-anchor='middle' style='font-size:15px'>mrω²</text><line x1='110' y1='100' x2='110' y2='150' class='aux'/><line x1='172' y1='112' x2='172' y2='150' class='aux'/><line x1='110' y1='150' x2='172' y2='150' class='K'/><text x='141' y='170' class='v' text-anchor='middle' style='font-size:15px'>r</text><text x='244' y='48' class='m' style='font-size:12.5px'>外から見る</text><text x='244' y='66' style='font-size:12.5px'>f ＝ mrω²（向心力）</text><text x='244' y='96' class='m' style='font-size:12.5px'>中から見る</text><text x='244' y='114' style='font-size:12.5px'>f ＝ mrω²（つりあい）</text><text x='244' y='146' class='r' style='font-size:12.5px;font-weight:700'>すべり出す限界</text><text x='244' y='164' class='r' style='font-size:12.5px'>μmg ＝ mrω²</text></svg><figcaption>円板の上で止まって見える物体。摩擦力 $f$（赤い実線）が中心向きに引き、遠心力（点線）は中から見たときだけの力。</figcaption></figure></div><div class='txt'><h4>慣性力は「見かけの重力」にまとめる</h4><ol class='pt'><li>加速度 $a$ の乗り物の中では、重力 $mg$（下向き）と慣性力 $ma$（加速度と<b>逆向き</b>）の<b>合力</b>を、ひとつの「見かけの重力 $mg'$」と見る</li><li>中で静止して見える物体にとって、<b>$mg'$ の向きが「真下」</b>。つり革や振り子は、その向きに糸を張って止まる</li><li>重力が $g'$ に変わっただけなので、乗り物に固定した斜面の物体・浮力・振り子の周期 $2\pi\sqrt{l/g'}$ も、$g$ を $g'$ に置きかえればよい</li><li>回る台の上で止まって見える物体には、中心から遠ざかる向きの<b>遠心力</b> $mr\omega^2$ を加える</li></ol><div class='eq'>$$\tan\theta=\frac ag\qquad g'=\sqrt{g^2+a^2}\qquad T=mg'$$</div><div class='eq'>$$\text{円板からすべり出す限界：}\ \mu mg=mr\omega^2\ \Rightarrow\ \omega=\sqrt{\frac{\mu g}{r}}$$</div><div class='scroll'><table><thead><tr><th>場面</th><th>外から見る（運動方程式）</th><th>中から見る（慣性力を加える）</th></tr></thead><tbody><tr><td>加速する電車のつり革</td><td>$T\sin\theta=ma,\ T\cos\theta=mg$</td><td>慣性力 $ma$（後ろ向き）でつりあい</td></tr><tr><td>回る円板の上の物体</td><td>$f=mr\omega^2$（向心力）</td><td>遠心力 $mr\omega^2$（外向き）でつりあい</td></tr></tbody></table></div><p class='trap'>外から見るときは慣性力を描かない。慣性力には反作用の相手もいない（「何かが押している」わけではない）。円運動で向心力と遠心力を両方描いて「つりあい」と書くのは、外から見る立場と中から見る立場を混ぜている。</p></div></div></details><div class="ex"><h4>例題</h4><p>質量 $60\ \mathrm{kg}$ の人がエレベーター内で体重計に乗っている。エレベーターが上向きに $2.0\ \mathrm{m/s^2}$ で加速するとき、体重計が人を押す力は？</p>
+<details><summary>解答を見る</summary><p>$N=m(g+a)=60\times(9.8+2.0)=\mathbf{708\ N}$</p><p>体重計の目盛りは $708/9.8\fallingdotseq72$ kg を指す（重く感じる）</p></details></div>
+</section>
+
+<section class="sit" id="s08" data-f="mech">
+<div class="sh"><span class="n">08</span><div><h3>投げ上げた物体（放物運動）</h3><p class="cue">「角度 θ、初速 v₀ で投げた」「最高点の高さ」「水平到達距離」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="放物運動。初速度の水平・鉛直成分と、最高点で鉛直速度が0">
+<line x1="20" y1="210" x2="390" y2="210" class="ln"/>
+<path d="M70 210Q220 -70 370 210" class="aux"/>
+<line x1="70" y1="210" x2="70" y2="113" class="V" style="stroke-dasharray:5 3;stroke-width:2"/>
+<line x1="70" y1="210" x2="121.9" y2="210" class="V" style="stroke-dasharray:5 3;stroke-width:2"/>
+<line x1="70" y1="210" x2="121.9" y2="113" class="V"/>
+<text x="118" y="152" class="v b">v₀</text>
+<text x="62" y="166" class="v b" text-anchor="end" style="font-size:15px">v₀sinθ</text>
+<text x="96" y="232" class="v b" text-anchor="middle" style="font-size:15px">v₀cosθ</text>
+<circle cx="220" cy="70" r="8" class="dot"/>
+<line x1="228" y1="70" x2="284" y2="70" class="V"/><text x="256" y="58" class="v b" text-anchor="middle" style="font-size:15px">v₀cosθ</text>
+<line x1="220" y1="78" x2="220" y2="122" class="F"/><text x="212" y="118" class="v r" text-anchor="end">mg</text>
+<text x="230" y="104" class="b">最高点：鉛直の速さ 0</text>
+<circle cx="370" cy="210" r="5" class="dot"/>
+<text x="220" y="250" class="m" text-anchor="middle">水平方向は等速、鉛直方向は加速度 −g</text>
+</svg><figcaption>重力は鉛直方向だけ。だから<b>水平と鉛直に分けて</b>別々の運動として扱う。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>初速度を<b>水平 $v_0\cos\theta$ と鉛直 $v_0\sin\theta$</b> に分解</li>
+<li>水平：力なし → <b>等速</b></li>
+<li>鉛直：<b>投げ上げ</b>（加速度 $-g$）</li>
+<li>2つをつなぐのは<b>時間 $t$</b>。「いつ」を先に求める</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$x=v_0\cos\theta\,t\qquad y=v_0\sin\theta\,t-\tfrac12gt^2$$</div>
+<p class="trap">最高点の速さは 0 ではない。0 になるのは鉛直成分だけで、水平成分 $v_0\cos\theta$ は残る。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>水平から $30^\circ$ の向きに $19.6\ \mathrm{m/s}$ で投げた。最高点に達する時刻と、地面に落ちるまでの水平距離を求めよ。</p>
+<details><summary>解答を見る</summary><p>鉛直の初速 $19.6\sin30^\circ=9.8$。最高点で $9.8-9.8t=0$ → $t=\mathbf{1.0\ s}$</p><p>落下は対称なので 2.0 s 後。水平距離 $19.6\cos30^\circ\times2.0\fallingdotseq\mathbf{34\ m}$</p></details></div>
+</section>
+
+<h3 class="grp" data-f="mech">エネルギーと運動量<small>前後の状態を比べる</small></h3>
+<section class="sit" id="s09" data-f="mech">
+<div class="sh"><span class="n">09</span><div><h3>あらい面をすべって止まる</h3><p class="cue">「なめらかな面からあらい面に入り、距離 s すべって止まった」「摩擦で失われたエネルギー」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="なめらかな面からあらい面に入った物体が摩擦力を受けて止まる">
+<line x1="20" y1="190" x2="390" y2="190" class="ln"/>
+<rect x="180" y="190" width="210" height="10" style="fill:var(--rs)"/>
+<g style="fill:var(--red)" opacity=".6"><circle cx="190" cy="195" r="1.5"/><circle cx="210" cy="195" r="1.5"/><circle cx="230" cy="195" r="1.5"/><circle cx="250" cy="195" r="1.5"/><circle cx="270" cy="195" r="1.5"/><circle cx="290" cy="195" r="1.5"/><circle cx="310" cy="195" r="1.5"/><circle cx="330" cy="195" r="1.5"/><circle cx="350" cy="195" r="1.5"/><circle cx="370" cy="195" r="1.5"/></g>
+<text x="96" y="214" class="m" text-anchor="middle">なめらか</text><text x="286" y="218" class="r" text-anchor="middle">あらい面（動摩擦係数 μ′）</text>
+<rect x="50" y="150" width="50" height="40" rx="3" class="ob"/>
+<line x1="56" y1="134" x2="116" y2="134" class="V"/><text x="122" y="138" class="v b">v₀</text>
+<rect x="220" y="150" width="50" height="40" rx="3" class="ob"/>
+<line x1="245" y1="150" x2="245" y2="106" class="F"/><text x="253" y="118" class="v r">N</text>
+<line x1="220" y1="186" x2="176" y2="186" class="F"/><text x="170" y="178" class="v r" text-anchor="end" style="font-size:15px">μ′N</text>
+<line x1="258" y1="170" x2="258" y2="186" style="stroke:var(--red);stroke-width:3"/>
+<line x1="275" y1="134" x2="305" y2="134" class="V" style="stroke-width:2"/><text x="311" y="138" class="v b">v</text>
+<rect x="330" y="150" width="50" height="40" rx="3" fill="none" style="stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3"/>
+<text x="355" y="142" class="m" text-anchor="middle">止まる</text>
+<line x1="180" y1="242" x2="330" y2="242" class="K"/><text x="255" y="258" class="v" text-anchor="middle">s</text>
+<path d="M180 230V248M330 230V248" class="ln" stroke-width="1"/>
+<text x="20" y="40" class="m">鉛直方向：N = mg（つりあい）</text>
+</svg><figcaption>摩擦力 $\mu'N$ は運動と逆向きに働き続け、負の仕事をする。その分だけ運動エネルギーが減る。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>摩擦が仕事をする → 力学的エネルギーは<b>保存しない</b></li>
+<li>代わりに<b>「運動エネルギーの変化 ＝ された仕事」</b></li>
+<li>摩擦力の仕事は $-\mu'N\times s$（距離はすべった道のり）</li>
+<li>時間を聞かれなければ、運動方程式よりエネルギーのほうが早い</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$0-\tfrac12mv_0^2=-\mu'mg\,s$$</div>
+<p class="trap">斜面や高さの変化があるときは $\tfrac12mv^2+mgh$ の変化 $=$ 摩擦の仕事、と位置エネルギーも入れる。斜面上では $N=mg\cos\theta$。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>速さ $4.0\ \mathrm{m/s}$ ですべってきた物体が、動摩擦係数 $0.40$ のあらい面に入った。止まるまでの距離は？</p>
+<details><summary>解答を見る</summary><p>$\tfrac12mv_0^2=\mu'mg\,s$ → $s=\frac{v_0^2}{2\mu'g}=\frac{16}{2\times0.40\times9.8}\fallingdotseq\mathbf{2.0\ m}$（質量によらない）</p></details></div>
+</section>
+
+<section class="sit" id="s10" data-f="mech">
+<div class="sh"><span class="n">10</span><div><h3>一直線上の衝突</h3><p class="cue">「なめらかな床の上で A が静止した B に衝突」「反発係数 e」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="衝突前と衝突後の2球の速度">
+<text x="20" y="34" style="font-weight:700">衝突前</text>
+<line x1="20" y1="110" x2="390" y2="110" class="ln"/>
+<circle cx="100" cy="90" r="20" class="ob"/><text x="100" y="95" text-anchor="middle" style="font-weight:700">A</text>
+<line x1="124" y1="90" x2="186" y2="90" class="V"/><text x="150" y="78" class="v b">v<tspan dy="4" style="font-size:12px">A</tspan></text>
+<circle cx="260" cy="90" r="20" class="ob"/><text x="260" y="95" text-anchor="middle" style="font-weight:700">B</text>
+<text x="260" y="56" class="m" text-anchor="middle">静止</text>
+<line x1="320" y1="34" x2="380" y2="34" class="K" style="marker-start:none"/><text x="350" y="26" class="m" text-anchor="middle">正の向き</text>
+<text x="20" y="152" style="font-weight:700">衝突後</text>
+<line x1="20" y1="230" x2="390" y2="230" class="ln"/>
+<circle cx="150" cy="210" r="20" class="ob"/><text x="150" y="215" text-anchor="middle" style="font-weight:700">A</text>
+<line x1="174" y1="210" x2="200" y2="210" class="V"/><text x="186" y="196" class="v b">v<tspan dy="4" style="font-size:12px">A</tspan><tspan dy="-4">′</tspan></text>
+<circle cx="290" cy="210" r="20" class="ob"/><text x="290" y="215" text-anchor="middle" style="font-weight:700">B</text>
+<line x1="314" y1="210" x2="376" y2="210" class="V"/><text x="340" y="196" class="v b">v<tspan dy="4" style="font-size:12px">B</tspan><tspan dy="-4">′</tspan></text>
+</svg><figcaption>未知数は衝突後の2つの速度。だから式も2本（運動量保存と反発係数）必要。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>正の向き</b>を決め、速度はすべて符号つきで書く</li>
+<li>衝突は一瞬 → 外力の力積を無視 → <b>運動量保存</b></li>
+<li>2本目の式は<b>反発係数</b>（はね返りの強さ）</li>
+<li>くっつく（$e=0$）なら衝突後は同じ速度</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$m_Av_A+m_Bv_B=m_Av_A'+m_Bv_B'\qquad v_B'-v_A'=e(v_A-v_B)$$</div>
+<p class="trap">衝突で力学的エネルギーは<b>保存しない</b>（$e=1$ のときだけ保存）。迷ったら運動量保存＋反発係数。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>A（$2.0\ \mathrm{kg}$、$3.0\ \mathrm{m/s}$）が静止した B（$1.0\ \mathrm{kg}$）に衝突。$e=0.50$ のとき衝突後の速度は？</p>
+<details><summary>解答を見る</summary><p>運動量：$2.0\times3.0=2.0v_A'+1.0v_B'$　反発：$v_B'-v_A'=0.50\times3.0=1.5$</p><p>代入して $6.0=3.0v_A'+1.5$ → $v_A'=\mathbf{1.5\ m/s}$、$v_B'=\mathbf{3.0\ m/s}$（どちらも右向き）</p></details></div>
+</section>
+
+<section class="sit" id="s11" data-f="mech">
+<div class="sh"><span class="n">11</span><div><h3>床ではね返るボール</h3><p class="cue">「高さ h から落としたボールが床ではね返った」「はね返り係数 e」「床から受けた力積」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="床ではね返るたびに速さがe倍、高さがe二乗倍になる">
+<line x1="20" y1="220" x2="390" y2="220" class="ln"/>
+<path d="M60 40Q85 40 110 220Q150 44 190 220Q215 134 240 220" class="aux" style="stroke:var(--ink)"/>
+<g class="ob"><circle cx="60" cy="40" r="9"/><circle cx="150" cy="132" r="9"/><circle cx="215" cy="177" r="9"/></g>
+<line x1="96" y1="158" x2="96" y2="210" class="V"/><text x="88" y="190" class="v b" text-anchor="end">v</text>
+<line x1="124" y1="214" x2="124" y2="186" class="V"/><text x="130" y="194" class="v b">ev</text>
+<path d="M60 40H330M150 132H360M215 177H380" class="aux"/>
+<line x1="330" y1="44" x2="330" y2="216" class="K"/><text x="322" y="110" class="v" text-anchor="end">h</text>
+<line x1="360" y1="136" x2="360" y2="216" class="K"/><text x="368" y="160" class="v" style="font-size:15px">e²h</text>
+<line x1="380" y1="181" x2="380" y2="216" class="K"/>
+<text x="270" y="250" class="m" text-anchor="middle">はね返るたびに高さは e² 倍</text>
+</svg><figcaption>床に当たる直前の速さ $v$、直後は $ev$。高さは速さの2乗に比例するので $e^2$ 倍になる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>落下中は<b>エネルギー保存</b>：当たる直前 $v=\sqrt{2gh}$</li>
+<li>床は動かない → はね返った直後の速さは <b>$ev$</b></li>
+<li>高さは $v^2$ に比例 → <b>$e^2h$</b></li>
+<li>床から受けた力積 ＝ 運動量の変化（向きに注意）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$v=\sqrt{2gh}\qquad v'=ev\qquad h'=e^2h$$</div>
+<p class="trap">運動量は保存しない（床から大きな力積を受ける）。力積は「上向きを正」として $mev-(-mv)=m(1+e)v$。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>質量 $0.10\ \mathrm{kg}$ のボールを高さ $2.0\ \mathrm m$ から落とした。$e=0.50$ のとき、はね返る高さと床から受けた力積の大きさは？</p>
+<details><summary>解答を見る</summary><p>高さ $e^2h=0.25\times2.0=\mathbf{0.50\ m}$</p><p>$v=\sqrt{2\times9.8\times2.0}\fallingdotseq6.26\ \mathrm{m/s}$。力積 $=0.10\times(1+0.50)\times6.26\fallingdotseq\mathbf{0.94\ N\cdot s}$（上向き）</p></details></div>
+</section>
+
+<section class="sit" id="s12" data-f="mech">
+<div class="sh"><span class="n">12</span><div><h3>ばねをはさんだ2物体</h3><p class="cue">「ばねのついた B に A が近づく」「ばねが最も縮んだとき」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="ばねが最も縮んだ瞬間、AとBは同じ速度になる">
+<text x="20" y="30" style="font-weight:700">はじめ</text>
+<line x1="20" y1="110" x2="390" y2="110" class="ln"/>
+<rect x="40" y="70" width="70" height="40" rx="3" class="ob"/><text x="75" y="95" text-anchor="middle" style="font-weight:700">A</text>
+<line x1="56" y1="54" x2="126" y2="54" class="V"/><text x="132" y="58" class="v b">v₀</text>
+<path d="M180 90H186L192 80L204 100L216 80L228 100L240 80L246 90H250" class="ln"/>
+<rect x="250" y="70" width="70" height="40" rx="3" class="ob"/><text x="285" y="95" text-anchor="middle" style="font-weight:700">B</text>
+<text x="285" y="56" class="m" text-anchor="middle">静止</text>
+<text x="20" y="150" style="font-weight:700">最も縮んだとき</text>
+<line x1="20" y1="230" x2="390" y2="230" class="ln"/>
+<rect x="120" y="190" width="70" height="40" rx="3" class="ob"/><text x="155" y="215" text-anchor="middle" style="font-weight:700">A</text>
+<path d="M190 210H194L198 200L206 220L214 200L222 220L230 200L236 210H240" class="ln"/>
+<rect x="240" y="190" width="70" height="40" rx="3" class="ob"/><text x="275" y="215" text-anchor="middle" style="font-weight:700">B</text>
+<line x1="134" y1="174" x2="176" y2="174" class="V"/><text x="182" y="178" class="v b">V</text>
+<line x1="254" y1="174" x2="296" y2="174" class="V"/><text x="302" y="178" class="v b">V</text>
+<text x="215" y="252" class="b" text-anchor="middle">A と B の速度が等しい ＝ 相対速度 0</text>
+</svg><figcaption>A が B より速い間はばねが縮み続ける。速度が等しくなった瞬間が最も縮んだとき。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>床がなめらか → 水平方向に外力なし → <b>運動量保存</b></li>
+<li>ばねの力は保存力 → <b>力学的エネルギー保存</b>（運動エネルギー＋ばねのエネルギー）</li>
+<li>「最も縮む」「最も伸びる」＝ <b>2物体の速度が等しい</b></li>
+<li>この3つで、そのときの速度と縮みが出る</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$mv_0=(m+M)V\qquad \tfrac12mv_0^2=\tfrac12(m+M)V^2+\tfrac12kx^2$$</div>
+<p class="trap">「最も縮んだとき B は止まっている」は誤り。2つとも同じ速度 $V$ で動いている。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>A（$1.0\ \mathrm{kg}$）が $4.0\ \mathrm{m/s}$ で、ばね定数 $300\ \mathrm{N/m}$ のばねをつけた静止した B（$3.0\ \mathrm{kg}$）に近づく。ばねの最大の縮みは？</p>
+<details><summary>解答を見る</summary><p>運動量：$1.0\times4.0=4.0V$ → $V=1.0\ \mathrm{m/s}$</p><p>エネルギー：$8.0=\frac12\times4.0\times1.0^2+\frac12\times300x^2$ → $x^2=0.040$ → $x=\mathbf{0.20\ m}$</p></details></div>
+</section>
+
+<section class="sit" id="s13" data-f="mech">
+<div class="sh"><span class="n">13</span><div><h3>動く台の上をすべり降りる物体</h3><p class="cue">「なめらかな床の上に置いた、なめらかな曲面をもつ台」「物体が台の下端に達したときの速さ」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="物体が台をすべり降りると、台は逆向きに動き出す">
+<line x1="20" y1="220" x2="390" y2="220" class="ln"/>
+<path d="M150 220V205H170Q300 205 330 100V220Z" class="ob"/>
+<path d="M110 100H330M110 205H150" class="aux"/>
+<line x1="120" y1="104" x2="120" y2="201" class="K"/><text x="110" y="158" class="v" text-anchor="end">h</text>
+<circle cx="295.3" cy="147.2" r="10" class="ob" style="fill:var(--card)"/>
+<line x1="295.3" y1="147.2" x2="266.9" y2="182.1" class="V"/><text x="258" y="178" class="v b" text-anchor="end">v</text>
+<line x1="303" y1="153.6" x2="326" y2="172.6" class="F"/><text x="306" y="196" class="v r">N</text>
+<line x1="340" y1="160" x2="384" y2="160" class="V"/><text x="368" y="150" class="v b">V</text>
+<text x="20" y="34" class="b" style="font-weight:700">物体が左へ進むと、台は右へ押されて動く</text>
+<text x="20" y="242" class="m">床はなめらか（水平方向に外力なし）</text>
+</svg><figcaption>物体は台から垂直抗力を受け、台はその反作用 $N$ で右下へ押される。床がなめらかなので台は右へ動き出す。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>物体＋台を1つの系に。床がなめらか → <b>水平方向だけ運動量保存</b></li>
+<li>鉛直方向は重力・床の垂直抗力があるので保存しない</li>
+<li>摩擦なし → <b>力学的エネルギー保存</b>（台の運動エネルギーも入れる）</li>
+<li>下端で物体の速度が水平になると、2本の式で $v,V$ が出る</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$0=-mv+MV\qquad mgh=\tfrac12mv^2+\tfrac12MV^2$$</div>
+<p class="trap">台が動くのに物体だけで $mgh=\frac12mv^2$ とすると誤り。台が動く分のエネルギーを忘れない。台が固定なら $v=\sqrt{2gh}$。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>質量 $2.0\ \mathrm{kg}$ の台の、高さ $0.45\ \mathrm m$ の位置から $1.0\ \mathrm{kg}$ の物体を静かにはなした。下端での物体と台の速さは？</p>
+<details><summary>解答を見る</summary><p>運動量：$1.0v=2.0V$ → $v=2V$</p><p>エネルギー：$1.0\times9.8\times0.45=\frac12(1.0)(2V)^2+\frac12(2.0)V^2=3V^2$ → $V\fallingdotseq\mathbf{1.2\ m/s}$、$v\fallingdotseq\mathbf{2.4\ m/s}$（台が固定なら 3.0 m/s）</p></details></div>
+</section>
+
+<h3 class="grp" data-f="mech">円運動・単振動・万有引力<small>中心向きの運動方程式</small></h3>
+<section class="sit" id="s14" data-f="mech">
+<div class="sh"><span class="n">14</span><div><h3>鉛直面内の円運動</h3><p class="cue">「糸につけた小球を鉛直面内で回す」「ループを一周するための条件」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="鉛直面内の円運動。最高点と最下点で働く力">
+<circle cx="200" cy="130" r="90" class="aux"/>
+<circle cx="200" cy="130" r="3" class="dot"/><text x="190" y="140" text-anchor="end" class="m">中心</text>
+<circle cx="200" cy="40" r="10" class="ob"/>
+<line x1="206" y1="50" x2="206" y2="94" class="F"/><text x="214" y="82" class="v r">T</text>
+<line x1="194" y1="50" x2="194" y2="98" class="F"/><text x="186" y="86" class="v r" text-anchor="end">mg</text>
+<line x1="212" y1="40" x2="272" y2="40" class="V"/><text x="278" y="44" class="v b">v<tspan dy="4" style="font-size:12px">上</tspan></text>
+<text x="20" y="24" class="m">最高点：T も mg も中心向き</text>
+<circle cx="200" cy="220" r="10" class="ob"/>
+<line x1="206" y1="210" x2="206" y2="164" class="F"/><text x="214" y="180" class="v r">T</text>
+<line x1="194" y1="230" x2="194" y2="256" class="F"/><text x="186" y="252" class="v r" text-anchor="end">mg</text>
+<line x1="188" y1="220" x2="128" y2="220" class="V"/><text x="120" y="224" class="v b" text-anchor="end">v<tspan dy="4" style="font-size:12px">下</tspan></text>
+<line x1="330" y1="44" x2="330" y2="216" class="K"/><text x="340" y="134" class="v">2r</text>
+</svg><figcaption>速さはエネルギー保存（張力は速度に垂直なので仕事 0）、力は中心方向の運動方程式で。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>速さが変わる円運動 → 速さは<b>エネルギー保存</b>で求める</li>
+<li>各点で<b>中心向きの運動方程式</b> $m\frac{v^2}r=$（中心向きの力の和）</li>
+<li>糸がたるまない ＝ <b>$T\ge0$</b>（面なら $N\ge0$）</li>
+<li>いちばん厳しいのは<b>最高点</b></li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\text{最高点：}m\frac{v_上^2}r=T+mg\qquad \tfrac12mv_下^2=\tfrac12mv_上^2+mg\cdot2r$$</div>
+<p class="trap">「最高点で $v=0$ なら一周できる」は誤り（糸の場合）。$T\ge0$ から $v_上\ge\sqrt{gr}$ が必要。棒なら $v=0$ でもよい。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>長さ $0.40\ \mathrm m$ の糸につけた小球を鉛直面内で一周させたい。最下点で必要な最小の速さは？</p>
+<details><summary>解答を見る</summary><p>最高点で $T\ge0$：$v_上^2\ge gr$。エネルギー保存：$v_下^2=v_上^2+4gr\ge5gr$</p><p>$v_下\ge\sqrt{5\times9.8\times0.40}\fallingdotseq\mathbf{4.4\ m/s}$</p></details></div>
+</section>
+
+<section class="sit" id="s15" data-f="mech">
+<div class="sh"><span class="n">15</span><div><h3>半球面からすべり落ちる物体</h3><p class="cue">「なめらかな半球の頂上から物体がすべり始めた」「物体が面から離れる位置」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="半球面上の物体。重力の中心向き成分から垂直抗力を引いたものが向心力">
+<path d="M50 210A150 150 0 0 1 350 210Z" class="ob" style="fill:var(--soft)"/>
+<line x1="20" y1="210" x2="390" y2="210" class="ln"/>
+<line x1="200" y1="210" x2="200" y2="60" class="aux"/>
+<line x1="200" y1="210" x2="302.9" y2="87.4" class="aux"/>
+<path d="M200 180A30 30 0 0 1 219.3 187" class="ln" stroke-width="1.5"/><text x="205" y="172" class="v" style="font-size:15px">θ</text>
+<text x="236" y="162" class="v" text-anchor="end" style="font-size:15px">R</text>
+<circle cx="200" cy="210" r="3" class="dot"/><text x="200" y="230" class="m" text-anchor="middle">中心 O</text>
+<line x1="302.9" y1="87.4" x2="268.4" y2="128.5" class="Fc"/><text x="262" y="142" class="v r" text-anchor="end" style="font-size:15px">mg cosθ</text>
+<line x1="302.9" y1="87.4" x2="302.9" y2="157.4" class="F"/><text x="310" y="152" class="v r">mg</text>
+<line x1="302.9" y1="87.4" x2="328.6" y2="56.8" class="F"/><text x="334" y="56" class="v r">N</text>
+<line x1="311" y1="80" x2="345.5" y2="109" class="V"/><text x="350" y="112" class="v b">v</text>
+<circle cx="302.9" cy="87.4" r="10" class="ob" style="fill:var(--card)"/>
+<text x="20" y="34" class="m">中心向きの力 ＝ mg cosθ − N</text>
+</svg><figcaption>面の上にいる間は半径 $R$ の円運動。中心向きの力は「重力の中心向き成分 $mg\cos\theta$ − 垂直抗力 $N$」。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>面の上では<b>円運動</b> → 中心向きの運動方程式</li>
+<li>速さは<b>エネルギー保存</b>（垂直抗力は仕事 0）</li>
+<li>面から離れる瞬間 ＝ <b>$N=0$</b></li>
+<li>2式から $\cos\theta=\frac23$（質量・半径によらない）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$m\frac{v^2}R=mg\cos\theta-N\qquad \tfrac12mv^2=mgR(1-\cos\theta)$$</div>
+<p class="trap">「中心向き」は物体から O に向かう向き。垂直抗力 $N$ は外向きなので<b>マイナス</b>。「鉛直面内の円運動」の外側版と考えるとよい。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>半径 $0.60\ \mathrm m$ のなめらかな半球の頂上から物体がすべり始めた。面から離れるときの、床からの高さと速さは？</p>
+<details><summary>解答を見る</summary><p>$N=0$ を代入して2式から $\cos\theta=\frac23$。高さ $R\cos\theta=\mathbf{0.40\ m}$</p><p>$v^2=2gR(1-\cos\theta)=2\times9.8\times0.60\times\frac13=3.92$ → $v\fallingdotseq\mathbf{2.0\ m/s}$</p></details></div>
+</section>
+
+<section class="sit" id="s16" data-f="mech">
+<div class="sh"><span class="n">16</span><div><h3>円錐振り子・水平面内の円運動</h3><p class="cue">「糸が鉛直と θ をなして水平面内を回る」「回転台の上の物体」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="円錐振り子。張力の鉛直成分が重力とつりあい、水平成分が向心力">
+<line x1="160" y1="30" x2="240" y2="30" class="ln" stroke-width="3"/>
+<ellipse cx="200" cy="170" rx="90" ry="22" class="aux"/>
+<line x1="200" y1="30" x2="200" y2="170" class="aux"/>
+<line x1="200" y1="30" x2="290" y2="170" class="ln" stroke-width="1.5"/>
+<path d="M200 65A35 35 0 0 0 219 59.5" class="ln" stroke-width="1.5"/><text x="206" y="86" class="v">θ</text>
+<text x="222" y="56" class="v" style="font-size:15px">l</text>
+<line x1="200" y1="170" x2="241" y2="170" style="stroke:var(--ink);stroke-width:1.5"/>
+<text x="216" y="164" class="v">r</text>
+<line x1="290" y1="170" x2="290" y2="94" class="Fc"/>
+<line x1="290" y1="170" x2="241.2" y2="170" class="Fc"/>
+<line x1="290" y1="170" x2="241.2" y2="94.1" class="F"/>
+<line x1="290" y1="170" x2="290" y2="246" class="F"/>
+<circle cx="290" cy="170" r="9" class="ob"/>
+<text x="254" y="148" class="v r" text-anchor="end">T</text>
+<text x="298" y="124" class="v r" style="font-size:15px">T cosθ</text>
+<text x="258" y="210" class="v r" style="font-size:15px">T sinθ</text>
+<text x="300" y="242" class="v r">mg</text>
+</svg><figcaption>張力を<b>鉛直と水平</b>に分ける。鉛直はつりあい、水平成分が円運動の中心向きの力になる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>高さは変わらない → <b>鉛直方向はつりあい</b></li>
+<li><b>水平方向が円運動</b>（中心は円の中心で、糸の支点ではない）</li>
+<li>半径は $r=l\sin\theta$</li>
+<li>回転台なら、中心向きの力は<b>静止摩擦力</b></li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$T\cos\theta=mg\qquad mr\omega^2=T\sin\theta$$</div>
+<p class="trap">「遠心力」と「向心力」を両方描かない。地上から見るなら向心力だけ、一緒に回る立場なら遠心力を入れてつりあい——どちらか一方。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>長さ $0.50\ \mathrm m$ の円錐振り子が、糸と鉛直のなす角 $60^\circ$ で回っている。周期と、張力が重力の何倍かを求めよ。</p>
+<details><summary>解答を見る</summary><p>2式を割ると $\omega^2=\frac{g}{l\cos\theta}$。周期 $T=2\pi\sqrt{\frac{l\cos\theta}g}=2\pi\sqrt{\frac{0.25}{9.8}}\fallingdotseq\mathbf{1.0\ s}$</p><p>張力 $=\frac{mg}{\cos60^\circ}=\mathbf{2}$ 倍</p></details></div>
+</section>
+
+<section class="sit" id="s17" data-f="mech">
+<div class="sh"><span class="n">17</span><div><h3>鉛直につるしたばね振り子</h3><p class="cue">「自然長の位置で静かにはなした」「振動の中心」「最大の速さ」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="鉛直ばね振り子。自然長、つりあいの位置（振動の中心）、最下点">
+<line x1="100" y1="16" x2="200" y2="16" class="ln" stroke-width="3"/>
+<path d="M150 16V30L130 36L170 46L130 56L170 66L130 76L170 86L130 96L170 106L130 116L170 126L150 132V140" class="ln"/>
+<rect x="128" y="140" width="44" height="30" rx="4" class="ob"/>
+<line x1="40" y1="100" x2="210" y2="100" class="aux"/>
+<line x1="40" y1="155" x2="210" y2="155" class="aux" style="stroke:var(--red)"/>
+<line x1="40" y1="210" x2="210" y2="210" class="aux"/>
+<line x1="70" y1="104" x2="70" y2="151" class="K"/><line x1="70" y1="159" x2="70" y2="206" class="K"/>
+<text x="56" y="134" class="v" text-anchor="end">A</text><text x="56" y="189" class="v" text-anchor="end">A</text>
+<text x="218" y="104" class="m">自然長（上の端・速さ 0）</text>
+<text x="218" y="152" class="r" style="font-weight:700">つりあいの位置</text>
+<text x="218" y="168" class="r">＝ 振動の中心（速さ最大）</text>
+<text x="218" y="214" class="m">最下点（下の端・速さ 0）</text>
+<line x1="192" y1="102" x2="192" y2="153" class="K" style="stroke:var(--red)"/><text x="198" y="134" class="v r" style="font-size:15px">d</text>
+</svg><figcaption>おもりの中心の位置で表した。自然長から $d=\frac{mg}k$ 下が振動の中心。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>振動の中心 ＝ 力のつりあいの位置</b>（自然長の位置ではない）</li>
+<li>そこから $x$ ずれると合力 $-kx$ → 重力は中心をずらすだけで<b>周期は同じ</b></li>
+<li>静かにはなした位置が<b>端</b>。端〜中心が振幅</li>
+<li>中心で速さ最大 $A\omega$、端で加速度最大 $A\omega^2$</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$kd=mg\qquad T=2\pi\sqrt{\frac mk}\qquad v_{\max}=A\omega$$</div>
+<p class="trap">下向きを正にして、つりあいから $x$ ずらすと $mg-k(d+x)=-kx$。$mg$ と $kd$ が打ち消すので、重力があっても式は水平ばねと同じ。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>ばね定数 $20\ \mathrm{N/m}$ のばねに $0.50\ \mathrm{kg}$ のおもりをつけ、自然長の位置で静かにはなした。振幅・周期・最大の速さは？</p>
+<details><summary>解答を見る</summary><p>中心：$d=\frac{0.50\times9.8}{20}\fallingdotseq0.25\ \mathrm m$。自然長が端なので<b>振幅 0.25 m</b></p><p>周期 $2\pi\sqrt{0.50/20}\fallingdotseq\mathbf{0.99\ s}$。$\omega=\sqrt{40}\fallingdotseq6.3$ より $v_{\max}=0.245\times6.32\fallingdotseq\mathbf{1.5\ m/s}$</p></details></div>
+</section>
+
+<section class="sit" id="s18" data-f="mech">
+<div class="sh"><span class="n">18</span><div><h3>人工衛星（万有引力と円軌道）</h3><p class="cue">「地表から高さ h の円軌道を回る人工衛星」「第一宇宙速度」「楕円軌道の近地点と遠地点」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="円軌道の人工衛星と、楕円軌道の近地点・遠地点">
+<circle cx="130" cy="150" r="110" class="aux"/>
+<circle cx="130" cy="150" r="60" style="fill:var(--gas);stroke:var(--blue);stroke-width:2"/>
+<text x="130" y="148" class="b" text-anchor="middle" style="font-weight:700">地球</text><text x="130" y="166" class="b" text-anchor="middle">質量 M</text>
+<line x1="130" y1="150" x2="225.3" y2="95" style="stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3"/>
+<line x1="225.3" y1="95" x2="186.3" y2="117.5" class="F"/>
+<line x1="225.3" y1="95" x2="202.8" y2="56" class="V"/><text x="196" y="52" class="v b" text-anchor="end">v</text>
+<rect x="219" y="89" width="12" height="12" class="ob"/>
+<text x="150" y="64" class="r" text-anchor="middle" style="font-weight:700">万有引力</text><text x="150" y="82" class="v r" text-anchor="middle" style="font-size:15px">GMm/r²</text>
+<text x="18" y="30" class="m">円軌道（半径 r）</text>
+<ellipse cx="345" cy="165" rx="45" ry="30" class="aux"/>
+<circle cx="311.5" cy="165" r="6" style="fill:var(--blue)"/>
+<line x1="300" y1="165" x2="300" y2="205" class="V"/><line x1="390" y1="165" x2="390" y2="146" class="V"/>
+<circle cx="300" cy="165" r="4" class="dot"/><circle cx="390" cy="165" r="4" class="dot"/>
+<text x="300" y="224" class="b" text-anchor="middle">近地点：速い</text>
+<text x="396" y="126" class="b" text-anchor="end">遠地点：遅い</text>
+<text x="345" y="250" class="m" text-anchor="middle">楕円軌道</text>
+</svg><figcaption>左：円軌道では万有引力がそのまま向心力。右：楕円軌道では地球に近いほど速い（面積速度一定）。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>円軌道：<b>万有引力 ＝ 向心力</b></li>
+<li>$GM$ がわからないときは地表の式 <b>$GM=gR^2$</b> に置きかえる</li>
+<li>楕円軌道：近地点と遠地点で<b>面積速度一定</b> $r_1v_1=r_2v_2$ ＋ <b>エネルギー保存</b></li>
+<li>位置エネルギーは $-\frac{GMm}r$（無限遠が 0）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$m\frac{v^2}r=\frac{GMm}{r^2}\qquad \tfrac12mv_1^2-\frac{GMm}{r_1}=\tfrac12mv_2^2-\frac{GMm}{r_2}$$</div>
+<p class="trap">地上での位置エネルギー $mgh$ は使えない（高さで重力が変わる）。衛星の問題では必ず $-\frac{GMm}r$ を使う。軌道半径 $r$ は地球の中心から測る（$R+h$）。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>地表すれすれの円軌道を回る衛星の速さ（第一宇宙速度）と周期は？ 地球の半径 $6.4\times10^6\ \mathrm m$。</p>
+<details><summary>解答を見る</summary><p>$m\frac{v^2}R=mg$ → $v=\sqrt{gR}=\sqrt{9.8\times6.4\times10^6}\fallingdotseq\mathbf{7.9\times10^3\ m/s}$</p><p>周期 $\frac{2\pi R}v=\frac{2\pi\times6.4\times10^6}{7.92\times10^3}\fallingdotseq5.1\times10^3\ \mathrm s$（約 $\mathbf{85}$ 分）</p></details></div>
+</section>
+
+<!-- ======================= 熱 ======================= -->
+<div class="fh" data-f="heat"><h2>熱</h2><p>気体の問題は「ピストンのつりあい」と「p-V グラフ」がほぼすべて。</p></div>
+
+<h3 class="grp" data-f="heat">熱と温度<small>失った熱 ＝ 得た熱</small></h3>
+<section class="sit" id="s19" data-f="heat">
+<div class="sh"><span class="n">19</span><div><h3>熱い物体を水に入れる（熱量の保存）</h3><p class="cue">「80℃ の金属球を 20℃ の水に入れた」「全体が何℃になるか」「金属の比熱を求めよ」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="熱い金属から水へ熱が移り、最後に同じ温度になる">
+<rect x="40" y="130" width="130" height="90" class="gas"/>
+<path d="M40 100V220H170V100" class="ln" stroke-width="2.5"/>
+<rect x="80" y="168" width="45" height="37" rx="4" class="ob" style="fill:var(--rs)"/>
+<rect x="148" y="106" width="6" height="100" rx="3" fill="none" style="stroke:var(--ink);stroke-width:1.5"/><circle cx="151" cy="210" r="6" style="fill:var(--red)"/>
+<g class="F" style="stroke-width:2"><line x1="127" y1="186" x2="141" y2="186"/><line x1="102" y1="166" x2="102" y2="148"/><line x1="78" y1="186" x2="62" y2="186"/></g>
+<text x="40" y="84" class="r" style="font-weight:700">金属（高温）→ 熱を失う</text>
+<text x="48" y="148" class="b" style="font-size:12px">水（低温）</text>
+<text x="105" y="240" class="b" text-anchor="middle">水 → 熱を得る</text>
+<line x1="220" y1="220" x2="392" y2="220" class="ln" style="marker-end:url(#aK)"/>
+<line x1="220" y1="220" x2="220" y2="30" class="ln" style="marker-end:url(#aK)"/>
+<text x="214" y="40" text-anchor="end" style="font-size:12px">温度</text><text x="392" y="238" text-anchor="end" style="font-size:12px">時間</text>
+<line x1="220" y1="140" x2="390" y2="140" class="aux"/>
+<path d="M222 60C260 120 300 138 390 140" fill="none" style="stroke:var(--red);stroke-width:3"/>
+<path d="M222 200C255 160 300 142 390 140" fill="none" style="stroke:var(--blue);stroke-width:3"/>
+<text x="230" y="56" class="r" style="font-size:12px">金属</text><text x="236" y="212" class="b" style="font-size:12px">水</text>
+<text x="388" y="162" class="m" text-anchor="end" style="font-size:12px">最終温度 t（共通）</text>
+</svg><figcaption>熱は高温の金属から低温の水へ移り、同じ温度になったところで止まる。外に逃げなければ、失った熱 ＝ 得た熱。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>最後は全体が<b>同じ温度 $t$</b>（これを未知数にする）</li>
+<li><b>高温側が失った熱 ＝ 低温側が得た熱</b>（熱量の保存）</li>
+<li>どちらも $Q=mc\Delta T$。$\Delta T$ は必ず「高い − 低い」で正にする</li>
+<li>容器（熱量計）も温まるなら、その熱容量 $C\Delta T$ も得た側に入れる</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$m_1c_1(T_1-t)=m_2c_2(t-T_2)$$</div>
+<p class="trap">「金属の温度変化 ＝ 水の温度変化」ではない。等しいのは<b>熱量</b>。比熱の大きい水は温度が変わりにくい。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>$80\ ^\circ\mathrm C$ の金属 $200\ \mathrm g$（比熱 $0.45\ \mathrm{J/(g\cdot K)}$）を、$20\ ^\circ\mathrm C$ の水 $100\ \mathrm g$（比熱 $4.2\ \mathrm{J/(g\cdot K)}$）に入れた。全体の温度は？（容器と外への熱は無視）</p>
+<details><summary>解答を見る</summary><p>$200\times0.45\times(80-t)=100\times4.2\times(t-20)$ → $90(80-t)=420(t-20)$</p><p>$510t=15600$ → $t\fallingdotseq\mathbf{31\ ^\circ C}$（水の温度は 11 K しか上がらない）</p></details></div>
+</section>
+
+<h3 class="grp" data-f="heat">気体の状態変化<small>何が一定かを見る</small></h3>
+<section class="sit" id="s20" data-f="heat">
+<div class="sh"><span class="n">20</span><div><h3>ピストンつきシリンダー</h3><p class="cue">「なめらかに動くピストンで気体を閉じこめ、ゆっくり加熱した」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="ピストンに働く大気圧による力、重力、気体の圧力による力">
+<rect x="140" y="126" width="120" height="104" class="gas"/>
+<path d="M140 40V230H260V40" class="ln" stroke-width="3"/>
+<rect x="140" y="110" width="120" height="16" class="ob"/>
+<g class="dot"><circle cx="160" cy="150" r="3"/><circle cx="235" cy="150" r="3"/><circle cx="170" cy="190" r="3"/><circle cx="240" cy="185" r="3"/><circle cx="245" cy="215" r="3"/><circle cx="155" cy="215" r="3"/><circle cx="225" cy="212" r="3"/><circle cx="182" cy="140" r="3"/></g>
+<line x1="175" y1="56" x2="175" y2="106" class="F"/><text x="167" y="80" class="v r" text-anchor="end">p₀S</text>
+<line x1="225" y1="62" x2="225" y2="106" class="F"/><text x="233" y="86" class="v r">mg</text>
+<line x1="200" y1="200" x2="200" y2="130" class="F"/><text x="208" y="172" class="v r">pS</text>
+<line x1="200" y1="258" x2="200" y2="236" class="V"/><text x="210" y="254" class="v b">Q</text><text x="226" y="254" class="b">加熱</text>
+<text x="268" y="114" class="m">ピストン</text><text x="268" y="130" class="m">質量 m・断面積 S</text>
+<text x="268" y="180" class="b">気体（圧力 p）</text>
+<text x="30" y="40" class="m">大気圧 p₀</text>
+</svg><figcaption>ピストンのつりあいで気体の圧力が決まる。ピストンが自由に動く限り、圧力は一定（定圧変化）。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>ピストンのつりあい</b>から圧力 $p$ を出す</li>
+<li>ピストンが動く → <b>定圧</b>、固定 → <b>定積</b>、熱を通さない容器 → <b>断熱</b></li>
+<li>状態方程式 $pV=nRT$ で体積・温度を追う</li>
+<li>熱力学第一法則で $Q$・$W$・$\Delta U$ を整理</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$pS=p_0S+mg\qquad \Delta U=Q-p\Delta V\qquad \Delta U=\tfrac32nR\Delta T$$</div>
+<p class="trap">定圧で加えた熱は全部が温度上昇に使われるのではない。一部は膨張の仕事 $p\Delta V$ に使われる（単原子分子なら $Q=\frac52nR\Delta T$）。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>単原子分子理想気体 $1.0\ \mathrm{mol}$ を、ピストンが自由に動く状態で $300\ \mathrm K$ から $400\ \mathrm K$ まで加熱した。気体がした仕事・内部エネルギーの変化・吸収した熱を求めよ（$R=8.31$）。</p>
+<details><summary>解答を見る</summary><p>定圧なので $W=p\Delta V=nR\Delta T=8.31\times100\fallingdotseq\mathbf{831\ J}$</p><p>$\Delta U=\frac32\times831\fallingdotseq\mathbf{1.25\times10^3\ J}$、$Q=\Delta U+W\fallingdotseq\mathbf{2.08\times10^3\ J}$</p></details></div>
+</section>
+
+<section class="sit" id="s21" data-f="heat">
+<div class="sh"><span class="n">21</span><div><h3>2つの容器をコックでつなぐ</h3><p class="cue">「容器 A と B を細い管でつなぎ、コックを開いた」「開いたあとの圧力」「真空の容器へ広がった気体の温度」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="気体の入った2つの容器をコックでつなぐ">
+<rect x="50" y="80" width="120" height="110" class="gas"/><rect x="230" y="80" width="120" height="110" class="gas" style="opacity:.55"/>
+<rect x="50" y="80" width="120" height="110" class="ln" stroke-width="2.5"/><rect x="230" y="80" width="120" height="110" class="ln" stroke-width="2.5"/>
+<path d="M170 128H230M170 142H230" class="ln" stroke-width="2"/>
+<circle cx="200" cy="135" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><line x1="200" y1="125" x2="200" y2="145" class="ln" stroke-width="3"/>
+<text x="200" y="114" class="m" text-anchor="middle">コック</text>
+<g class="dot"><circle cx="70" cy="100" r="3"/><circle cx="105" cy="110" r="3"/><circle cx="145" cy="98" r="3"/><circle cx="80" cy="140" r="3"/><circle cx="125" cy="135" r="3"/><circle cx="155" cy="160" r="3"/><circle cx="70" cy="175" r="3"/><circle cx="110" cy="172" r="3"/><circle cx="140" cy="125" r="3"/></g>
+<g class="dot"><circle cx="260" cy="110" r="3"/><circle cx="320" cy="140" r="3"/><circle cx="270" cy="170" r="3"/></g>
+<text x="110" y="70" text-anchor="middle" style="font-weight:700">A：p₁・V₁</text><text x="290" y="70" text-anchor="middle" style="font-weight:700">B：p₂・V₂</text>
+<text x="200" y="222" class="r" text-anchor="middle" style="font-weight:700">開いたあと：圧力 p が共通、物質量の合計は保存</text>
+<text x="200" y="244" class="m" text-anchor="middle">温度が同じなら p₁V₁ + p₂V₂ = p(V₁ + V₂)</text>
+</svg><figcaption>コックを開くと気体が行き来し、両方の圧力がそろう。気体は外に出ないので、物質量（分子の数）の合計は変わらない。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>保存するのは<b>物質量の合計</b> $n_A+n_B$（$n=\frac{pV}{RT}$）</li>
+<li>開いたあとは<b>圧力（と温度）が共通</b></li>
+<li>温度が同じなら $T$ が消えて $p_1V_1+p_2V_2=p(V_1+V_2)$</li>
+<li><b>断熱容器</b>なら、熱も仕事も出入りしない → <b>内部エネルギーの合計が保存</b></li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\frac{p_1V_1}{RT_1}+\frac{p_2V_2}{RT_2}=\frac{p(V_1+V_2)}{RT}$$</div>
+<p class="trap">真空へ広がる（自由膨張）とき、気体は何も押さないので仕事 0。断熱なら $Q=0$ なので $\Delta U=0$ → <b>温度は変わらない</b>（下がらない）。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>容器 A（$2.0\ \mathrm L$、$3.0\times10^5\ \mathrm{Pa}$）と B（$3.0\ \mathrm L$、$1.0\times10^5\ \mathrm{Pa}$）に同じ温度の気体が入っている。温度を一定に保ってコックを開いたときの圧力は？</p>
+<details><summary>解答を見る</summary><p>$3.0\times10^5\times2.0+1.0\times10^5\times3.0=p\times5.0$</p><p>$p=\frac{9.0\times10^5}{5.0}=\mathbf{1.8\times10^5\ Pa}$</p></details></div>
+</section>
+
+<section class="sit" id="s22" data-f="heat">
+<div class="sh"><span class="n">22</span><div><h3>等温変化と断熱変化（p-V グラフの比較）</h3><p class="cue">「断熱材で囲んだシリンダーで急に膨張させた」「等温変化と断熱変化で温度・圧力を比べる」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="同じ点から膨張させたときの等温曲線と断熱曲線。断熱のほうが急に下がる">
+<line x1="60" y1="220" x2="390" y2="220" class="ln" style="marker-end:url(#aK)"/>
+<line x1="60" y1="220" x2="60" y2="24" class="ln" style="marker-end:url(#aK)"/>
+<text x="388" y="240" class="v" text-anchor="end">V</text><text x="48" y="34" class="v" text-anchor="end">p</text>
+<path d="M110.0 60.0 L115.0 74.5 L120.0 86.7 L125.0 96.9 L130.0 105.7 L135.0 113.3 L140.0 120.0 L145.0 125.9 L150.0 131.1 L155.0 135.8 L160.0 140.0 L165.0 143.8 L170.0 147.3 L175.0 150.4 L180.0 153.3 L185.0 156.0 L190.0 158.5 L195.0 160.7 L200.0 162.9 L205.0 164.8 L210.0 166.7 L215.0 168.4 L220.0 170.0 L225.0 171.5 L230.0 172.9 L235.0 174.3 L240.0 175.6 L245.0 176.8 L250.0 177.9 L255.0 179.0 L260.0 180.0 L265.0 181.0 L270.0 181.9 L275.0 182.8 L280.0 183.6 L285.0 184.4 L290.0 185.2 L295.0 186.0 L300.0 186.7 L305.0 187.3 L310.0 188.0 L315.0 188.6 L320.0 189.2 L325.0 189.8 L330.0 190.4 L335.0 190.9 L340.0 191.4 L345.0 191.9 L350.0 192.4 L355.0 192.9 L360.0 193.3" fill="none" style="stroke:var(--blue);stroke-width:3"/>
+<path d="M110.0 60.0 L115.0 83.5 L120.0 101.9 L125.0 116.7 L130.0 128.7 L135.0 138.6 L140.0 146.9 L145.0 153.9 L150.0 159.9 L155.0 165.1 L160.0 169.6 L165.0 173.5 L170.0 177.0 L175.0 180.1 L180.0 182.8 L185.0 185.3 L190.0 187.5 L195.0 189.4 L200.0 191.2 L205.0 192.9 L210.0 194.4 L215.0 195.7 L220.0 197.0 L225.0 198.1 L230.0 199.2 L235.0 200.2 L240.0 201.1 L245.0 201.9 L250.0 202.7 L255.0 203.4 L260.0 204.1 L265.0 204.8 L270.0 205.4 L275.0 205.9 L280.0 206.5 L285.0 207.0 L290.0 207.4 L295.0 207.9 L300.0 208.3 L305.0 208.7 L310.0 209.1 L315.0 209.4 L320.0 209.7 L325.0 210.1 L330.0 210.4 L335.0 210.7 L340.0 210.9 L345.0 211.2 L350.0 211.5 L355.0 211.7 L360.0 211.9" fill="none" style="stroke:var(--red);stroke-width:3"/>
+<circle cx="110" cy="60" r="5" class="dot"/><text x="118" y="54" class="v">A</text>
+<line x1="310" y1="188" x2="310" y2="220" class="aux"/>
+<line x1="318" y1="190" x2="318" y2="207" class="K" style="stroke:var(--mute)"/>
+<text x="326" y="203" class="m" style="font-size:12px">差</text>
+<line x1="230" y1="48" x2="256" y2="48" style="stroke:var(--blue);stroke-width:3"/><text x="262" y="52" class="b">等温（温度一定）</text>
+<line x1="230" y1="72" x2="256" y2="72" style="stroke:var(--red);stroke-width:3"/><text x="262" y="76" class="r">断熱（熱の出入り 0）</text>
+<text x="230" y="104" class="m" style="font-size:12px">断熱膨張では温度が下がるぶん</text><text x="230" y="120" class="m" style="font-size:12px">圧力が低くなる → 曲線が急</text>
+</svg><figcaption>同じ状態 A から同じ体積まで膨張させると、断熱のほうが圧力が低い。外から熱をもらえず、仕事をした分だけ内部エネルギー（温度）が下がるから。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>等温</b>：$\Delta U=0$ → 吸収した熱がすべて仕事になる（$Q=W_{\text{した}}$）</li>
+<li><b>断熱</b>：$Q=0$ → $\Delta U=-W_{\text{した}}$。膨張で<b>温度が下がり</b>、圧縮で<b>上がる</b></li>
+<li>断熱変化は $pV^\gamma$ 一定（単原子分子 $\gamma=\frac53$）で、等温曲線より急</li>
+<li>「急に」「断熱材で囲む」は断熱、「ゆっくり」「温度を一定に保つ」は等温の合図</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\text{等温：}pV=\text{一定}\qquad\text{断熱：}pV^\gamma=\text{一定},\ \Delta U=W_{\text{された}}$$</div>
+<p class="trap">断熱変化でも温度は変わる（変わらないのは熱の出入り）。「断熱＝温度一定」と取り違えない。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>単原子分子理想気体 $1.0\ \mathrm{mol}$ を断熱圧縮し、外から $300\ \mathrm J$ の仕事をした。温度は何 K 上がるか？（$R=8.31$）</p>
+<details><summary>解答を見る</summary><p>$Q=0$ なので $\Delta U=+300\ \mathrm J$</p><p>$\frac32nR\Delta T=300$ → $\Delta T=\frac{300}{1.5\times8.31}\fallingdotseq\mathbf{24\ K}$</p></details></div>
+</section>
+
+<section class="sit" id="s23" data-f="heat">
+<div class="sh"><span class="n">23</span><div><h3>p-V グラフのサイクル</h3><p class="cue">「状態 A→B→C→D→A と変化させた」「1サイクルで外にした仕事」「熱効率」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="長方形のp-Vサイクル。囲まれた面積が1サイクルの仕事">
+<line x1="60" y1="220" x2="380" y2="220" class="ln" style="marker-end:url(#aK)"/>
+<line x1="60" y1="220" x2="60" y2="20" class="ln" style="marker-end:url(#aK)"/>
+<text x="384" y="244" class="v" text-anchor="end">V</text><text x="48" y="30" class="v" text-anchor="end">p</text>
+<rect x="150" y="100" width="180" height="60" style="fill:var(--rs)"/>
+<path d="M150 100H330V160H150Z" class="ln" stroke-width="2.5"/>
+<line x1="232" y1="100" x2="250" y2="100" class="ln" style="marker-end:url(#aK)"/>
+<line x1="330" y1="122" x2="330" y2="140" class="ln" style="marker-end:url(#aK)"/>
+<line x1="248" y1="160" x2="230" y2="160" class="ln" style="marker-end:url(#aK)"/>
+<line x1="150" y1="140" x2="150" y2="122" class="ln" style="marker-end:url(#aK)"/>
+<text x="140" y="94" class="v" text-anchor="end">A</text><text x="338" y="94" class="v">B</text><text x="338" y="178" class="v">C</text><text x="140" y="178" class="v" text-anchor="end">D</text>
+<text x="240" y="136" class="r" text-anchor="middle" style="font-weight:700">面積 ＝ 1サイクルの仕事</text>
+<path d="M60 100H150M60 160H150M150 160V220M330 160V220" class="aux"/>
+<text x="52" y="104" class="v" text-anchor="end" style="font-size:15px">2p₀</text><text x="52" y="164" class="v" text-anchor="end" style="font-size:15px">p₀</text>
+<text x="150" y="240" class="v" text-anchor="middle" style="font-size:15px">V₀</text><text x="330" y="240" class="v" text-anchor="middle" style="font-size:15px">3V₀</text>
+<text x="240" y="90" class="m" text-anchor="middle">定圧膨張</text><text x="240" y="178" class="m" text-anchor="middle">定圧圧縮</text>
+</svg><figcaption>右へ進む（膨張）とき気体は外へ仕事をする。時計回りのサイクルなら、差し引き外へ正の仕事。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>グラフの下の面積 ＝ 仕事</b>。囲まれた面積 ＝ 正味の仕事</li>
+<li>温度は <b>$pV$ の大きさ</b>で比べる（$pV=nRT$）</li>
+<li>過程ごとに $\Delta U,\ W,\ Q$ の<b>表を作る</b></li>
+<li>効率は「吸収した熱だけ」で割る：$e=\frac{W}{Q_{吸収}}$</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$W_{正味}=\text{囲まれた面積}\qquad T=\frac{pV}{nR}$$</div>
+<p class="trap">効率の分母は「出入りした熱の合計」ではない。<b>吸収した熱（$Q\gt0$ の過程）だけ</b>を足す。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>図のサイクル（A：$V_0,2p_0$、B：$3V_0,2p_0$、C：$3V_0,p_0$、D：$V_0,p_0$）で、1サイクルの正味の仕事と、温度が最も高い状態は？</p>
+<details><summary>解答を見る</summary><p>面積 $=(2p_0-p_0)(3V_0-V_0)=\mathbf{2p_0V_0}$</p><p>$pV$ が最大なのは B（$6p_0V_0$）→ <b>B が最高温度</b>（D は $p_0V_0$ で最低）</p></details></div>
+</section>
+
+<h3 class="grp" data-f="heat">気体分子の運動<small>ミクロから圧力と温度へ</small></h3>
+<section class="sit" id="s24" data-f="heat">
+<div class="sh"><span class="n">24</span><div><h3>箱の中の気体分子（気体分子運動論）</h3><p class="cue">「1辺 L の立方体容器の中で分子が壁に衝突する」「気体の圧力を分子の運動で表せ」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="分子が壁に衝突してはね返り、壁に運動量を渡す">
+<rect x="80" y="50" width="220" height="160" style="fill:var(--gas)"/>
+<path d="M80 50H300M80 210H300M80 50V210" class="ln" stroke-width="2"/>
+<line x1="300" y1="50" x2="300" y2="210" style="stroke:var(--red);stroke-width:5"/>
+<g style="fill:var(--mute)"><circle cx="120" cy="80" r="5"/><circle cx="140" cy="182" r="5"/><circle cx="230" cy="74" r="5"/><circle cx="110" cy="140" r="5"/></g>
+<g style="stroke:var(--mute);stroke-width:1.5;marker-end:url(#aK)" opacity=".7"><line x1="120" y1="80" x2="136" y2="94"/><line x1="140" y1="182" x2="126" y2="168"/><line x1="230" y1="74" x2="212" y2="80"/><line x1="110" y1="140" x2="112" y2="120"/></g>
+<circle cx="236" cy="130" r="7" class="dot"/>
+<line x1="244" y1="130" x2="292" y2="130" class="V"/><text x="262" y="122" class="v b" style="font-size:15px">v<tspan dy="4" style="font-size:11px">x</tspan></text>
+<line x1="292" y1="150" x2="244" y2="150" class="V"/><text x="252" y="170" class="v b" style="font-size:15px">−v<tspan dy="4" style="font-size:11px">x</tspan></text>
+<line x1="304" y1="140" x2="344" y2="140" class="F"/><text x="310" y="130" class="r" style="font-size:12px">壁が受ける</text>
+<text x="190" y="36" class="m" text-anchor="middle">1回の衝突で壁に運動量 2mvₓ を渡す</text>
+<line x1="80" y1="230" x2="300" y2="230" class="K"/><text x="190" y="250" class="v" text-anchor="middle" style="font-size:15px">L</text>
+<text x="310" y="240" class="m" style="font-size:12px">往復 2L の間に</text><text x="310" y="256" class="m" style="font-size:12px">1回ぶつかる</text>
+</svg><figcaption>分子1個は、右の壁に当たるたびに運動量 $2mv_x$ を渡し、$\frac{2L}{v_x}$ 秒ごとに戻ってくる。これを全分子について足すと圧力になる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>1回の衝突の力積 ＝ 運動量の変化 <b>$2mv_x$</b></li>
+<li>衝突の間隔 <b>$\frac{2L}{v_x}$</b> → 1個が壁に及ぼす平均の力 $\frac{mv_x^2}L$</li>
+<li>$N$ 個分を足し、向きはばらばらなので <b>$\overline{v_x^2}=\frac13\overline{v^2}$</b></li>
+<li>面積 $L^2$ で割って圧力、$pV=nRT$ と比べて温度と結びつける</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$p=\frac{Nm\overline{v^2}}{3V}\qquad \tfrac12m\overline{v^2}=\tfrac32kT\qquad \sqrt{\overline{v^2}}=\sqrt{\frac{3RT}{M}}$$</div>
+<p class="trap">力積は $mv_x$ ではなく $2mv_x$（$+mv_x$ から $-mv_x$ への変化）。$M$ はモル質量で、単位を kg/mol にそろえる。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>$300\ \mathrm K$ のヘリウム（モル質量 $4.0\times10^{-3}\ \mathrm{kg/mol}$）の分子の2乗平均速度は？（$R=8.31$）</p>
+<details><summary>解答を見る</summary><p>$\sqrt{\frac{3\times8.31\times300}{4.0\times10^{-3}}}=\sqrt{1.87\times10^6}\fallingdotseq\mathbf{1.4\times10^3\ m/s}$</p></details></div>
+</section>
+
+<!-- ======================= 波 ======================= -->
+<div class="fh" data-f="wave"><h2>波</h2><p>「どこが節でどこが腹か」「経路の差はいくつか」を図で決める。</p></div>
+
+<h3 class="grp" data-f="wave">波の表し方<small>グラフは何を表すか</small></h3>
+<section class="sit" id="s25" data-f="wave">
+<div class="sh"><span class="n">25</span><div><h3>波形のグラフを読む（媒質の動き）</h3><p class="cue">「x 軸の正の向きに進む波の、時刻 0 の波形」「点 P の速度の向き」「振動数と周期」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="右へ進む正弦波の波形と、少し後の波形。媒質の点の動く向き">
+<line x1="30" y1="130" x2="392" y2="130" class="ln" stroke-width="1.5" style="marker-end:url(#aK)"/>
+<line x1="40" y1="218" x2="40" y2="30" class="ln" stroke-width="1.5" style="marker-end:url(#aK)"/>
+<text x="390" y="148" class="v" text-anchor="end">x</text><text x="48" y="40" class="v">y</text>
+<path d="M60,130.0 L65,120.2 L70,110.9 L75,102.2 L80,94.6 L85,88.4 L90,83.8 L95,81.0 L100,80.0 L105,81.0 L110,83.8 L115,88.4 L120,94.6 L125,102.2 L130,110.9 L135,120.2 L140,130.0 L145,139.8 L150,149.1 L155,157.8 L160,165.4 L165,171.6 L170,176.2 L175,179.0 L180,180.0 L185,179.0 L190,176.2 L195,171.6 L200,165.4 L205,157.8 L210,149.1 L215,139.8 L220,130.0 L225,120.2 L230,110.9 L235,102.2 L240,94.6 L245,88.4 L250,83.8 L255,81.0 L260,80.0 L265,81.0 L270,83.8 L275,88.4 L280,94.6 L285,102.2 L290,110.9 L295,120.2 L300,130.0 L305,139.8 L310,149.1 L315,157.8 L320,165.4 L325,171.6 L330,176.2 L335,179.0 L340,180.0 L345,179.0 L350,176.2 L355,171.6 L360,165.4 L365,157.8 L370,149.1 L375,139.8 L380,130.0" fill="none" style="stroke:var(--mute);stroke-width:2;stroke-dasharray:5 4"/>
+<path d="M40,130.0 L45,120.2 L50,110.9 L55,102.2 L60,94.6 L65,88.4 L70,83.8 L75,81.0 L80,80.0 L85,81.0 L90,83.8 L95,88.4 L100,94.6 L105,102.2 L110,110.9 L115,120.2 L120,130.0 L125,139.8 L130,149.1 L135,157.8 L140,165.4 L145,171.6 L150,176.2 L155,179.0 L160,180.0 L165,179.0 L170,176.2 L175,171.6 L180,165.4 L185,157.8 L190,149.1 L195,139.8 L200,130.0 L205,120.2 L210,110.9 L215,102.2 L220,94.6 L225,88.4 L230,83.8 L235,81.0 L240,80.0 L245,81.0 L250,83.8 L255,88.4 L260,94.6 L265,102.2 L270,110.9 L275,120.2 L280,130.0 L285,139.8 L290,149.1 L295,157.8 L300,165.4 L305,171.6 L310,176.2 L315,179.0 L320,180.0 L325,179.0 L330,176.2 L335,171.6 L340,165.4 L345,157.8 L350,149.1 L355,139.8 L360,130.0 L365,120.2 L370,110.9 L375,102.2 L380,94.6" fill="none" style="stroke:var(--ink);stroke-width:3"/>
+<line x1="120" y1="130" x2="120" y2="98" class="V"/><line x1="200" y1="130" x2="200" y2="162" class="V"/>
+<g class="dot"><circle cx="80" cy="80" r="4"/><circle cx="120" cy="130" r="4"/><circle cx="160" cy="180" r="4"/><circle cx="200" cy="130" r="4"/></g>
+<text x="128" y="112" class="b" style="font-size:12px">上へ</text><text x="208" y="158" class="b" style="font-size:12px">下へ</text>
+<text x="160" y="200" class="m" text-anchor="middle" style="font-size:12px">谷：速度 0</text>
+<line x1="80" y1="64" x2="240" y2="64" class="K"/><text x="160" y="56" class="v" text-anchor="middle">λ</text>
+<path d="M24 80H76" class="aux"/><line x1="28" y1="84" x2="28" y2="126" class="K"/><text x="20" y="110" class="v" text-anchor="end" style="font-size:15px">A</text>
+<line x1="300" y1="36" x2="360" y2="36" class="V"/><text x="294" y="40" class="b" text-anchor="end" style="font-size:12px">波の進む向き</text>
+<text x="390" y="250" class="m" text-anchor="end" style="font-size:12px">点線：少しあとの波形</text>
+</svg><figcaption>波形を進む向きに少しずらした点線を描くと、各点が次にどちらへ動くかがわかる。山・谷では速度 0、変位 0 の点で速さが最大。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>横軸が $x$ なら<b>波形（ある瞬間の写真）</b>、横軸が $t$ なら<b>1点の振動の記録</b></li>
+<li>媒質の動きは「<b>波形を少しずらして</b>」判断する</li>
+<li>山と谷で速度 0、つりあいの位置（変位 0）で速さ最大</li>
+<li>グラフから $\lambda,A$（または $T$）を読み、$v=f\lambda$、$T=\frac1f$</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$v=f\lambda=\frac\lambda T$$</div>
+<p class="trap">波形のグラフを媒質の「動き」と思わない。媒質は上下に振動するだけで、横に流れていくのは<b>波形（振動の状態）</b>。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>$x$ 軸の正の向きに $2.0\ \mathrm{m/s}$ で進む波の波形を読むと、波長が $0.80\ \mathrm m$ だった。振動数と周期は？</p>
+<details><summary>解答を見る</summary><p>$f=\frac v\lambda=\frac{2.0}{0.80}=\mathbf{2.5\ Hz}$、$T=\frac1f=\mathbf{0.40\ s}$</p></details></div>
+</section>
+
+<h3 class="grp" data-f="wave">定常波と共鳴<small>端が節か腹か</small></h3>
+<section class="sit" id="s26" data-f="wave">
+<div class="sh"><span class="n">26</span><div><h3>両端を固定した弦の振動</h3><p class="cue">「長さ L の弦をはじいた」「3倍振動のときの振動数」「おもりを重くすると振動数は？」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="両端固定の弦の基本振動、2倍振動、3倍振動">
+<line x1="60" y1="30" x2="60" y2="230" class="ln" stroke-width="4"/><line x1="340" y1="30" x2="340" y2="230" class="ln" stroke-width="4"/>
+<line x1="64" y1="20" x2="336" y2="20" class="K"/><text x="200" y="14" class="v" text-anchor="middle" style="font-size:15px">L</text>
+<path d="M60,60.0 L67,58.3 L74,56.6 L81,54.9 L88,53.2 L95,51.6 L102,50.0 L109,48.5 L116,47.1 L123,45.7 L130,44.4 L137,43.3 L144,42.2 L151,41.2 L158,40.4 L165,39.7 L172,39.1 L179,38.6 L186,38.3 L193,38.1 L200,38.0 L207,38.1 L214,38.3 L221,38.6 L228,39.1 L235,39.7 L242,40.4 L249,41.2 L256,42.2 L263,43.3 L270,44.4 L277,45.7 L284,47.1 L291,48.5 L298,50.0 L305,51.6 L312,53.2 L319,54.9 L326,56.6 L333,58.3 L340,60.0" fill="none" style="stroke:var(--blue);stroke-width:2.5"/><path d="M60,60.0 L67,61.7 L74,63.4 L81,65.1 L88,66.8 L95,68.4 L102,70.0 L109,71.5 L116,72.9 L123,74.3 L130,75.6 L137,76.7 L144,77.8 L151,78.8 L158,79.6 L165,80.3 L172,80.9 L179,81.4 L186,81.7 L193,81.9 L200,82.0 L207,81.9 L214,81.7 L221,81.4 L228,80.9 L235,80.3 L242,79.6 L249,78.8 L256,77.8 L263,76.7 L270,75.6 L277,74.3 L284,72.9 L291,71.5 L298,70.0 L305,68.4 L312,66.8 L319,65.1 L326,63.4 L333,61.7 L340,60.0" fill="none" style="stroke:var(--blue);stroke-width:2.5;stroke-dasharray:5 4"/>
+<path d="M60,130.0 L67,126.6 L74,123.2 L81,120.0 L88,117.1 L95,114.4 L102,112.2 L109,110.4 L116,109.1 L123,108.3 L130,108.0 L137,108.3 L144,109.1 L151,110.4 L158,112.2 L165,114.4 L172,117.1 L179,120.0 L186,123.2 L193,126.6 L200,130.0 L207,133.4 L214,136.8 L221,140.0 L228,142.9 L235,145.6 L242,147.8 L249,149.6 L256,150.9 L263,151.7 L270,152.0 L277,151.7 L284,150.9 L291,149.6 L298,147.8 L305,145.6 L312,142.9 L319,140.0 L326,136.8 L333,133.4 L340,130.0" fill="none" style="stroke:var(--blue);stroke-width:2.5"/><path d="M60,130.0 L67,133.4 L74,136.8 L81,140.0 L88,142.9 L95,145.6 L102,147.8 L109,149.6 L116,150.9 L123,151.7 L130,152.0 L137,151.7 L144,150.9 L151,149.6 L158,147.8 L165,145.6 L172,142.9 L179,140.0 L186,136.8 L193,133.4 L200,130.0 L207,126.6 L214,123.2 L221,120.0 L228,117.1 L235,114.4 L242,112.2 L249,110.4 L256,109.1 L263,108.3 L270,108.0 L277,108.3 L284,109.1 L291,110.4 L298,112.2 L305,114.4 L312,117.1 L319,120.0 L326,123.2 L333,126.6 L340,130.0" fill="none" style="stroke:var(--blue);stroke-width:2.5;stroke-dasharray:5 4"/>
+<path d="M60,200.0 L67,194.9 L74,190.0 L81,185.7 L88,182.2 L95,179.7 L102,178.3 L109,178.1 L116,179.1 L123,181.2 L130,184.4 L137,188.5 L144,193.2 L151,198.3 L158,203.4 L165,208.4 L172,212.9 L179,216.7 L186,219.6 L193,221.4 L200,222.0 L207,221.4 L214,219.6 L221,216.7 L228,212.9 L235,208.4 L242,203.4 L249,198.3 L256,193.2 L263,188.5 L270,184.4 L277,181.2 L284,179.1 L291,178.1 L298,178.3 L305,179.7 L312,182.2 L319,185.7 L326,190.0 L333,194.9 L340,200.0" fill="none" style="stroke:var(--blue);stroke-width:2.5"/><path d="M60,200.0 L67,205.1 L74,210.0 L81,214.3 L88,217.8 L95,220.3 L102,221.7 L109,221.9 L116,220.9 L123,218.8 L130,215.6 L137,211.5 L144,206.8 L151,201.7 L158,196.6 L165,191.6 L172,187.1 L179,183.3 L186,180.4 L193,178.6 L200,178.0 L207,178.6 L214,180.4 L221,183.3 L228,187.1 L235,191.6 L242,196.6 L249,201.7 L256,206.8 L263,211.5 L270,215.6 L277,218.8 L284,220.9 L291,221.9 L298,221.7 L305,220.3 L312,217.8 L319,214.3 L326,210.0 L333,205.1 L340,200.0" fill="none" style="stroke:var(--blue);stroke-width:2.5;stroke-dasharray:5 4"/>
+<text x="348" y="64" style="font-weight:700">n=1</text><text x="348" y="134" style="font-weight:700">n=2</text><text x="348" y="204" style="font-weight:700">n=3</text>
+<text x="200" y="98" class="v" text-anchor="middle" style="font-size:14px">L = λ/2（基本振動）</text>
+<text x="200" y="168" class="v" text-anchor="middle" style="font-size:14px">L = λ（2倍振動）</text>
+<text x="200" y="240" class="v" text-anchor="middle" style="font-size:14px">L = 3λ/2（3倍振動）</text>
+<text x="60" y="254" class="r" text-anchor="middle" style="font-size:12px">節</text><text x="340" y="254" class="r" text-anchor="middle" style="font-size:12px">節</text>
+</svg><figcaption>両端が固定されているので、両端は必ず節。弦の長さに半波長がちょうど何個入るかで振動のしかたが決まる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>両端が節</b> → 弦の長さは<b>半波長の整数倍</b>：$L=n\frac\lambda2$</li>
+<li><b>波長は弦の長さで</b>決まり、振動数は $f=\frac v\lambda$</li>
+<li>弦を伝わる波の速さは<b>張力と線密度</b>で決まる：$v=\sqrt{S/\rho}$</li>
+<li>おんさで振動させる問題では、<b>振動数はおんさで固定</b>され、張力を変えると腹の数が変わる</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\lambda_n=\frac{2L}n\qquad f_n=\frac{nv}{2L}\qquad v=\sqrt{\frac S\rho}$$</div>
+<p class="trap">弦の振動数と、空気中に出る音の振動数は同じ。でも波長は違う（弦の上の波の速さと、空気中の音速が違うから）。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>長さ $0.60\ \mathrm m$ の弦を伝わる波の速さが $120\ \mathrm{m/s}$ のとき、基本振動と3倍振動の振動数は？</p>
+<details><summary>解答を見る</summary><p>基本振動：$\lambda_1=1.2\ \mathrm m$ → $f_1=\frac{120}{1.2}=\mathbf{100\ Hz}$</p><p>3倍振動：$f_3=3f_1=\mathbf{300\ Hz}$</p></details></div>
+</section>
+
+<section class="sit" id="s27" data-f="wave">
+<div class="sh"><span class="n">27</span><div><h3>気柱の共鳴（閉管）</h3><p class="cue">「水面（ピストン）を下げていくと、管口から L₁、L₂ の位置で共鳴した」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="閉管内の定常波。閉じた端が節、開いた端が腹">
+<path d="M60 90H340M60 150H340" class="ln" stroke-width="2.5"/>
+<rect x="340" y="86" width="14" height="68" class="ob"/>
+<path d="M40,146.0 L50,145.7 L60,144.7 L70,143.2 L80,141.0 L90,138.4 L100,135.3 L110,131.8 L120,128.0 L130,124.1 L140,120.0 L150,115.9 L160,112.0 L170,108.2 L180,104.7 L190,101.6 L200,99.0 L210,96.8 L220,95.3 L230,94.3 L240,94.0 L250,94.3 L260,95.3 L270,96.8 L280,99.0 L290,101.6 L300,104.7 L310,108.2 L320,112.0 L330,115.9 L340,120.0" fill="none" style="stroke:var(--blue);stroke-width:2.5"/>
+<path d="M40,94.0 L50,94.3 L60,95.3 L70,96.8 L80,99.0 L90,101.6 L100,104.7 L110,108.2 L120,112.0 L130,115.9 L140,120.0 L150,124.1 L160,128.0 L170,131.8 L180,135.3 L190,138.4 L200,141.0 L210,143.2 L220,144.7 L230,145.7 L240,146.0 L250,145.7 L260,144.7 L270,143.2 L280,141.0 L290,138.4 L300,135.3 L310,131.8 L320,128.0 L330,124.1 L340,120.0" fill="none" style="stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 4"/>
+<text x="40" y="174" class="b" text-anchor="middle" style="font-weight:700">腹</text><text x="140" y="174" class="r" text-anchor="middle" style="font-weight:700">節</text><text x="240" y="174" class="b" text-anchor="middle" style="font-weight:700">腹</text><text x="347" y="174" class="r" text-anchor="middle" style="font-weight:700">節</text>
+<text x="360" y="124" class="m">閉端</text>
+<line x1="40" y1="70" x2="60" y2="70" class="K"/><text x="50" y="58" class="v m" text-anchor="middle" style="font-size:15px">Δx</text>
+<text x="70" y="74" class="m">開口端補正（腹は管口の少し外）</text>
+<line x1="60" y1="196" x2="340" y2="196" class="K"/><text x="200" y="190" class="v" text-anchor="middle">L</text>
+<line x1="40" y1="226" x2="340" y2="226" class="K"/><text x="200" y="250" class="v" text-anchor="middle" style="font-size:16px">L + Δx = 3λ/4</text>
+</svg><figcaption>3倍振動での空気の振動（変位）の振れ幅。節と節、腹と腹の間隔はどれも $\frac\lambda2$。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>閉じた端は節、開いた端は腹</b>（空気が動けるかどうか）</li>
+<li>閉管は「節〜腹」→ 長さは $\frac\lambda4$ の<b>奇数倍</b></li>
+<li>腹は管口より $\Delta x$ 外 → 1回の共鳴だけでは $\lambda$ が出ない</li>
+<li>隣り合う共鳴位置の差 $L_2-L_1=\frac\lambda2$（$\Delta x$ が消える）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$L_1+\Delta x=\frac\lambda4\qquad L_2-L_1=\frac\lambda2\qquad V=f\lambda$$</div>
+<p class="trap">開管（両端が開いている）は「腹〜腹」なので $\frac\lambda2$ の整数倍。偶数倍の振動も出る。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>振動数 $500\ \mathrm{Hz}$ のおんさを管口で鳴らし水面を下げると、管口から $16.0\ \mathrm{cm}$ と $50.0\ \mathrm{cm}$ で共鳴した。音速と開口端補正は？</p>
+<details><summary>解答を見る</summary><p>$\frac\lambda2=50.0-16.0=34.0$ → $\lambda=68.0\ \mathrm{cm}$。$V=500\times0.680=\mathbf{340\ m/s}$</p><p>$\Delta x=\frac\lambda4-16.0=17.0-16.0=\mathbf{1.0\ cm}$</p></details></div>
+</section>
+
+<h3 class="grp" data-f="wave">ドップラー効果<small>音源が動くと波長が変わる</small></h3>
+<section class="sit" id="s28" data-f="wave">
+<div class="sh"><span class="n">28</span><div><h3>動く音源と観測者（ドップラー効果）</h3><p class="cue">「救急車が近づく・遠ざかる」「観測者が音源に向かって進む」「壁で反射した音」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="右へ動く音源から出た波面。前方は波長が短く、後方は長い">
+<defs><clipPath id="cl14"><rect x="0" y="34" width="400" height="196"/></clipPath></defs>
+<g clip-path="url(#cl14)" fill="none" style="stroke:var(--blue);stroke-width:1.8">
+<circle cx="180" cy="130" r="120"/><circle cx="195" cy="130" r="90"/><circle cx="210" cy="130" r="60"/><circle cx="225" cy="130" r="30"/>
+</g>
+<g style="fill:var(--mute)"><circle cx="180" cy="130" r="2.5"/><circle cx="195" cy="130" r="2.5"/><circle cx="210" cy="130" r="2.5"/><circle cx="225" cy="130" r="2.5"/></g>
+<circle cx="240" cy="130" r="8" class="dot"/>
+<line x1="240" y1="130" x2="276" y2="130" class="F"/><text x="262" y="154" class="v r">v<tspan dy="4" style="font-size:12px">s</tspan></text>
+<g class="ob"><circle cx="365" cy="112" r="8"/><path d="M357 124h16v26h-16z"/></g>
+<g class="ob"><circle cx="30" cy="112" r="8"/><path d="M22 124h16v26h-16z"/></g>
+<text x="390" y="22" text-anchor="end" class="r" style="font-weight:700">前方：波長が短い → 高く聞こえる</text>
+<text x="10" y="252" class="b" style="font-weight:700">後方：波長が長い → 低く聞こえる</text>
+</svg><figcaption>灰色の点は、それぞれの波面を出したときの音源の位置。音源が進む分だけ前方の波面が詰まる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>音源が動く</b> → 波長が変わる：$\lambda'=\frac{V-v_s}{f}$</li>
+<li><b>観測者が動く</b> → 波長はそのまま、受け取るペースが変わる</li>
+<li>速度は<b>「音源 → 観測者」の向きを正</b>にして符号ごと代入</li>
+<li>反射板は2段階：まず「観測者」として受け、次に「音源」として出す</li>
+</ol>
+<h4>立てる式（これだけ覚える）</h4>
+<div class="eq">$$f'=\frac{V-v_o}{V-v_s}\,f$$</div>
+<p class="trap">最後に「近づけば高く、遠ざかれば低く」で必ず検算する。符号ミスはこれで見つかる。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>音速 $340\ \mathrm{m/s}$、サイレン $680\ \mathrm{Hz}$。(1) 救急車が $20\ \mathrm{m/s}$ で静止した人に近づくとき (2) 遠ざかるとき、人が聞く振動数は？</p>
+<details><summary>解答を見る</summary><p>(1) $v_s=+20$：$f'=\frac{340}{320}\times680=\mathbf{722.5\ Hz}$（高い ✓）</p><p>(2) 音源は人と逆向きに進むので $v_s=-20$：$f'=\frac{340}{360}\times680\fallingdotseq\mathbf{642\ Hz}$（低い ✓）</p></details></div>
+</section>
+
+<h3 class="grp" data-f="wave">光の屈折とレンズ<small>角度は法線から</small></h3>
+<section class="sit" id="s29" data-f="wave">
+<div class="sh"><span class="n">29</span><div><h3>水中から出る光（屈折・全反射）</h3><p class="cue">「水中の光源から出た光が水面で屈折した」「臨界角」「水面上に光が出てくる範囲」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="水中の光源から出た光。入射角が臨界角を超えると全反射する">
+<rect x="10" y="110" width="385" height="140" class="gas"/>
+<line x1="10" y1="110" x2="395" y2="110" style="stroke:var(--blue);stroke-width:2"/>
+<text x="20" y="96" class="m">空気</text><text x="20" y="140" class="b">水（屈折率 1.33）</text>
+<line x1="190" y1="50" x2="190" y2="170" class="aux"/>
+<path d="M150 220L190 110L235.5 21" fill="none" style="stroke:var(--red);stroke-width:2.5;marker-end:url(#aR)"/>
+<path d="M150 220L275.6 110L372 108" fill="none" style="stroke:var(--ink);stroke-width:2;marker-end:url(#aK)"/>
+<path d="M150 220L340.5 110L392 140" fill="none" style="stroke:var(--blue);stroke-width:2;marker-end:url(#aB)"/>
+<text x="180" y="164" class="v r" style="font-size:14px">i</text><text x="194" y="76" class="v r" style="font-size:14px">r</text>
+<circle cx="150" cy="220" r="7" style="fill:var(--red)"/><text x="150" y="244" text-anchor="middle" class="r" style="font-weight:700">光源</text>
+<text x="244" y="34" class="r" style="font-size:12px">屈折して出る</text>
+<text x="372" y="100" text-anchor="end" style="font-size:12px">臨界角：水面すれすれ</text>
+<text x="360" y="170" text-anchor="middle" class="b" style="font-size:12px;font-weight:700">全反射</text>
+</svg><figcaption>入射角が大きくなるほど屈折角も大きくなり、屈折角が 90° になる入射角が臨界角。それより大きいと光は水面から出られず、すべて反射する。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>角度は<b>境界面ではなく法線から</b>測る</li>
+<li>屈折の法則：$n_1\sin\theta_1=n_2\sin\theta_2$</li>
+<li>屈折率の<b>大 → 小</b>へ進むとき屈折角のほうが大きい → <b>臨界角</b>がある</li>
+<li>臨界角を超えると<b>全反射</b>（光ファイバー、水面に光が出る範囲）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$n_1\sin\theta_1=n_2\sin\theta_2\qquad \sin i_c=\frac{n_2}{n_1}$$</div>
+<p class="trap">屈折しても振動数は変わらない。変わるのは速さと波長で、屈折率 $n$ の中ではどちらも $\frac1n$ 倍。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>深さ $1.0\ \mathrm m$ の水底に点光源がある（水の屈折率 1.33）。臨界角と、水面から光が出てくる円の半径は？</p>
+<details><summary>解答を見る</summary><p>$\sin i_c=\frac1{1.33}\fallingdotseq0.75$ → $i_c\fallingdotseq\mathbf{49^\circ}$</p><p>半径 $=1.0\times\tan49^\circ\fallingdotseq\mathbf{1.1\ m}$（その外側では全反射して出てこない）</p></details></div>
+</section>
+
+<section class="sit" id="s30" data-f="wave">
+<div class="sh"><span class="n">30</span><div><h3>凸レンズでできる像（作図）</h3><p class="cue">「焦点距離 f の凸レンズの前方 a の位置に物体を置いた」「像の位置と倍率」「実像か虚像か」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="凸レンズの作図。3本の光線が1点に集まり倒立の実像ができる">
+<line x1="10" y1="130" x2="390" y2="130" class="ln" stroke-width="1"/>
+<ellipse cx="200" cy="130" rx="9" ry="82" style="fill:var(--gas);stroke:var(--ink);stroke-width:2"/>
+<circle cx="130" cy="130" r="3.5" class="dot"/><circle cx="270" cy="130" r="3.5" class="dot"/>
+<text x="130" y="150" class="v" text-anchor="middle" style="font-size:15px">F</text><text x="270" y="150" class="v" text-anchor="middle" style="font-size:15px">F</text>
+<path d="M60 80H200L340 180" fill="none" style="stroke:var(--red);stroke-width:2"/>
+<path d="M60 80L340 180" fill="none" style="stroke:var(--blue);stroke-width:2"/>
+<path d="M60 80L200 180H340" fill="none" style="stroke:var(--mute);stroke-width:2"/>
+<line x1="60" y1="130" x2="60" y2="82" style="stroke:var(--ink);stroke-width:4;marker-end:url(#aK)"/>
+<line x1="340" y1="130" x2="340" y2="178" style="stroke:var(--red);stroke-width:4;marker-end:url(#aR)"/>
+<text x="60" y="70" text-anchor="middle" style="font-weight:700">物体</text>
+<text x="352" y="166" class="r" style="font-weight:700;font-size:12px">実像</text><text x="352" y="182" class="r" style="font-size:12px">（倒立）</text>
+<text x="78" y="74" class="r" style="font-size:12px">① 平行 → 焦点へ</text>
+<text x="240" y="108" class="b" style="font-size:12px">② 中心 → 直進</text>
+<text x="208" y="200" class="m" style="font-size:12px">③ 焦点を通る → 平行に</text>
+<line x1="60" y1="226" x2="200" y2="226" class="K"/><line x1="200" y1="226" x2="340" y2="226" class="K"/>
+<text x="130" y="246" class="v" text-anchor="middle" style="font-size:15px">a</text><text x="270" y="246" class="v" text-anchor="middle" style="font-size:15px">b</text>
+</svg><figcaption>物体の先端から出た3本の光線は、レンズを通ったあと1点に集まる。そこが像の先端。2本描けば像の位置は決まる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>決まった進み方をする<b>3本の光線</b>のうち2本を描く</li>
+<li>光が実際に集まる → <b>実像（倒立）</b>、延長線が集まる → <b>虚像（正立）</b></li>
+<li>物体が<b>焦点の内側</b>（$a\lt f$）にあると虚像（虫めがね）</li>
+<li>位置は写像公式、大きさは倍率 $\frac ba$（相似な三角形から）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\frac1a+\frac1b=\frac1f\qquad m=\left|\frac ba\right|$$</div>
+<p class="trap">$b$ が負になったら虚像（レンズの物体側にできる）。凹レンズは $f$ を負にして同じ式を使う。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>焦点距離 $10\ \mathrm{cm}$ の凸レンズの前方 $15\ \mathrm{cm}$ に物体を置いた。像の位置と倍率は？</p>
+<details><summary>解答を見る</summary><p>$\frac1b=\frac1{10}-\frac1{15}=\frac1{30}$ → $b=\mathbf{30\ cm}$（レンズの後方、実像）</p><p>倍率 $\frac{30}{15}=\mathbf{2}$ 倍、倒立</p></details></div>
+</section>
+
+<h3 class="grp" data-f="wave">光の干渉<small>光路差と反射での位相</small></h3>
+<section class="sit" id="s31" data-f="wave">
+<div class="sh"><span class="n">31</span><div><h3>2つのスリットからの光（ヤングの実験）</h3><p class="cue">「間隔 d の複スリット、距離 L のスクリーンに明暗の縞」「明線の間隔」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="複スリットからスクリーン上の点Pまでの2つの経路と経路差">
+<path d="M80 20V105M80 115V145M80 155V240" class="ln" stroke-width="3"/>
+<line x1="360" y1="20" x2="360" y2="240" class="ln" stroke-width="3"/>
+<line x1="10" y1="40" x2="50" y2="40" class="V"/><line x1="10" y1="220" x2="50" y2="220" class="V"/><text x="14" y="30" class="b">光</text>
+<line x1="80" y1="110" x2="360" y2="70" class="ln" stroke-width="1.5"/>
+<line x1="80" y1="150" x2="360" y2="70" class="ln" stroke-width="1.5"/>
+<line x1="80" y1="130" x2="360" y2="130" class="aux"/>
+<line x1="80" y1="110" x2="90.6" y2="147" class="aux"/>
+<line x1="80" y1="150" x2="90.6" y2="147" style="stroke:var(--red);stroke-width:5"/>
+<line x1="98" y1="176" x2="86" y2="153" style="stroke:var(--red);stroke-width:1"/>
+<text x="100" y="190" class="r" style="font-weight:700">経路差 ≈ d sinθ ≈ dx/L</text>
+<text x="74" y="100" class="v" text-anchor="end" style="font-size:15px">S₁</text><text x="74" y="170" class="v" text-anchor="end" style="font-size:15px">S₂</text>
+<line x1="64" y1="112" x2="64" y2="148" class="K"/><text x="56" y="136" class="v" text-anchor="end">d</text>
+<circle cx="360" cy="70" r="4" class="dot"/><text x="368" y="74" class="v">P</text>
+<text x="368" y="134" class="v">O</text>
+<line x1="384" y1="72" x2="384" y2="128" class="K"/><text x="390" y="104" class="v" style="font-size:15px">x</text>
+<line x1="80" y1="226" x2="360" y2="226" class="K"/><text x="220" y="250" class="v" text-anchor="middle">L</text>
+</svg><figcaption>S₁ と S₂ から P までの道のりの差（赤い部分）が波長の何倍かで、明るいか暗いかが決まる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>2つの経路の<b>道のりの差（経路差）</b>を求める</li>
+<li>$L\gg d$ なので経路差 $\fallingdotseq\frac{dx}L$</li>
+<li>経路差が<b>波長の整数倍 → 明線</b>、半整数倍 → 暗線</li>
+<li>明線の間隔 $\Delta x=\frac{L\lambda}d$（$\lambda$ が長いほど広がる）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\frac{dx}L=m\lambda\ (\text{明})\qquad \Delta x=\frac{L\lambda}d$$</div>
+<p class="trap">装置を水中（屈折率 $n$）に入れると波長が $\frac\lambda n$ になり、縞の間隔も $\frac1n$ 倍に縮む。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>$d=0.20\ \mathrm{mm}$、$L=1.0\ \mathrm m$、波長 $600\ \mathrm{nm}$ の光。明線の間隔は？</p>
+<details><summary>解答を見る</summary><p>$\Delta x=\frac{1.0\times600\times10^{-9}}{0.20\times10^{-3}}=3.0\times10^{-3}\ \mathrm m=\mathbf{3.0\ mm}$</p></details></div>
+</section>
+
+<section class="sit" id="s32" data-f="wave">
+<div class="sh"><span class="n">32</span><div><h3>薄い膜で反射した光の干渉</h3><p class="cue">「シャボン膜や油膜が色づいて見える」「反射光が強め合う膜の最小の厚さ」「くさび形の空気層」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="薄膜の上面で反射する光と下面で反射する光が重なって干渉する">
+<rect x="10" y="100" width="385" height="60" class="gas"/>
+<path d="M10 100H395M10 160H395" style="stroke:var(--blue);stroke-width:1.5"/>
+<line x1="30" y1="30" x2="110" y2="100" style="stroke:var(--ink);stroke-width:2;marker-end:url(#aK)"/>
+<line x1="110" y1="100" x2="180" y2="30" style="stroke:var(--red);stroke-width:2.5;marker-end:url(#aR)"/>
+<path d="M110 100L150 160L190 100" fill="none" style="stroke:var(--blue);stroke-width:3.5"/>
+<line x1="190" y1="100" x2="260" y2="30" style="stroke:var(--blue);stroke-width:2.5;marker-end:url(#aB)"/>
+<text x="186" y="44" class="r" style="font-weight:700">①</text><text x="266" y="44" class="b" style="font-weight:700">②</text>
+<text x="280" y="58" class="r" style="font-size:12px">① 上面で反射：</text><text x="280" y="74" class="r" style="font-size:12px;font-weight:700">位相が π ずれる</text>
+<text x="205" y="138" class="b" style="font-size:12px">膜の中を往復 → 光路差 ≈ 2nd</text>
+<text x="200" y="186" class="b" style="font-size:12px">② 下面で反射：位相はそのまま</text>
+<text x="386" y="118" text-anchor="end" style="font-size:12px">膜（屈折率 n）</text>
+<line x1="60" y1="102" x2="60" y2="158" class="K"/><text x="48" y="136" class="v" text-anchor="end" style="font-size:15px">d</text>
+<text x="20" y="84" class="m">空気</text><text x="20" y="186" class="m">空気</text>
+</svg><figcaption>① と ② の2つの反射光が重なる。② は膜の中を往復した分（光路差 $2nd$）だけ遅れ、① は反射のときに半波長ずれる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>干渉するのは<b>上面の反射光と下面の反射光</b></li>
+<li>膜の中の往復で<b>光路差 $2nd$</b>（垂直に近い入射のとき）</li>
+<li><b>屈折率の大きい媒質との境界で反射すると、位相が π（半波長）ずれる</b></li>
+<li>ずれが片方だけなら、強め合い・弱め合いの条件が<b>入れかわる</b></li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\text{強め合い：}2nd=\left(m+\tfrac12\right)\lambda\qquad\text{弱め合い：}2nd=m\lambda$$</div>
+<p class="trap">ガラスの上の油膜（空気 &lt; 油 &lt; ガラス）では上面・下面の両方で位相がずれるので、条件は入れかわらず $2nd=m\lambda$ で強め合う。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>空気中のシャボン膜（屈折率 1.33）に波長 $532\ \mathrm{nm}$ の光を垂直に当てた。反射光が強め合う最小の膜の厚さは？</p>
+<details><summary>解答を見る</summary><p>上面だけ位相がずれるので $2nd=\frac12\lambda$（$m=0$）</p><p>$d=\frac{\lambda}{4n}=\frac{532}{4\times1.33}\fallingdotseq\mathbf{100\ nm}$</p></details></div>
+</section>
+
+<!-- ======================= 電磁気 ======================= -->
+<div class="fh" data-f="elec"><h2>電磁気</h2><p>「何が一定のまま変わらないか」を最初に決めると迷わない。</p></div>
+
+<h3 class="grp" data-f="elec">電場と電位<small>電場は矢印、電位は数</small></h3>
+<section class="sit" id="s33" data-f="elec">
+<div class="sh"><span class="n">33</span><div><h3>2つの点電荷がつくる電場と電位</h3><p class="cue">「+Q と −Q を置いたとき、点 P の電場の強さと向き」「点 P の電位」「電荷を運ぶ仕事」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="正負2つの点電荷が点Pにつくる電場の合成">
+<line x1="110" y1="200" x2="200" y2="80" class="aux"/><line x1="290" y1="200" x2="200" y2="80" class="aux"/>
+<text x="132" y="166" class="v" text-anchor="end" style="font-size:15px">r</text><text x="268" y="166" class="v" style="font-size:15px">r</text>
+<circle cx="110" cy="200" r="14" style="fill:var(--red)"/><text x="110" y="206" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:16px">+</text>
+<circle cx="290" cy="200" r="14" style="fill:var(--blue)"/><text x="290" y="206" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:16px">−</text>
+<text x="110" y="232" class="v" text-anchor="middle" style="font-size:15px">+Q</text><text x="290" y="232" class="v" text-anchor="middle" style="font-size:15px">−Q</text>
+<path d="M236 32L272 80L236 128" class="aux"/>
+<line x1="200" y1="80" x2="236" y2="32" class="F" style="stroke-width:2.5"/>
+<line x1="200" y1="80" x2="236" y2="128" class="F" style="stroke-width:2.5"/>
+<line x1="200" y1="80" x2="272" y2="80" class="F" style="stroke-width:4"/>
+<circle cx="200" cy="80" r="4" class="dot"/><text x="190" y="74" class="v" text-anchor="end">P</text>
+<text x="244" y="30" class="v r" style="font-size:15px">E<tspan dy="4" style="font-size:11px">＋</tspan></text>
+<text x="244" y="144" class="v r" style="font-size:15px">E<tspan dy="4" style="font-size:11px">－</tspan></text>
+<text x="280" y="85" class="v r" style="font-weight:700">E</text><text x="296" y="85" class="r" style="font-size:12px">（合成）</text>
+<text x="20" y="30" class="m">電場：矢印で合成</text>
+<text x="200" y="254" class="m" text-anchor="middle">電位：kQ/r + k(−Q)/r = 0（数で足すだけ）</text>
+</svg><figcaption>+Q の電場は外向き（遠ざかる向き）、−Q の電場は内向き（近づく向き）。2つを平行四辺形で合成する。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>電場は<b>ベクトル</b>：電荷ごとに向きつきで描き、<b>矢印で合成</b></li>
+<li>電位は<b>スカラー</b>：符号つきの数を<b>足すだけ</b></li>
+<li>電場が 0 でなくても電位が 0 のことがある（逆もある）</li>
+<li>電荷を運ぶ仕事は電位差で：$W=q(V_B-V_A)$（道筋によらない）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$E=k\frac{Q}{r^2}\ (\text{1個ぶん})\qquad V=k\frac{Q_1}{r_1}+k\frac{Q_2}{r_2}$$</div>
+<p class="trap">電位の式には符号つきの $Q$ を入れる（$-Q$ ならマイナス）。電場の大きさの式に符号を入れて足してはいけない。向きは図で決める。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>$x$ 軸上の $x=\pm0.30\ \mathrm m$ に $+1.0\times10^{-8}\ \mathrm C$ と $-1.0\times10^{-8}\ \mathrm C$ を置いた。点 P$(0,\ 0.40\ \mathrm m)$ の電場の強さと電位は？（$k=9.0\times10^9$）</p>
+<details><summary>解答を見る</summary><p>距離はどちらも $0.50\ \mathrm m$。1個ぶんの強さ $\frac{9.0\times10^9\times1.0\times10^{-8}}{0.25}=360\ \mathrm{N/C}$</p><p>鉛直成分は打ち消し、水平成分 $360\times\frac{0.30}{0.50}$ が2つ分：$E=\mathbf{432\ N/C}$（−Q の側へ）。電位は $\mathbf{0\ V}$</p></details></div>
+</section>
+
+<section class="sit" id="s34" data-f="elec">
+<div class="sh"><span class="n">34</span><div><h3>平行板の間を通る荷電粒子</h3><p class="cue">「電子が極板に平行に入射した」「極板を出るまでに曲がる距離」「電圧 V で加速された電子の速さ」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="一様電場に入った電子が放物線を描いて曲がる">
+<rect x="100" y="56" width="200" height="8" class="ob" style="fill:var(--rs)"/>
+<rect x="100" y="196" width="200" height="8" class="ob" style="fill:var(--gas)"/>
+<g class="r" style="font-weight:700;font-size:15px" text-anchor="middle"><text x="130" y="48">＋</text><text x="200" y="48">＋</text><text x="270" y="48">＋</text></g>
+<g class="b" style="font-weight:700;font-size:15px" text-anchor="middle"><text x="130" y="224">−</text><text x="200" y="224">−</text><text x="270" y="224">−</text></g>
+<line x1="120" y1="72" x2="120" y2="188" class="Fc" style="stroke-width:1.2"/><line x1="280" y1="72" x2="280" y2="188" class="Fc" style="stroke-width:1.2"/>
+<text x="286" y="186" class="v r" style="font-size:15px">E</text>
+<line x1="100" y1="130" x2="390" y2="130" class="aux"/>
+<path d="M30 130H100Q200 130 300 90L390 54" fill="none" style="stroke:var(--ink);stroke-width:2"/>
+<line x1="40" y1="130" x2="90" y2="130" class="V"/><text x="58" y="120" class="v b">v₀</text>
+<text x="20" y="156" class="b">電子（−e）</text>
+<circle cx="200" cy="120" r="6" style="fill:var(--blue)"/>
+<line x1="200" y1="112" x2="200" y2="80" class="F"/><text x="208" y="92" class="v r" style="font-size:15px">eE</text>
+<line x1="320" y1="84" x2="320" y2="127" class="K"/><text x="326" y="112" class="v" style="font-size:15px">y</text>
+<line x1="100" y1="240" x2="300" y2="240" class="K"/><text x="200" y="256" class="v" text-anchor="middle" style="font-size:15px">l</text>
+</svg><figcaption>極板の間では電場の向きに一定の力 → 放物運動と同じ。電子は負電荷なので、電場と逆向き（＋極板の側）に曲がる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>電場の中では<b>一定の力 $qE$</b> → <b>等加速度運動</b></li>
+<li>極板に平行な方向は<b>等速</b>、垂直な方向は加速度 $\frac{qE}m$ → <b>放物運動</b>（重力が $qE$ に変わっただけ）</li>
+<li>極板の間の電場は $E=\frac Vd$</li>
+<li>電圧で加速されるときは<b>エネルギー</b>：$qV=\frac12mv^2$</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$t=\frac l{v_0}\qquad a=\frac{eE}m\qquad y=\tfrac12at^2$$</div>
+<p class="trap">電子の質量は小さいので重力は無視してよい。曲がる向きは電荷の符号で逆になる（正電荷は電場の向き、負電荷は逆向き）。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>電子（質量 $9.1\times10^{-31}\ \mathrm{kg}$、電荷 $-1.6\times10^{-19}\ \mathrm C$）が $2.0\times10^7\ \mathrm{m/s}$ で、長さ $5.0\ \mathrm{cm}$、電場 $1.0\times10^4\ \mathrm{V/m}$ の極板間に入った。極板を出るまでに曲がる距離は？</p>
+<details><summary>解答を見る</summary><p>$t=\frac{0.050}{2.0\times10^7}=2.5\times10^{-9}\ \mathrm s$、$a=\frac{1.6\times10^{-19}\times1.0\times10^4}{9.1\times10^{-31}}\fallingdotseq1.76\times10^{15}\ \mathrm{m/s^2}$</p><p>$y=\frac12at^2\fallingdotseq5.5\times10^{-3}\ \mathrm m=\mathbf{5.5\ mm}$</p></details></div>
+</section>
+
+<h3 class="grp" data-f="elec">コンデンサー<small>何が一定かを先に決める</small></h3>
+<section class="sit" id="s35" data-f="elec">
+<div class="sh"><span class="n">35</span><div><h3>コンデンサーの極板を動かす</h3><p class="cue">「スイッチを入れたまま／切ってから、極板間隔を広げた」「誘電体を入れた」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="電池とスイッチにつながった平行板コンデンサー">
+<path d="M200 70V30H140M110 30H50V116M50 128V230H200V190" class="ln"/>
+<line x1="110" y1="30" x2="138" y2="16" class="ln"/><circle cx="110" cy="30" r="3" class="dot"/><circle cx="140" cy="30" r="3" class="dot"/>
+<text x="125" y="52" class="m" text-anchor="middle">スイッチ</text>
+<line x1="34" y1="116" x2="66" y2="116" class="ln" stroke-width="3"/><line x1="42" y1="128" x2="58" y2="128" class="ln" stroke-width="5"/>
+<text x="72" y="128" class="v">V</text><text x="72" y="108" class="m" style="font-size:12px">電池</text>
+<rect x="120" y="70" width="160" height="8" class="ob"/><rect x="120" y="182" width="160" height="8" class="ob"/>
+<g style="font-weight:700;font-size:15px"><text x="132" y="96" class="r">＋</text><text x="182" y="96" class="r">＋</text><text x="232" y="96" class="r">＋</text>
+<text x="132" y="176" class="r">−</text><text x="182" y="176" class="r">−</text><text x="232" y="176" class="r">−</text></g>
+<line x1="160" y1="100" x2="160" y2="166" class="F" style="stroke-width:2"/><line x1="210" y1="100" x2="210" y2="166" class="F" style="stroke-width:2"/><line x1="260" y1="100" x2="260" y2="166" class="F" style="stroke-width:2"/>
+<text x="268" y="138" class="v r">E</text>
+<text x="290" y="80" class="v">+Q</text><text x="290" y="194" class="v">−Q</text>
+<line x1="340" y1="80" x2="340" y2="180" class="K"/><text x="348" y="136" class="v">d</text>
+<text x="230" y="62" class="m">極板面積 S</text>
+</svg><figcaption>スイッチが入っていれば電池が電圧 $V$ を保つ。切ったあとは電荷 $Q$ の逃げ場がない。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>まず<b>一定のもの</b>を決める：つないだまま → <b>$V$ 一定</b>、切ったあと → <b>$Q$ 一定</b></li>
+<li>変化するのは $C=\varepsilon\frac Sd$（間隔・面積・誘電体）</li>
+<li>残りは $Q=CV$、$E=\frac Vd$、$U=\frac12CV^2$ で順に求める</li>
+</ol>
+<div class="scroll"><table><thead><tr><th>間隔 $d$ を2倍</th><th>$C$</th><th>$Q$</th><th>$V$</th><th>$E$</th><th>$U$</th></tr></thead>
+<tbody><tr><td>$V$ 一定</td><td>½倍</td><td>½倍</td><td>1倍</td><td>½倍</td><td>½倍</td></tr>
+<tr><td>$Q$ 一定</td><td>½倍</td><td>1倍</td><td>2倍</td><td>1倍</td><td>2倍</td></tr></tbody></table></div>
+<p class="trap">$Q$ 一定で極板を引き離すと、静電エネルギーが増える。その増加分は、極板を引っぱった外力の仕事。</p>
+</div></div>
+<details class='deep'><summary>もう一歩：誘電体や金属板を「一部だけ」入れたら</summary><div class='body'><div class='dfigs'><figure class='dg'><svg class='d' viewBox='0 0 400 230' role='img' aria-label='誘電体を横に並べる並列、縦に重ねる直列、金属板を入れて間隔が縮む場合の3つの図'><rect x='12' y='50' width='100' height='7' class='ob'/><rect x='12' y='150' width='100' height='7' class='ob'/><rect x='62' y='57' width='50' height='93' class='gas' style='stroke:var(--ink);stroke-width:1'/><text x='37' y='108' class='m' text-anchor='middle'>空気</text><text x='87' y='108' class='m' text-anchor='middle'>誘電体</text><rect x='148' y='50' width='100' height='7' class='ob'/><rect x='148' y='150' width='100' height='7' class='ob'/><rect x='148' y='110' width='100' height='40' class='gas' style='stroke:var(--ink);stroke-width:1'/><text x='198' y='88' class='m' text-anchor='middle'>空気</text><text x='198' y='134' class='m' text-anchor='middle'>誘電体</text><rect x='284' y='50' width='100' height='7' class='ob'/><rect x='284' y='150' width='100' height='7' class='ob'/><rect x='284' y='92' width='100' height='26' class='ob'/><text x='334' y='78' class='m' text-anchor='middle'>空気</text><text x='334' y='136' class='m' text-anchor='middle'>金属板（厚さ t）</text><text x='62' y='186' text-anchor='middle' style='font-weight:700'>横に並べる</text><text x='198' y='186' text-anchor='middle' style='font-weight:700'>縦に重ねる</text><text x='334' y='186' text-anchor='middle' style='font-weight:700'>金属板を入れる</text><text x='62' y='204' class='r' text-anchor='middle'>→ 並列</text><text x='198' y='204' class='r' text-anchor='middle'>→ 直列</text><text x='334' y='204' class='r' text-anchor='middle'>→ 間隔が d − t</text><text x='62' y='222' class='m' text-anchor='middle' style='font-size:12px'>C ＝ C₁ ＋ C₂</text><text x='198' y='222' class='m' text-anchor='middle' style='font-size:12px'>1/C ＝ 1/C₁ ＋ 1/C₂</text><text x='334' y='222' class='m' text-anchor='middle' style='font-size:12px'>C ＝ ε₀S /(d − t)</text></svg><figcaption>境目が極板に垂直なら並列、平行なら直列。金属板の中は電場が 0 なので、その厚さぶんだけ間隔が縮んだのと同じ。</figcaption></figure></div><div class='txt'><h4>部分ごとに切り分けて、合成する</h4><ol class='pt'><li>全体を「ひとつの大きなコンデンサー」と見ず、<b>境目が極板に垂直か平行か</b>で小さなコンデンサーに切り分ける</li><li>境目が極板に<b>垂直</b>（横に並ぶ）→ どの部分も電圧が同じ → <b>並列</b>：$C=C_1+C_2$</li><li>境目が極板に<b>平行</b>（縦に重なる）→ どの層も電荷が同じ → <b>直列</b>：$\frac1C=\frac1{C_1}+\frac1{C_2}$</li><li>金属板（導体）の内部は電場 0。その厚さ $t$ ぶんが「ないもの」になり、間隔が $d-t$ に縮んだのと同じ。入れる位置は<b>どこでもよい</b></li></ol><div class='eq'>$$\begin{aligned}\text{並列：}&\ C=\frac{\varepsilon_0S_1}{d}+\frac{\varepsilon S_2}{d}\\ \text{直列：}&\ \frac1C=\frac{d_1}{\varepsilon_0S}+\frac{d_2}{\varepsilon S}\\ \text{金属板：}&\ C=\frac{\varepsilon_0S}{d-t}\end{aligned}$$</div><p>「つないだまま／切ったあと」の使い分けはそのまま。誘電体を入れると $C$ が増える。<b>つないだまま</b>なら $V$ 一定で $Q=CV$ が増え（電池が電荷を運ぶ）、<b>切ったあと</b>なら $Q$ 一定で $V=\frac QC$ が下がり、$U=\frac{Q^2}{2C}$ も減る（誘電体は極板の間へ引きこまれる）。</p><p class='trap'>縦に重ねたとき、電場も電圧も層ごとに違う。誘電体の中の電場は空気中の $\frac1{\varepsilon_r}$ 倍になり、電圧は「電場 × 層の厚さ」で分かれる。全体の電圧 $V$ をひとつの層にかけてはいけない。</p></div></div></details><div class="ex"><h4>例題</h4><p>$2.0\ \mathrm{\mu F}$ のコンデンサーを $10\ \mathrm V$ で充電し、スイッチを切ってから極板間隔を2倍にした。電圧と、外力がした仕事は？</p>
+<details><summary>解答を見る</summary><p>$Q$ 一定、$C$ は ½ → $V=\mathbf{20\ V}$</p><p>$U$：$\frac12\times2.0\times10^{-6}\times10^2=1.0\times10^{-4}\ \mathrm J$ → $2.0\times10^{-4}\ \mathrm J$。外力の仕事 $=\mathbf{1.0\times10^{-4}\ J}$</p></details></div>
+</section>
+
+<section class="sit" id="s36" data-f="elec">
+<div class="sh"><span class="n">36</span><div><h3>充電したコンデンサーを別のコンデンサーにつなぐ</h3><p class="cue">「C₁ を電圧 V で充電し、充電していない C₂ とつないだ」「つないだあとの電圧」「失われたエネルギー」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="充電したコンデンサーC1と充電していないC2をスイッチでつなぐ">
+<path d="M120 120V60H185M215 60H280V120M120 134V200H280V134" class="ln"/>
+<line x1="185" y1="60" x2="212" y2="44" class="ln"/><circle cx="185" cy="60" r="3" class="dot"/><circle cx="215" cy="60" r="3" class="dot"/>
+<text x="200" y="82" class="m" text-anchor="middle">スイッチ</text>
+<line x1="95" y1="120" x2="145" y2="120" class="ln" stroke-width="4"/><line x1="95" y1="134" x2="145" y2="134" class="ln" stroke-width="4"/>
+<line x1="255" y1="120" x2="305" y2="120" class="ln" stroke-width="4"/><line x1="255" y1="134" x2="305" y2="134" class="ln" stroke-width="4"/>
+<text x="88" y="132" class="v" text-anchor="end">C₁</text><text x="312" y="132" class="v">C₂</text>
+<text x="150" y="112" class="v r" style="font-size:15px">+Q₀</text><text x="150" y="154" class="v b" style="font-size:15px">−Q₀</text>
+<text x="312" y="156" class="m">電荷 0</text>
+<line x1="226" y1="40" x2="270" y2="40" class="V"/><text x="248" y="30" class="b" text-anchor="middle">電荷が移る</text>
+<path d="M120 120V60H185M215 60H280V120" fill="none" style="stroke:var(--red);stroke-width:3"/><line x1="95" y1="120" x2="145" y2="120" style="stroke:var(--red);stroke-width:4"/><line x1="255" y1="120" x2="305" y2="120" style="stroke:var(--red);stroke-width:4"/>
+<text x="200" y="228" class="r" text-anchor="middle" style="font-weight:700">上の極板どうしの電荷の合計は Q₀ のまま</text>
+<text x="200" y="248" class="m" text-anchor="middle">閉じたあと：C₁ と C₂ の電圧が等しくなる</text>
+</svg><figcaption>赤い部分（上の極板2枚とそれをつなぐ導線）はほかとつながっていない（孤立している）。だからその電荷の合計は変わらない。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>電池につながっていない → <b>孤立した部分の電荷の合計が保存</b></li>
+<li>並列につないだあとは<b>電圧が等しい</b></li>
+<li>「電荷保存」と「電圧が等しい」の2式で $Q_1,Q_2$ が出る</li>
+<li>エネルギーは<b>減る</b>（移動のとき導線で熱になる）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$Q_1+Q_2=Q_0\qquad \frac{Q_1}{C_1}=\frac{Q_2}{C_2}$$</div>
+<p class="trap">つなぐ前後で静電エネルギー $\frac12CV^2$ は保存しない。保存するのは電荷。極板の＋と−を逆向きにつなぐと、合計は $Q_1-Q_2$ になる。</p>
+</div></div>
+<details class='deep'><summary>もう一歩：コンデンサーが3つ以上・何度も切りかえる</summary><div class='body'><div class='dfigs'><figure class='dg'><svg class='d' viewBox='0 0 340 256' role='img' aria-label='2つのコンデンサーの直列。間の電極は孤立していて電荷の合計が保存される'><circle cx='24' cy='120' r='4' class='dot'/><text x='24' y='108' text-anchor='middle' class='v'>A</text><line x1='24' y1='120' x2='110' y2='120' class='ln'/><line x1='110' y1='94' x2='110' y2='146' class='ln' stroke-width='4'/><line x1='126' y1='94' x2='126' y2='146' style='stroke:var(--red);stroke-width:4'/><line x1='126' y1='120' x2='214' y2='120' style='stroke:var(--red);stroke-width:3'/><line x1='214' y1='94' x2='214' y2='146' style='stroke:var(--red);stroke-width:4'/><line x1='230' y1='94' x2='230' y2='146' class='ln' stroke-width='4'/><line x1='230' y1='120' x2='316' y2='120' class='ln'/><circle cx='316' cy='120' r='4' class='dot'/><text x='316' y='108' text-anchor='middle' class='v'>B</text><rect x='120' y='90' width='100' height='60' rx='10' fill='none' style='stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 3'/><text x='108' y='84' class='v' text-anchor='end' style='font-size:15px'>+Q₁</text><text x='128' y='84' class='v r' style='font-size:15px'>−Q₁</text><text x='212' y='84' class='v r' text-anchor='end' style='font-size:15px'>+Q₂</text><text x='232' y='84' class='v' style='font-size:15px'>−Q₂</text><text x='118' y='172' class='v' text-anchor='middle'>C₁</text><text x='222' y='172' class='v' text-anchor='middle'>C₂</text><text x='170' y='200' class='r' text-anchor='middle' style='font-weight:700'>孤立（赤）：−Q₁ ＋ Q₂ は変わらない</text><text x='170' y='222' class='m' text-anchor='middle'>初めが 0 なら　Q₁ ＝ Q₂</text><text x='170' y='244' class='m' text-anchor='middle'>A–B 間の電圧 ＝ Q₁/C₁ ＋ Q₂/C₂</text></svg><figcaption>2つのコンデンサーの間の電極（赤）は、電池にも外の回路にもつながっていない。ここだけで電荷の合計が保存される。</figcaption></figure></div><div class='txt'><h4>孤立した部分を数える</h4><ol class='pt'><li>図の中の<b>孤立した導体のまとまり</b>（導線でつながった極板の組）を赤でかこむ</li><li>孤立部分ごとに<b>電荷の和は変わらない</b>（初めが 0 なら 0 のまま）。直列の中間電極では $-Q_1+Q_2=0$ → $Q_1=Q_2$</li><li>閉回路ごとに<b>電圧の式</b>（並列は等しい。直列は足したものが外から加えた電圧）</li><li>未知の電荷の数と式の数が同じになるまで、2・3 を繰り返す</li></ol><div class='eq'>$$\text{並列：}Q_0=(C_1+C_2+C_3)V\qquad\text{直列：}Q_1=Q_2,\ \ V_{AB}=\frac{Q_1}{C_1}+\frac{Q_2}{C_2}$$</div><h4>切りかえをくり返すとき</h4><p>電池 $E$ で $C_1$ を充電 → 電池を外して、充電していない $C_2$ と並列につなぐ、を何度もくり返す。1回ごとに「いまの $C_2$ の電荷 ＋ $C_1$ に入れた電荷」が2つに分かれるので、電圧と $E$ の差は毎回同じ割合で縮む（等比数列）。</p><div class='eq'>$$V_n-E=\frac{C_2}{C_1+C_2}(V_{n-1}-E)\ \Rightarrow\ V_n=E\left\{1-\left(\frac{C_2}{C_1+C_2}\right)^{n}\right\}$$</div><p class='trap'>切りかえるたびに、孤立している部分が変わる。前の段階の電荷を、次の段階の「初めの値」として引きつぐのを忘れない。</p></div></div></details><div class="ex"><h4>例題</h4><p>$2.0\ \mathrm{\mu F}$ のコンデンサーを $30\ \mathrm V$ で充電し、電池を外してから充電していない $1.0\ \mathrm{\mu F}$ とつないだ。つないだあとの電圧と、失われたエネルギーは？</p>
+<details><summary>解答を見る</summary><p>$Q_0=60\ \mathrm{\mu C}$。電圧 $V=\frac{60}{2.0+1.0}=\mathbf{20\ V}$（$Q_1=40$、$Q_2=20\ \mathrm{\mu C}$）</p><p>前 $\frac12\times2.0\times10^{-6}\times30^2=9.0\times10^{-4}\ \mathrm J$、後 $\frac12\times3.0\times10^{-6}\times20^2=6.0\times10^{-4}\ \mathrm J$ → 失われた $\mathbf{3.0\times10^{-4}\ J}$</p></details></div>
+</section>
+
+<h3 class="grp" data-f="elec">直流回路<small>分岐点と1周の式</small></h3>
+<section class="sit" id="s37" data-f="elec">
+<div class="sh"><span class="n">37</span><div><h3>電池が2つある回路（キルヒホッフ）</h3><p class="cue">「起電力 E₁、E₂ の電池と3つの抵抗」「それぞれの抵抗に流れる電流」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="2つの電池と3つの抵抗の回路。電流の仮定と閉回路のたどり方">
+<path d="M60 50H340M60 210H340" class="ln"/>
+<path d="M60 50V70l-10 5l20 10l-20 10l20 10l-20 10l10 5V146M60 156V210" class="ln"/>
+<path d="M200 50V105l-10 5l20 10l-20 10l20 10l-20 10l10 5V210" class="ln"/>
+<path d="M340 50V70l-10 5l20 10l-20 10l20 10l-20 10l10 5V146M340 156V210" class="ln"/>
+<line x1="45" y1="146" x2="75" y2="146" class="ln" stroke-width="3"/><line x1="52" y1="156" x2="68" y2="156" class="ln" stroke-width="5"/>
+<line x1="325" y1="146" x2="355" y2="146" class="ln" stroke-width="3"/><line x1="332" y1="156" x2="348" y2="156" class="ln" stroke-width="5"/>
+<circle cx="200" cy="50" r="4" class="dot"/><circle cx="200" cy="210" r="4" class="dot"/>
+<text x="80" y="100" class="v" style="font-size:15px">R₁</text><text x="214" y="134" class="v" style="font-size:15px">R₃</text><text x="320" y="100" class="v" text-anchor="end" style="font-size:15px">R₂</text>
+<text x="80" y="158" class="v" style="font-size:15px">E₁</text><text x="320" y="158" class="v" text-anchor="end" style="font-size:15px">E₂</text>
+<line x1="60" y1="204" x2="60" y2="176" class="V"/><text x="48" y="194" class="v b" text-anchor="end" style="font-size:15px">I₁</text>
+<line x1="340" y1="204" x2="340" y2="176" class="V"/><text x="352" y="194" class="v b" style="font-size:15px">I₂</text>
+<line x1="200" y1="166" x2="200" y2="200" class="V"/><text x="212" y="190" class="v b" style="font-size:15px">I₃</text>
+<path d="M108.9 123.9A22 22 0 1 1 116 147" fill="none" style="stroke:var(--red);stroke-width:1.5;marker-end:url(#aR)"/>
+<path d="M248.9 123.9A22 22 0 1 1 256 147" fill="none" style="stroke:var(--red);stroke-width:1.5;marker-end:url(#aR)"/>
+<text x="130" y="186" class="r" text-anchor="middle" style="font-size:12px">ループ1</text><text x="270" y="186" class="r" text-anchor="middle" style="font-size:12px">ループ2</text>
+<text x="200" y="36" class="m" text-anchor="middle">分岐点：I₁ + I₂ = I₃</text>
+<text x="200" y="240" class="m" text-anchor="middle">電池の長い線が＋極</text>
+</svg><figcaption>電流の向きは仮に決めてよい（青）。答えが負なら逆向きに流れている。赤い矢印の向きに閉回路を1周して式を立てる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>各枝の電流を<b>仮定</b>して名前をつける（向きは適当でよい）</li>
+<li><b>分岐点</b>：入る電流の和 ＝ 出る電流の和</li>
+<li><b>閉回路を1周</b>：起電力の和 ＝ 抵抗での電圧降下 $RI$ の和</li>
+<li>未知数の数だけ式を立てて連立</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$I_3=I_1+I_2\qquad E_1=R_1I_1+R_3I_3\qquad E_2=R_2I_2+R_3I_3$$</div>
+<p class="trap">1周する向きと電流の向きが逆の抵抗では $-RI$、電池を−極から＋極へ通らない（逆向き）ときは $-E$。符号はたどる向きで決まる。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>$E_1=6.0\ \mathrm V$、$E_2=4.0\ \mathrm V$、$R_1=2.0\ \Omega$、$R_2=1.0\ \Omega$、$R_3=2.0\ \Omega$（電池の内部抵抗は無視）。各電流は？</p>
+<details><summary>解答を見る</summary><p>ループ1：$6.0=2.0I_1+2.0(I_1+I_2)$　ループ2：$4.0=1.0I_2+2.0(I_1+I_2)$</p><p>整理して $4I_1+2I_2=6$、$2I_1+3I_2=4$ → $I_1=\mathbf{1.25\ A}$、$I_2=\mathbf{0.50\ A}$、$I_3=\mathbf{1.75\ A}$（どれも正なので仮定どおりの向き）</p></details></div>
+</section>
+
+<section class="sit" id="s38" data-f="elec">
+<div class="sh"><span class="n">38</span><div><h3>コンデンサーを含む直流回路</h3><p class="cue">「スイッチを入れた直後の電流」「十分に時間がたったあとのコンデンサーの電荷」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="抵抗R1の先に抵抗R2とコンデンサーCが並列につながった回路">
+<path d="M50 124V50H90M120 50H140l5 -10l10 20l10 -20l10 20l10 -20l10 20l5 -10H340V124M340 136V210H50V136" class="ln"/>
+<line x1="90" y1="50" x2="116" y2="36" class="ln"/><circle cx="90" cy="50" r="3" class="dot"/><circle cx="120" cy="50" r="3" class="dot"/>
+<path d="M260 50V105l-10 5l20 10l-20 10l20 10l-20 10l10 5V210" class="ln"/>
+<line x1="35" y1="124" x2="65" y2="124" class="ln" stroke-width="3"/><line x1="42" y1="136" x2="58" y2="136" class="ln" stroke-width="5"/>
+<line x1="320" y1="124" x2="360" y2="124" class="ln" stroke-width="4"/><line x1="320" y1="136" x2="360" y2="136" class="ln" stroke-width="4"/>
+<circle cx="260" cy="50" r="4" class="dot"/><circle cx="260" cy="210" r="4" class="dot"/>
+<text x="72" y="136" class="v">E</text><text x="105" y="28" class="m" text-anchor="middle">S</text>
+<text x="170" y="30" class="v" text-anchor="middle" style="font-size:15px">R₁</text><text x="274" y="134" class="v" style="font-size:15px">R₂</text><text x="366" y="136" class="v">C</text>
+<rect x="20" y="222" width="174" height="32" rx="6" style="fill:var(--soft)"/><text x="107" y="243" text-anchor="middle"><tspan class="r" style="font-weight:700">直後</tspan>：C は<tspan style="font-weight:700">ただの導線</tspan></text>
+<rect x="206" y="222" width="174" height="32" rx="6" style="fill:var(--soft)"/><text x="293" y="243" text-anchor="middle"><tspan class="r" style="font-weight:700">十分後</tspan>：C は<tspan style="font-weight:700">切れた導線</tspan></text>
+</svg><figcaption>直後は電荷 0 なので電圧 0（導線と同じ）→ $R_2$ には流れない。十分後は充電が終わり C に電流は流れない → $R_1,R_2$ の直列回路。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>スイッチ直後</b>：コンデンサーの電荷は 0 → 電圧 0 → <b>導線</b>とみなす</li>
+<li><b>十分時間後</b>：充電完了で電流 0 → <b>切れた導線</b>とみなす</li>
+<li>そのときのコンデンサーの電圧は、<b>並列につながった部分の電圧</b>と同じ</li>
+<li>電荷は $Q=CV$</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\text{直後：}I=\frac E{R_1}\qquad\text{十分後：}I=\frac E{R_1+R_2},\ V_C=R_2I$$</div>
+<p class="trap">「十分時間後にコンデンサーの電圧は E」とは限らない。C と並列の部分（ここでは $R_2$）の電圧になる。直列に入っているときだけ E。</p>
+</div></div>
+<details class='deep'><summary>もう一歩：コンデンサーが2つ以上・スイッチを切りかえる</summary><div class='body'><div class='dfigs'><figure class='dg'><svg class='d' viewBox='0 0 400 260' role='img' aria-label='電池と抵抗に、2つのコンデンサーの直列がつながった回路。十分後は電流0で、電圧が容量の逆比に分かれる'><path d='M50 118V50H130l6 -10l10 20l10 -20l10 20l10 -20l8 10H250V96M250 108V150M250 162V210H50V130' class='ln'/><line x1='35' y1='118' x2='65' y2='118' class='ln' stroke-width='3'/><line x1='42' y1='130' x2='58' y2='130' class='ln' stroke-width='5'/><line x1='235' y1='96' x2='265' y2='96' class='ln' stroke-width='4'/><line x1='235' y1='108' x2='265' y2='108' style='stroke:var(--red);stroke-width:4'/><line x1='250' y1='108' x2='250' y2='150' style='stroke:var(--red);stroke-width:3'/><line x1='235' y1='150' x2='265' y2='150' style='stroke:var(--red);stroke-width:4'/><line x1='235' y1='162' x2='265' y2='162' class='ln' stroke-width='4'/><text x='72' y='128' class='v'>E</text><text x='162' y='30' class='v' text-anchor='middle' style='font-size:15px'>R</text><text x='226' y='106' class='v' text-anchor='end' style='font-size:15px'>C₁</text><text x='226' y='160' class='v' text-anchor='end' style='font-size:15px'>C₂</text><text x='276' y='104' class='b' style='font-size:13px'>V₁ ＝ C₂E /(C₁＋C₂)</text><text x='276' y='160' class='b' style='font-size:13px'>V₂ ＝ C₁E /(C₁＋C₂)</text><text x='276' y='132' class='r' style='font-size:12px'>中間の電極は孤立</text><text x='62' y='96' class='r' style='font-weight:700'>十分後：電流 0</text><text x='62' y='114' class='m' style='font-size:12.5px'>R の電圧降下 0</text><text x='62' y='160' class='m' style='font-size:12.5px'>→ E は C₁・C₂ に</text><text x='62' y='178' class='m' style='font-size:12.5px'>　容量の逆比で分配</text><text x='200' y='236' text-anchor='middle' style='font-size:13px'>直列の合成容量 ＝ C₁C₂ /(C₁＋C₂)</text><text x='200' y='254' class='m' text-anchor='middle' style='font-size:13px'>電荷 Q ＝ 合成容量 × E（C₁ も C₂ も同じ Q）</text></svg><figcaption>十分後は電流が 0 なので、抵抗 R の両端は同電位。電池の E が、コンデンサーの直列にそのままかかる。</figcaption></figure><figure class='dg'><svg class='d' viewBox='0 0 400 172' role='img' aria-label='スイッチを入れてからの電流と電荷の時間変化のグラフ'><line x1='40' y1='120' x2='190' y2='120' class='ln' style='marker-end:url(#aK)'/><line x1='40' y1='122' x2='40' y2='16' class='ln' style='marker-end:url(#aK)'/><text x='46' y='22' class='v'>I</text><text x='190' y='136' class='v' text-anchor='end'>t</text><path d='M40 30 45.8 43.8 51.7 55.5 57.5 65.4 63.3 73.8 69.2 80.9 75 86.9 80.8 92 86.7 96.3 92.5 99.9 98.3 103 104.2 105.6 110 107.8 115.8 109.7 121.7 111.3 127.5 112.6 133.3 113.7 139.2 114.7 145 115.5 150.8 116.2 156.7 116.8 162.5 117.3 168.3 117.7 174.2 118.1 180 118.4' style='fill:none;stroke:var(--red);stroke-width:3' transform='translate(0 0)'/><line x1='230' y1='120' x2='380' y2='120' class='ln' style='marker-end:url(#aK)'/><line x1='230' y1='122' x2='230' y2='16' class='ln' style='marker-end:url(#aK)'/><text x='236' y='22' class='v'>Q</text><text x='380' y='136' class='v' text-anchor='end'>t</text><line x1='230' y1='30' x2='376' y2='30' class='aux'/><path d='M230 120 235.8 106.2 241.7 94.5 247.5 84.6 253.3 76.2 259.2 69.1 265 63.1 270.8 58 276.7 53.7 282.5 50.1 288.3 47 294.2 44.4 300 42.2 305.8 40.3 311.7 38.7 317.5 37.4 323.3 36.3 329.2 35.3 335 34.5 340.8 33.8 346.7 33.2 352.5 32.7 358.3 32.3 364.2 31.9 370 31.6' style='fill:none;stroke:var(--blue);stroke-width:3'/><text x='44' y='152' class='r' style='font-size:12.5px'>電流：直後が最大 → 0 へ</text><text x='234' y='152' class='b' style='font-size:12.5px'>電荷：0 → 一定値へ</text><text x='234' y='168' class='m' style='font-size:12px'>グラフの傾き ＝ 電流</text><text x='44' y='168' class='m' style='font-size:12px'>目安の時間 ＝ 抵抗 × 容量</text></svg><figcaption>直後の電流が最大で、電荷が増えるほど電流は減る。電荷のグラフの傾きが、そのまま電流。</figcaption></figure></div><div class='txt'><h4>コンデンサーが2つ以上あるときの読み方</h4><ol class='pt'><li><b>十分時間後</b>はどのコンデンサーにも電流が流れない → コンデンサーにつながる抵抗の電圧降下は 0（その抵抗の両端は<b>等電位</b>）</li><li>抵抗を取りのぞいた「コンデンサーだけの回路」として電圧を割りふる。直列なら電荷が等しく、電圧は<b>容量の逆比</b></li><li><b>直後</b>は、電荷 0 のコンデンサーを導線とみなして電流を求める。初めから電荷があるなら、その電圧を<b>もうひとつの電池</b>として扱う</li><li>スイッチを切りかえるときは、前の状態の電荷を<b>初めの値</b>として引きつぐ。孤立部分の電荷保存も使う（→ 36）</li></ol><div class='eq'>$$\text{直列：}V_1=\frac{C_2}{C_1+C_2}E,\ V_2=\frac{C_1}{C_1+C_2}E\qquad\text{並列：}C=C_1+C_2$$</div><p class='trap'>コンデンサーが2つ直列でも、E がそのまま片方にかかるのではない。電圧は容量に反比例するので、<b>容量の小さいほう</b>に大きな電圧がかかる。</p></div></div></details><div class="ex"><h4>例題</h4><p>$E=12\ \mathrm V$、$R_1=4.0\ \Omega$、$R_2=2.0\ \Omega$、$C=5.0\ \mathrm{\mu F}$。スイッチ直後に $R_1$ を流れる電流と、十分後のコンデンサーの電荷は？</p>
+<details><summary>解答を見る</summary><p>直後：$I=\frac{12}{4.0}=\mathbf{3.0\ A}$（$R_2$ には流れない）</p><p>十分後：$I=\frac{12}{6.0}=2.0\ \mathrm A$、$V_C=2.0\times2.0=4.0\ \mathrm V$ → $Q=5.0\times10^{-6}\times4.0=\mathbf{2.0\times10^{-5}\ C}$</p></details></div>
+</section>
+
+<h3 class="grp" data-f="elec">電流と磁場<small>右ねじで磁場、左手で力</small></h3>
+<section class="sit" id="s39" data-f="elec">
+<div class="sh"><span class="n">39</span><div><h3>平行な2本の電流</h3><p class="cue">「距離 r 離れた平行な導線に電流 I₁、I₂」「導線が受ける力の向きと大きさ」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="同じ向きの平行電流は引き合う。片方がつくる磁場の中にもう片方がある">
+<line x1="150" y1="34" x2="150" y2="222" class="th"/><line x1="250" y1="34" x2="250" y2="222" class="th"/>
+<line x1="150" y1="216" x2="150" y2="172" class="V"/><text x="138" y="200" class="v b" text-anchor="end" style="font-size:15px">I₁</text>
+<line x1="250" y1="216" x2="250" y2="172" class="V"/><text x="262" y="200" class="v b" style="font-size:15px">I₂</text>
+<g class="m" style="font-size:18px" text-anchor="middle"><text x="200" y="76">⊗</text><text x="200" y="196">⊗</text><text x="300" y="66">⊗</text><text x="300" y="214">⊗</text><text x="100" y="76">⊙</text><text x="100" y="196">⊙</text></g>
+<line x1="150" y1="130" x2="192" y2="130" class="F"/><text x="168" y="122" class="v r">F</text>
+<line x1="250" y1="130" x2="208" y2="130" class="F"/><text x="226" y="122" class="v r">F</text>
+<text x="200" y="22" class="m" text-anchor="middle">I₁ のつくる磁場：右側は ⊗（表→裏）、左側は ⊙</text>
+<text x="290" y="122" class="r" style="font-weight:700">同じ向き</text><text x="290" y="140" class="r">→ 引き合う</text>
+<text x="290" y="166" class="m">逆向きなら</text><text x="290" y="182" class="m">→ 反発</text>
+<line x1="150" y1="242" x2="250" y2="242" class="K"/><text x="200" y="258" class="v" text-anchor="middle" style="font-size:15px">r</text>
+</svg><figcaption>導線2は、導線1がつくる磁場 $B_1$（⊗）の中を流れる電流。フレミングの左手で力は導線1の向き。導線1も同じ大きさで引かれる（作用・反作用）。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>まず<b>片方の電流がつくる磁場</b>を、もう片方の位置で求める</li>
+<li>その磁場の中の電流が受ける力 $F=IBl$（向きはフレミングの左手）</li>
+<li>2本は<b>作用・反作用</b>で同じ大きさの力</li>
+<li><b>同じ向きは引き合い、逆向きは反発</b></li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$B_1=\frac{\mu_0I_1}{2\pi r}\qquad F=I_2B_1l=\frac{\mu_0I_1I_2}{2\pi r}l$$</div>
+<p class="trap">導線自身がつくる磁場から自分は力を受けない。磁場の向きは右ねじの法則、力の向きは左手——使う法則が2つあることに注意。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>$0.10\ \mathrm m$ 離れた平行な導線に、同じ向きに $2.0\ \mathrm A$ ずつ流す。導線 $1.0\ \mathrm m$ あたりが受ける力は？（$\mu_0=4\pi\times10^{-7}$）</p>
+<details><summary>解答を見る</summary><p>$B_1=\frac{4\pi\times10^{-7}\times2.0}{2\pi\times0.10}=4.0\times10^{-6}\ \mathrm T$</p><p>$F=2.0\times4.0\times10^{-6}\times1.0=\mathbf{8.0\times10^{-6}\ N}$（引き合う向き）</p></details></div>
+</section>
+
+<section class="sit" id="s40" data-f="elec">
+<div class="sh"><span class="n">40</span><div><h3>磁場に飛びこむ荷電粒子</h3><p class="cue">「速さ v の陽子が、磁場に垂直に入射した」「軌道の半径」「磁場から出るまでの時間」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="磁場中で荷電粒子が半円を描く。ローレンツ力は常に中心向き">
+<line x1="150" y1="14" x2="150" y2="246" class="aux" style="stroke:var(--ink)"/>
+<g class="m" style="font-size:18px" text-anchor="middle"><text x="300" y="66">⊗</text><text x="300" y="136">⊗</text><text x="300" y="206">⊗</text><text x="360" y="66">⊗</text><text x="360" y="136">⊗</text><text x="360" y="206">⊗</text></g>
+<text x="330" y="246" class="m" text-anchor="middle">磁場 B（表→裏）</text>
+<text x="20" y="30" class="m">磁場なし</text>
+<line x1="30" y1="210" x2="146" y2="210" class="ln" stroke-width="1.5"/>
+<line x1="60" y1="210" x2="110" y2="210" class="V"/><text x="80" y="200" class="v b">v</text>
+<path d="M150 210A80 80 0 0 0 150 50" fill="none" style="stroke:var(--ink);stroke-width:2"/>
+<line x1="150" y1="50" x2="100" y2="50" style="stroke:var(--ink);stroke-width:1.5;marker-end:url(#aK)"/>
+<circle cx="150" cy="130" r="3" class="dot"/>
+<line x1="150" y1="130" x2="230" y2="130" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3"/><text x="186" y="124" class="v">r</text>
+<circle cx="206.6" cy="186.6" r="7" style="fill:var(--red)"/><text x="206.6" y="191" text-anchor="middle" style="font-size:12px;fill:#fff;font-weight:700">+</text>
+<line x1="206.6" y1="186.6" x2="241" y2="152" class="V"/><text x="246" y="150" class="v b">v</text>
+<line x1="206.6" y1="186.6" x2="178.3" y2="158.3" class="F"/><text x="172" y="176" class="r" text-anchor="end" style="font-weight:700">qvB</text>
+</svg><figcaption>ローレンツ力はいつも速度に垂直 → 速さは変わらず、力は円の中心を向く。半円を描いて出ていく。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>ローレンツ力は速度に垂直 → <b>仕事 0 → 速さ一定</b></li>
+<li>その力が<b>向心力</b>になって等速円運動</li>
+<li>向きはフレミングの左手（電流の向き＝正電荷の進む向き。負電荷は逆に曲がる）</li>
+<li>周期は<b>速さによらない</b></li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$m\frac{v^2}r=qvB\qquad r=\frac{mv}{qB}\qquad T=\frac{2\pi m}{qB}$$</div>
+<p class="trap">磁場の中にいる時間は半周分なので $\frac T2$。速くしても半径が大きくなるだけで、時間は変わらない。</p>
+</div></div>
+<details class='deep'><summary>もう一歩：電場もある・磁場に斜めに入る</summary><div class='body'><div class='dfigs'><figure class='dg'><svg class='d' viewBox='0 0 400 210' role='img' aria-label='電場と磁場が直交する領域で、電気力とローレンツ力がつりあって粒子が直進する速度選択器'><rect x='80' y='30' width='240' height='8' class='ob' style='fill:var(--rs)'/><rect x='80' y='172' width='240' height='8' class='ob' style='fill:var(--gas)'/><text x='70' y='40' class='r' text-anchor='end' style='font-weight:700'>＋</text><text x='70' y='182' class='b' text-anchor='end' style='font-weight:700'>−</text><line x1='120' y1='46' x2='120' y2='164' class='Fc' style='stroke-width:1.2'/><line x1='280' y1='46' x2='280' y2='164' class='Fc' style='stroke-width:1.2'/><text x='290' y='110' class='v r'>E</text><g class='m' style='font-size:18px' text-anchor='middle'><text x='160' y='80'>⊗</text><text x='240' y='80'>⊗</text><text x='160' y='150'>⊗</text><text x='240' y='150'>⊗</text></g><line x1='20' y1='105' x2='390' y2='105' class='aux'/><circle cx='200' cy='105' r='8' style='fill:var(--red)'/><text x='200' y='109' text-anchor='middle' style='font-size:12px;fill:#fff;font-weight:700'>+</text><line x1='212' y1='105' x2='256' y2='105' class='V'/><text x='234' y='96' class='v b'>v</text><line x1='200' y1='96' x2='200' y2='58' class='F'/><text x='208' y='66' class='v r'>qvB</text><line x1='200' y1='114' x2='200' y2='152' class='F'/><text x='208' y='148' class='v r'>qE</text><text x='200' y='202' class='r' text-anchor='middle' style='font-weight:700'>qE ＝ qvB　→　v ＝ E / B</text></svg><figcaption>電場（下向き）と磁場（紙面の表から裏）が直交する領域。正電荷が右へ進むとき、電気力は下、ローレンツ力は上。つりあう速さだけが直進できる。</figcaption></figure><figure class='dg'><svg class='d' viewBox='0 0 400 212' role='img' aria-label='磁場に斜めに入った荷電粒子がらせん運動をする。ピッチは平行成分に周期をかけたもの'><line x1='20' y1='100' x2='388' y2='100' class='aux' style='marker-end:url(#aK)'/><text x='376' y='90' class='v'>B</text><path d='M50 100 55.6 126.5 54.5 145 53.4 142.8 55.4 113.9 59 100 71.4 73.5 89.4 57.2 109.6 57.2 127.6 73.5 140 100 145.6 126.5 144.5 145 143.4 142.8 145.4 113.9 149 100 161.4 73.5 179.4 57.2 199.6 57.2 217.6 73.5 230 100 235.6 126.5 234.5 145 233.4 142.8 235.4 113.9 239 100 251.4 73.5 269.4 57.2 289.6 57.2 307.6 73.5 320 100' style='fill:none;stroke:var(--ink);stroke-width:2;marker-end:url(#aK)'/><line x1='54.5' y1='145' x2='54.5' y2='188' class='aux'/><line x1='144.5' y1='145' x2='144.5' y2='188' class='aux'/><line x1='54.5' y1='186' x2='144.5' y2='186' class='K'/><text x='99.5' y='206' class='v' text-anchor='middle' style='font-size:15px'>ピッチ p</text><text x='20' y='26' class='b' style='font-size:13px'>v∥：B に平行 → 力なし、等速で進む</text><text x='20' y='44' class='b' style='font-size:13px'>v⊥：B に垂直 → 等速円運動</text></svg><figcaption>磁場と平行な成分は進み続け、垂直な成分は円を描く。合わせるとらせんになる。</figcaption></figure></div><div class='txt'><h4>場がふえたら、力を足して考える</h4><ol class='pt'><li><b>電場と磁場の両方</b>があるときは、電気力 $qE$ とローレンツ力 $qvB$ を<b>ベクトルで足す</b>。ローレンツ力だけが「速度に垂直で仕事 0」で、電気力は仕事をして速さを変える</li><li>2つが逆向きでつりあうと直進する。そのときの速さは<b>質量や電荷によらず</b> $\frac EB$（速度選択器）</li><li>磁場に<b>斜めに</b>入ったら、速度を B に<b>平行な成分と垂直な成分</b>に分ける</li><li>垂直成分 → 円運動（$r=\frac{mv_\perp}{qB}$）、平行成分 → 等速。<b>合わせるとらせん</b></li><li>電圧 $V$ で加速してから磁場に入れるなら、$qV=\frac12mv^2$ とつなぐ（質量分析）。同じ電圧なら重い粒子ほど半径が大きい</li></ol><div class='eq'>$$qE=qvB\ \Rightarrow\ v=\frac EB\qquad p=v_\parallel T=\frac{2\pi m\,v_\parallel}{qB}\qquad r=\frac1B\sqrt{\frac{2mV}{q}}$$</div><p class='trap'>らせんの周期 $T=\frac{2\pi m}{qB}$ は、斜めに入っても変わらない（円運動の部分だけで決まる）。B と平行に入ったときは力が 0 で、そのまま直進する。</p></div></div></details><div class="ex"><h4>例題</h4><p>陽子（質量 $1.67\times10^{-27}\ \mathrm{kg}$、電荷 $1.6\times10^{-19}\ \mathrm C$）が $1.0\times10^6\ \mathrm{m/s}$ で $B=0.10\ \mathrm T$ の磁場に垂直に入射した。軌道半径は？</p>
+<details><summary>解答を見る</summary><p>$r=\frac{mv}{qB}=\frac{1.67\times10^{-27}\times1.0\times10^6}{1.6\times10^{-19}\times0.10}\fallingdotseq\mathbf{0.10\ m}$</p></details></div>
+</section>
+
+<h3 class="grp" data-f="elec">電磁誘導<small>変化を妨げる向き</small></h3>
+<section class="sit" id="s41" data-f="elec">
+<div class="sh"><span class="n">41</span><div><h3>磁石をコイルに近づける（レンツの法則）</h3><p class="cue">「棒磁石の N 極をコイルに近づけた」「検流計に流れる電流の向き」「誘導起電力の大きさ」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="磁石を近づけると、コイルは磁石に反発する向きの磁場をつくる">
+<rect x="30" y="112" width="50" height="36" style="fill:var(--gas);stroke:var(--ink);stroke-width:2"/><rect x="80" y="112" width="50" height="36" style="fill:var(--rs);stroke:var(--ink);stroke-width:2"/>
+<text x="55" y="136" text-anchor="middle" class="b" style="font-weight:700;font-size:16px">S</text><text x="105" y="136" text-anchor="middle" class="r" style="font-weight:700;font-size:16px">N</text>
+<line x1="50" y1="96" x2="118" y2="96" class="V"/><text x="124" y="100" class="v b">v</text>
+<line x1="136" y1="130" x2="176" y2="130" style="stroke:var(--mute);stroke-width:2;stroke-dasharray:4 3;marker-end:url(#aK)"/>
+<text x="80" y="176" class="m" text-anchor="middle">磁石の磁場（増える）</text>
+<g fill="none" style="stroke:var(--ink);stroke-width:2"><ellipse cx="190" cy="130" rx="7" ry="34"/><ellipse cx="210" cy="130" rx="7" ry="34"/><ellipse cx="230" cy="130" rx="7" ry="34"/><ellipse cx="250" cy="130" rx="7" ry="34"/><ellipse cx="270" cy="130" rx="7" ry="34"/><ellipse cx="290" cy="130" rx="7" ry="34"/></g>
+<line x1="290" y1="130" x2="196" y2="130" class="V" style="stroke-width:3.5"/>
+<text x="240" y="76" class="b" text-anchor="middle" style="font-weight:700">誘導電流がつくる磁場</text>
+<text x="176" y="104" class="r" text-anchor="end" style="font-weight:700;font-size:18px">N</text><text x="306" y="104" class="b" style="font-weight:700;font-size:18px">S</text>
+<path d="M190 164V220H228M252 220H290V164" class="ln" stroke-width="1.5"/>
+<circle cx="240" cy="220" r="12" class="ln" stroke-width="1.5"/><text x="240" y="225" text-anchor="middle" style="font-weight:700">G</text>
+<text x="240" y="250" class="m" text-anchor="middle">検流計</text>
+<text x="20" y="30" class="r" style="font-weight:700">N 極どうしで反発 ＝ 近づくのを妨げる</text>
+</svg><figcaption>コイルを貫く右向きの磁束が増える → コイルはそれを打ち消す左向きの磁場をつくる → 左端が N 極になり、磁石を押し返す。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>コイルを貫く<b>磁束が増えるか減るか</b>を見る</li>
+<li>誘導電流は<b>その変化を妨げる向き</b>の磁場をつくる（レンツの法則）</li>
+<li>近づける → 反発するように、遠ざける → 引きとめるように</li>
+<li>磁場の向きから<b>右ねじ</b>で電流の向きを決める</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$V=-N\frac{\Delta\Phi}{\Delta t}\qquad I=\frac VR$$</div>
+<p class="trap">誘導電流がつくる磁場は「磁石の磁場と逆向き」とは限らない。<b>変化を妨げる</b>向き。遠ざけるとき（磁束が減るとき）は磁石の磁場と<b>同じ向き</b>になる。</p>
+</div></div>
+<details class='deep'><summary>もう一歩：磁束密度 B そのものが変化する・磁場の範囲がせまい</summary><div class='body'><div class='dfigs'><figure class='dg'><svg class='d' viewBox='0 0 400 262' role='img' aria-label='磁束密度Bの時間変化のグラフと、対応する誘導起電力のグラフ。傾きが起電力になる'><line x1='60' y1='110' x2='392' y2='110' class='ln' style='marker-end:url(#aK)'/><line x1='60' y1='124' x2='60' y2='20' class='ln' style='marker-end:url(#aK)'/><text x='68' y='28' class='v'>B</text><text x='390' y='128' class='v' text-anchor='end'>t</text><path d='M60 110L140 40H220L380 110' style='fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round'/><text x='322' y='56' class='m'>傾き ΔB/Δt</text><path d='M140 40V252M220 40V252' class='aux'/><line x1='60' y1='200' x2='392' y2='200' class='ln' style='marker-end:url(#aK)'/><line x1='60' y1='254' x2='60' y2='150' class='ln' style='marker-end:url(#aK)'/><text x='68' y='158' class='v'>V</text><text x='390' y='218' class='v' text-anchor='end'>t</text><path d='M60 228H140V200H220V186H380' style='fill:none;stroke:var(--red);stroke-width:3'/><text x='100' y='176' class='b' text-anchor='middle' style='font-size:12.5px'>B 増加</text><text x='180' y='176' class='m' text-anchor='middle' style='font-size:12.5px'>一定 → 0</text><text x='300' y='176' class='b' text-anchor='middle' style='font-size:12.5px'>ゆるやかに減少</text><text x='386' y='250' class='m' text-anchor='end' style='font-size:12px'>傾きがゆるいほど起電力は小さい</text></svg><figcaption>上が B の時間変化、下がその起電力（向きつき）。傾き一定の区間は一定の起電力、水平の区間は 0、傾きの符号が変わると向きが逆になる。</figcaption></figure><figure class='dg'><svg class='d' viewBox='0 0 400 192' role='img' aria-label='コイルの面積より小さい範囲だけに磁場があるとき、貫く磁束は磁場のある範囲の面積で決まる'><rect x='30' y='28' width='190' height='140' class='ln' stroke-width='2.5'/><circle cx='125' cy='98' r='46' class='gas' style='stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 3'/><g class='m' style='font-size:16px' text-anchor='middle'><text x='105' y='84'>⊗</text><text x='145' y='84'>⊗</text><text x='125' y='104'>⊗</text><text x='105' y='124'>⊗</text><text x='145' y='124'>⊗</text></g><text x='30' y='20' style='font-size:13px'>コイル（面積 S）</text><text x='125' y='186' class='b' text-anchor='middle' style='font-size:13px'>磁場のある範囲 S′</text><text x='240' y='70' class='m'>貫く磁束は</text><text x='240' y='94' class='r' style='font-weight:700;font-size:16px'>Φ ＝ B S′</text><text x='240' y='122' class='m'>コイル全体の面積</text><text x='240' y='140' class='m'>S ではない</text></svg><figcaption>磁場がコイルの一部にしかないとき、磁束に数えるのは磁場が貫いている部分だけ。</figcaption></figure></div><div class='txt'><h4>磁束を変える3つの方法</h4><ol class='pt'><li><b>何が変わるか</b>を決める：$B$、$S$、$\theta$ のどれか（同時に2つ変わる問題もある）</li><li>磁束 $\Phi=BS\cos\theta$ を<b>時間の関数として書き</b>、変化の割合をとる</li><li>グラフで与えられたら、<b>グラフの傾き ＝ 起電力の大きさ</b>で読む</li><li>向きはレンツの法則（増えるなら妨げる向き、減るなら引きとめる向き）。誘導電流が流れ出る側の端が<b>＋極</b>（コイルを電池に見立てる）</li><li>磁場がコイルの<b>一部だけ</b>のときは、磁場が貫いている面積 $S'$ で数える</li></ol><div class='scroll'><table><thead><tr><th>変わるもの</th><th>起電力</th><th>出てくる状況</th></tr></thead><tbody><tr><td>$B$</td><td>$V=-NS\frac{\Delta B}{\Delta t}$</td><td>電磁石の電流が変わる、B−t グラフ</td></tr><tr><td>$S$</td><td>$V=-NB\frac{\Delta S}{\Delta t}$</td><td>導体棒でレールの回路が広がる（→ 42）、コイルが磁場に出入りする</td></tr><tr><td>$\theta$</td><td>$V=NBS\omega\sin\omega t$</td><td>コイルを回す（発電機）</td></tr></tbody></table></div><p class='trap'>起電力が大きいのは「B が大きいとき」ではなく「B が速く変わるとき」。B が大きくても一定なら起電力は 0 で、電流も流れない。</p></div></div></details><div class="ex"><h4>例題</h4><p>巻数 100 のコイルを貫く磁束が、$0.10\ \mathrm s$ の間に $2.0\times10^{-3}\ \mathrm{Wb}$ から $6.0\times10^{-3}\ \mathrm{Wb}$ に一様に増えた。誘導起電力と、全抵抗 $20\ \Omega$ のときの電流は？</p>
+<details><summary>解答を見る</summary><p>$V=100\times\frac{4.0\times10^{-3}}{0.10}=\mathbf{4.0\ V}$</p><p>$I=\frac{4.0}{20}=\mathbf{0.20\ A}$</p></details></div>
+</section>
+
+<section class="sit" id="s42" data-f="elec">
+<div class="sh"><span class="n">42</span><div><h3>磁場中のレールを動く導体棒</h3><p class="cue">「磁束密度 B の中で、導体棒を速さ v で動かす」「一定の力で引くと最終的な速さは？」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="磁場中のレールの上を動く導体棒。誘導電流と、運動を妨げる力">
+<path d="M80 70H370M80 190H370" class="ln" stroke-width="2.5"/>
+<path d="M80 70V96L68 102L92 114L68 126L92 138L68 150L92 162L80 168V190" class="ln"/>
+<text x="60" y="134" class="v" text-anchor="end">R</text>
+<g class="m" style="font-size:18px" text-anchor="middle"><text x="130" y="106">⊗</text><text x="170" y="106">⊗</text><text x="130" y="170">⊗</text><text x="320" y="106">⊗</text><text x="355" y="106">⊗</text><text x="320" y="170">⊗</text><text x="355" y="170">⊗</text></g>
+<line x1="250" y1="58" x2="250" y2="202" class="th"/>
+<line x1="250" y1="130" x2="306" y2="130" class="V"/><text x="292" y="122" class="v b">v</text>
+<line x1="238" y1="178" x2="238" y2="88" style="stroke:var(--ink);stroke-width:2;marker-end:url(#aK)"/><text x="230" y="96" class="v" text-anchor="end">I</text>
+<line x1="250" y1="150" x2="198" y2="150" class="F"/><text x="194" y="146" class="v r" text-anchor="end">F = IBl</text>
+<text x="80" y="36" class="m">磁場 B：紙面の表から裏へ（⊗）</text>
+<line x1="386" y1="72" x2="386" y2="188" class="K"/><text x="378" y="214" class="v">l</text>
+</svg><figcaption>棒が動くと回路を貫く磁束が増える → 誘導電流 → 電流が磁場から受ける力は<b>運動を妨げる向き</b>。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>棒が<b>電池</b>になる：起電力 $V=vBl$</li>
+<li>回路の式で電流：$I=\frac VR$</li>
+<li>棒が受ける力 $F=IBl$ は<b>速度と逆向き</b>（レンツの法則）</li>
+<li>一定の力で引くと、速くなるほどブレーキが強まり、<b>力がつりあう終端速度</b>に落ち着く</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$V=vBl\qquad I=\frac{vBl}R\qquad F=\frac{vB^2l^2}R$$</div>
+<p class="trap">エネルギーの確認：外力の仕事率 $Fv$ ＝ 抵抗の消費電力 $I^2R$。答えが合わなければどこかが違う。</p>
+</div></div>
+<details class='deep'><summary>もう一歩：棒の運動のしかたが変わる（斜面・コンデンサー・2本の棒・回転）</summary><div class='body'><div class='dfigs'><figure class='dg'><svg class='d' viewBox='0 0 400 250' role='img' aria-label='斜面のレールの上の棒に働く力。重力の斜面成分と、誘導電流が受ける力が斜面方向でつりあう'><path d='M40 220H360V60Z' class='ob' style='fill:var(--soft)'/><path d='M90 220A50 50 0 0 0 84.7 197.6' class='ln' stroke-width='1.5'/><text x='96' y='214' class='v'>θ</text><path d='M177.6 137.8L209.6 201.8L241.6 185.8' class='aux'/><circle cx='209.6' cy='121.8' r='12' class='ob'/><line x1='209.6' y1='121.8' x2='209.6' y2='201.8' class='F'/><line x1='209.6' y1='121.8' x2='177.6' y2='57.8' class='F'/><line x1='209.6' y1='121.8' x2='241.8' y2='105.7' class='F' style='stroke-width:3.5'/><line x1='209.6' y1='121.8' x2='177.6' y2='137.8' class='Fc'/><text x='218' y='200' class='v r'>mg</text><text x='166' y='54' class='v r'>N</text><text x='250' y='104' class='v r'>IBl</text><text x='172' y='156' class='v r' text-anchor='end' style='font-size:15px'>mg sinθ</text><text x='20' y='30' class='m'>磁場 B は斜面に垂直</text><text x='20' y='50' class='r' style='font-weight:700'>終端：IBl ＝ mg sinθ</text></svg><figcaption>棒を断面から見た図。下り坂を滑る棒は、速くなるほど上向きの力 $IBl$ が増え、$mg\sin\theta$ とつりあったところで等速になる。</figcaption></figure><figure class='dg'><svg class='d' viewBox='0 0 400 190' role='img' aria-label='磁場中で一端を中心に回る棒。起電力は二分の一かける B かける ω かける l の二乗'><circle cx='140' cy='100' r='80' class='aux'/><g class='m' style='font-size:16px' text-anchor='middle'><text x='95' y='70'>⊗</text><text x='95' y='140'>⊗</text><text x='180' y='150'>⊗</text><text x='175' y='62'>⊗</text></g><line x1='140' y1='100' x2='220' y2='100' class='th'/><circle cx='140' cy='100' r='4' class='dot'/><path d='M220 100A80 80 0 0 0 196.6 43.4' class='V'/><text x='214' y='50' class='v b'>ω</text><line x1='140' y1='122' x2='220' y2='122' class='K'/><text x='180' y='142' class='v' text-anchor='middle' style='font-size:15px'>l</text><text x='250' y='60' class='m'>起電力</text><text x='250' y='84' class='r' style='font-weight:700;font-size:16px'>V ＝ ½ B ω l²</text><text x='250' y='114' class='m' style='font-size:12.5px'>棒の各点の速さは</text><text x='250' y='132' class='m' style='font-size:12.5px'>中心 0 〜 先端 ωl</text><text x='250' y='150' class='m' style='font-size:12.5px'>→ 平均 ωl/2 を使う</text></svg><figcaption>一端を中心に回る棒。速さが場所によって違うので、平均の速さ $\frac{\omega l}{2}$ を $V=vBl$ に入れる。</figcaption></figure></div><div class='txt'><h4>棒の運動が変わっても、手順は同じ</h4><ol class='pt'><li><b>速さ $v$ → 起電力 $vBl$ → 電流 → 力 $IBl$</b> の流れは変わらない。変わるのは、棒にはたらく<b>ほかの力</b>と、回路の部品</li><li>棒の運動方程式を立てる。力がつりあえば終端速度（等速）</li><li>電流の出し方だけ部品に合わせる：抵抗 $I=\frac VR$、コンデンサー $I=\frac{\Delta Q}{\Delta t}$</li><li>「磁場に対して」動く速さで考える。回路全体が一様な磁場の中をまるごと動くだけなら、磁束は変わらず、起電力は回路を一周すると打ち消し合う</li></ol><div class='scroll'><table><thead><tr><th>状況</th><th>立てる式</th><th>ひとこと</th></tr></thead><tbody><tr><td>斜面のレール（B は斜面に垂直）</td><td>$mg\sin\theta=\frac{vB^2l^2}{R}$ → $v=\frac{mgR\sin\theta}{B^2l^2}$</td><td>相手は $mg$ ではなく $mg\sin\theta$</td></tr><tr><td>斜面のレール（B は鉛直）</td><td>$v=\frac{mgR\sin\theta}{B^2l^2\cos^2\theta}$</td><td>磁場を横切る速さが $v\cos\theta$、力の斜面成分も $\cos\theta$ 倍</td></tr><tr><td>抵抗のかわりにコンデンサー（外力 $F$ 一定）</td><td>$F-IBl=ma$、$I=CBl\,a$ → $a=\frac{F}{m+CB^2l^2}$</td><td>等加速度運動になる</td></tr><tr><td>同じレールの2本の棒（外力なし）</td><td>$m_1v_1+m_2v_2=$ 一定、最後は $v_1=v_2$</td><td>2本が受ける力は逆向きで同じ大きさ</td></tr><tr><td>回路まるごと等速で動く</td><td>$V=0$（電流なし）</td><td>棒の両端に電位差はできるが、一周では打ち消す</td></tr></tbody></table></div><p class='trap'>終端速度では電流は一定で棒は等速だが、エネルギーは保存しない。重力の仕事率 $mgv\sin\theta$ が、抵抗の消費電力 $I^2R$ にそのまま変わる。これで答えの検算ができる。</p></div></div></details><div class="ex"><h4>例題</h4><p>$B=0.50\ \mathrm T$、$l=0.40\ \mathrm m$、$R=2.0\ \Omega$。棒を一定の速さ $5.0\ \mathrm{m/s}$ で動かし続けるのに必要な外力は？</p>
+<details><summary>解答を見る</summary><p>$V=5.0\times0.50\times0.40=1.0\ \mathrm V$、$I=0.50\ \mathrm A$</p><p>等速なので外力 $=IBl=0.50\times0.50\times0.40=\mathbf{0.10\ N}$（検算：$Fv=0.50\ \mathrm W=I^2R$ ✓）</p></details></div>
+</section>
+
+<section class="sit" id="s43" data-f="elec">
+<div class="sh"><span class="n">43</span><div><h3>コイルを含む回路（自己誘導）</h3><p class="cue">「スイッチを入れた直後のコイルの電圧」「十分時間がたったあとの電流」「コイルにたくわえられたエネルギー」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="電池、スイッチ、抵抗、コイルの直列回路と、電流が時間とともに増えるグラフ">
+<path d="M30 124V50H60M90 50H110l5 -10l10 20l10 -20l10 20l5 -10H190V90M190 170V210H30V136" class="ln"/>
+<path d="M190 90a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16" class="ln"/>
+<line x1="60" y1="50" x2="86" y2="36" class="ln"/><circle cx="60" cy="50" r="3" class="dot"/><circle cx="90" cy="50" r="3" class="dot"/>
+<line x1="15" y1="124" x2="45" y2="124" class="ln" stroke-width="3"/><line x1="22" y1="136" x2="38" y2="136" class="ln" stroke-width="5"/>
+<text x="52" y="136" class="v">E</text><text x="75" y="28" class="m" text-anchor="middle">S</text><text x="135" y="30" class="v" text-anchor="middle" style="font-size:15px">R</text><text x="208" y="136" class="v">L</text>
+<line x1="240" y1="210" x2="392" y2="210" class="ln" style="marker-end:url(#aK)"/>
+<line x1="240" y1="210" x2="240" y2="34" class="ln" style="marker-end:url(#aK)"/>
+<text x="390" y="230" class="v" text-anchor="end">t</text><text x="248" y="44" class="v">I</text>
+<line x1="240" y1="82" x2="390" y2="82" class="aux"/><text x="234" y="86" class="v" text-anchor="end" style="font-size:15px">E/R</text>
+<path d="M240 210L245 192.7L250 177.6L255 164.6L260 153.5L267.5 139.3L275 127.8L290 111.2L300 103.4L310 97.6L325 91.4L340 87.4L360 84.2L385 82" fill="none" style="stroke:var(--red);stroke-width:3"/>
+<text x="250" y="232" class="r" style="font-size:12px">直後 I = 0</text>
+<text x="388" y="70" class="r" text-anchor="end" style="font-size:12px">十分後 I = E/R</text>
+</svg><figcaption>左：直列回路。右：スイッチを入れてからの電流。コイルが急な変化を妨げるので、電流は 0 からゆっくり増え、$\frac ER$ に近づく。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>コイルは<b>電流の変化を妨げる</b>：$V=-L\frac{\Delta I}{\Delta t}$</li>
+<li><b>直後</b>：電流は直前の値（0）のまま → 抵抗の電圧 0 → <b>電池の電圧がすべてコイルに</b></li>
+<li><b>十分後</b>：電流が一定 → コイルの電圧 0 → <b>ただの導線</b></li>
+<li>たくわえられるエネルギー $\frac12LI^2$</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\text{直後：}E=L\frac{\Delta I}{\Delta t}\qquad\text{十分後：}I=\frac ER\qquad U=\tfrac12LI^2$$</div>
+<p class="trap">コンデンサーと逆の動きをする。コンデンサーは「直後は導線、十分後は切れた導線」、コイルは「直後は切れた導線（電流 0）、十分後は導線」。</p>
+</div></div>
+<details class='deep'><summary>もう一歩：スイッチを切る・コンデンサーが加わる・コイルが2つ</summary><div class='body'><div class='dfigs'><figure class='dg'><svg class='d' viewBox='0 0 400 266' role='img' aria-label='電池と抵抗R1の先に、コイルLと抵抗R2が並列につながった回路。スイッチを切った直後、コイルの電流がLからR2の輪を流れる'><path d='M40 118V50H70M100 50H120l6 -10l10 20l10 -20l10 20l10 -20l8 10H230M230 50V90M230 154V220M230 50H340V100l-10 5l20 10l-20 10l20 10l-20 10l10 5V220H40V130' class='ln'/><path d='M230 90a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16' class='ln'/><line x1='28' y1='118' x2='52' y2='118' class='ln' stroke-width='3'/><line x1='33' y1='130' x2='47' y2='130' class='ln' stroke-width='5'/><line x1='70' y1='50' x2='94' y2='32' class='ln'/><circle cx='70' cy='50' r='3' class='dot'/><circle cx='100' cy='50' r='3' class='dot'/><circle cx='230' cy='50' r='4' class='dot'/><circle cx='230' cy='220' r='4' class='dot'/><text x='66' y='128' class='v'>E</text><text x='84' y='24' class='m'>S（切った）</text><text x='147' y='32' class='v' text-anchor='middle' style='font-size:15px'>R₁</text><text x='242' y='134' class='v' style='font-size:15px'>L</text><text x='356' y='134' class='v' style='font-size:15px'>R₂</text><line x1='206' y1='92' x2='206' y2='162' class='F'/><text x='198' y='130' class='v r' text-anchor='end'>I₀</text><line x1='322' y1='158' x2='322' y2='96' class='F'/><text x='314' y='130' class='v r' text-anchor='end'>I₀</text><text x='200' y='246' class='r' text-anchor='middle' style='font-weight:700;font-size:13px'>切った直後、L の電流は I₀ のまま</text><text x='200' y='262' class='m' text-anchor='middle' style='font-size:13px'>L → R₂ の輪を回る（R₂ にも I₀ が流れる）</text></svg><figcaption>閉じて十分後は L が導線なので R₂ に電流は流れず、$I_0=\frac E{R_1}$。切った直後、L の電流 $I_0$ は急には変わらず、L → R₂ → L の輪を流れる。</figcaption></figure><figure class='dg'><svg class='d' viewBox='0 0 400 206' role='img' aria-label='コイルとコンデンサーをつないだ回路の電荷と電流の振動。電荷が最大のとき電流は0'><text x='236' y='16' class='r' style='font-size:12.5px'>電荷 Q が最大 → 電流は 0</text><text x='236' y='34' class='b' style='font-size:12.5px'>電流 I が最大 → 電荷は 0</text><g transform='translate(0 20)'><line x1='50' y1='85' x2='392' y2='85' class='ln' style='marker-end:url(#aK)'/><line x1='60' y1='150' x2='60' y2='22' class='ln' style='marker-end:url(#aK)'/><polyline points='60,35 70,38.8 80,49.6 90,65.9 100,85 110,104.1 120,120.4 130,131.2 140,135 150,131.2 160,120.4 170,104.1 180,85 190,65.9 200,49.6 210,38.8 220,35 230,38.8 240,49.6 250,65.9 260,85 270,104.1 280,120.4 290,131.2 300,135 310,131.2 320,120.4 330,104.1 340,85 350,65.9 360,49.6 370,38.8 380,35' style='fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round'/><polyline points='60,85 70,65.9 80,49.6 90,38.8 100,35 110,38.8 120,49.6 130,65.9 140,85 150,104.1 160,120.4 170,131.2 180,135 190,131.2 200,120.4 210,104.1 220,85 230,65.9 240,49.6 250,38.8 260,35 270,38.8 280,49.6 290,65.9 300,85 310,104.1 320,120.4 330,131.2 340,135 350,131.2 360,120.4 370,104.1 380,85' style='fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round'/><line x1='60' y1='152' x2='220' y2='152' class='K'/><text x='140' y='168' class='v' text-anchor='middle' style='font-size:15px'>T ＝ 2π√(LC)</text></g></svg><figcaption>赤が電荷、青が電流。エネルギーがコンデンサーとコイルのあいだを行き来する。</figcaption></figure></div><div class='txt'><h4>切る・つなぐ・部品がふえるとき</h4><ol class='pt'><li>コイルは<b>電流が連続</b>、コンデンサーは<b>電圧（電荷）が連続</b>。スイッチを切りかえた直後は、まず切りかえる前の $I$ や $Q$ を決める</li><li>スイッチを<b>切った</b>直後、コイルは電流 $I_0$ を<b>流し続けようとする</b>。電流の通れる輪（図の L → R₂）を見つけ、そこへ $I_0$ を流す</li><li>その輪の抵抗には $R_2I_0$ の電圧が生じ（電池の電圧より大きくなることもある）、コイルのエネルギー $\frac12LI_0^2$ が少しずつジュール熱になる</li><li>コイルとコンデンサーをつなぐと<b>エネルギーのやりとり</b>（電気振動）：電流が最大のとき電荷は 0、電荷が最大のとき電流は 0</li><li>2つのコイルを近づけると相互誘導。一方の電流の変化が他方に起電力をつくる（変圧器：$V_1:V_2=N_1:N_2$）</li></ol><div class='eq'>$$\text{切った直後：}I=I_0\ (\text{コイル})\qquad\text{出る熱の総量：}\tfrac12LI_0^2$$</div><div class='eq'>$$\tfrac12LI^2+\frac{Q^2}{2C}=\text{一定}\qquad T=2\pi\sqrt{LC}$$</div><p class='trap'>「スイッチを切ったら電流は 0」と決めつけない。電流が通れる輪があれば、コイルの電流はそのまま流れ続ける。通り道がまったくないと、コイルは電流を保とうとして両端に大きな電圧を生み、火花が出ることもある。</p></div></div></details><div class="ex"><h4>例題</h4><p>$E=6.0\ \mathrm V$、$R=3.0\ \Omega$、$L=0.20\ \mathrm H$。スイッチ直後の電流の増え方 $\frac{\Delta I}{\Delta t}$、十分後の電流、そのときコイルにたくわえられたエネルギーは？</p>
+<details><summary>解答を見る</summary><p>直後：$\frac{\Delta I}{\Delta t}=\frac EL=\frac{6.0}{0.20}=\mathbf{30\ A/s}$</p><p>十分後：$I=\frac{6.0}{3.0}=\mathbf{2.0\ A}$、$U=\frac12\times0.20\times2.0^2=\mathbf{0.40\ J}$</p></details></div>
+</section>
+
+<!-- ======================= 原子 ======================= -->
+<div class="fh" data-f="atom"><h2>原子</h2><p>光は粒（光子）として1個ずつエネルギーを渡す、が出発点。</p></div>
+
+<h3 class="grp" data-f="atom">光の粒子性<small>光子は運動量とエネルギーをもつ粒</small></h3>
+<section class="sit" id="s44" data-f="atom">
+<div class="sh"><span class="n">44</span><div><h3>光電効果の実験とグラフ</h3><p class="cue">「金属に光を当てると電子が飛び出した」「阻止電圧」「グラフの傾きと切片」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="光電管と、電子の最大運動エネルギーと振動数のグラフ">
+<circle cx="110" cy="110" r="62" fill="none" style="stroke:var(--mute);stroke-width:1.5"/>
+<line x1="72" y1="80" x2="72" y2="140" class="th"/><line x1="150" y1="90" x2="150" y2="130" class="th"/>
+<text x="62" y="98" class="v" text-anchor="end" style="font-size:15px">K</text><text x="158" y="96" class="v" style="font-size:15px">P</text>
+<line x1="16" y1="22" x2="62" y2="80" class="V" style="stroke-width:2"/><line x1="40" y1="14" x2="68" y2="66" class="V" style="stroke-width:2"/>
+<text x="56" y="20" class="v b" style="font-size:15px">hν</text>
+<line x1="80" y1="108" x2="140" y2="108" class="F" style="stroke-width:2.5"/><text x="110" y="100" class="r" text-anchor="middle">e⁻</text>
+<path d="M72 140V222H99M121 222H150V130" class="ln" stroke-width="1.5"/>
+<circle cx="110" cy="222" r="11" class="ln" stroke-width="1.5"/><text x="110" y="227" text-anchor="middle" style="font-weight:700">A</text>
+<line x1="230" y1="200" x2="392" y2="200" class="ln" style="marker-end:url(#aK)"/>
+<line x1="230" y1="256" x2="230" y2="24" class="ln" style="marker-end:url(#aK)"/>
+<text x="390" y="220" class="v" text-anchor="end">ν</text><text x="238" y="34" class="v" style="font-size:15px">K<tspan dy="4" style="font-size:11px">max</tspan></text>
+<line x1="270" y1="200" x2="380" y2="60" style="stroke:var(--red);stroke-width:3"/>
+<line x1="230" y1="250.9" x2="270" y2="200" style="stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 4"/>
+<text x="272" y="218" class="v" text-anchor="middle" style="font-size:15px">ν₀</text>
+<text x="224" y="254" class="v r" text-anchor="end" style="font-size:15px">−W</text>
+<text x="338" y="150" class="r" style="font-weight:700">傾き h</text>
+</svg><figcaption>左：光電管（K に光を当て、飛び出した電子が P へ）。右：電子の最大運動エネルギーと光の振動数の関係。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li><b>光子1個 → 電子1個</b>。電子は $h\nu$ を丸ごともらい、脱出に $W$ 使う</li>
+<li>光を<b>強く</b>する → 光子の数が増える → <b>電流</b>が増える（$K_{\max}$ は同じ）</li>
+<li>光の<b>振動数</b>を上げる → <b>$K_{\max}$</b> が増える</li>
+<li>グラフ：傾き $h$、横軸切片 $\nu_0$、縦軸切片 $-W$</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$K_{\max}=h\nu-W\qquad eV_0=K_{\max}$$</div>
+<p class="trap">$\nu\lt\nu_0$ なら、どれだけ強い光を長く当てても電子は1個も出ない。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>仕事関数 $2.3\ \mathrm{eV}$ の金属に波長 $400\ \mathrm{nm}$ の光を当てた。阻止電圧は？（$hc=1240\ \mathrm{eV\cdot nm}$ を使ってよい）</p>
+<details><summary>解答を見る</summary><p>光子のエネルギー $\frac{1240}{400}=3.10\ \mathrm{eV}$。$K_{\max}=3.10-2.3=0.80\ \mathrm{eV}$</p><p>$eV_0=0.80\ \mathrm{eV}$ → $V_0=\mathbf{0.80\ V}$</p></details></div>
+</section>
+
+<section class="sit" id="s45" data-f="atom">
+<div class="sh"><span class="n">45</span><div><h3>X線が電子に当たって散乱される（コンプトン効果）</h3><p class="cue">「散乱X線の波長が長くなった」「散乱角 θ」「電子がはね飛ばされた」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="X線光子が静止した電子に当たり、角度θの向きに波長の長いX線が散乱され、電子がはね飛ばされる図">
+
+<line x1="200" y1="130" x2="370" y2="130" class="aux"/>
+<path d="M20.0 130.0 22.0 134.9 24.0 137.0 25.9 135.1 27.9 130.3 29.9 125.3 31.9 123.0 33.8 124.7 35.8 129.5 37.8 134.5 39.8 137.0 41.7 135.4 43.7 130.8 45.7 125.7 47.7 123.1 49.6 124.4 51.6 128.9 53.6 134.1 55.6 136.9 57.5 135.8 59.5 131.3 61.5 126.2 63.5 123.2 65.4 124.1 67.4 128.4 69.4 133.6 71.4 136.8 73.3 136.1 75.3 131.9 77.3 126.6 79.3 123.3 81.2 123.8 83.2 127.9 85.2 133.1 87.2 136.6 89.1 136.3 91.1 132.4 93.1 127.1 95.1 123.5 97.0 123.6 99.0 127.4 101.0 132.6 103.0 136.4 104.9 136.5 106.9 132.9 108.9 127.6 110.9 123.7 112.8 123.4 114.8 126.9 116.8 132.1 118.8 136.2 120.7 136.7 122.7 133.4 124.7 128.1 126.7 123.9 128.6 123.2 130.6 126.4 132.6 131.6 134.6 135.9 136.5 136.8 138.5 133.8 140.5 128.7 142.5 124.2 144.4 123.1 146.4 125.9 148.4 131.1 150.4 135.6 152.3 136.9 154.3 134.3 156.3 129.2 158.3 124.6 160.2 123.0 162.2 125.5 164.2 130.5 166.2 135.3 168.1 137.0 170.1 134.7 172.1 129.7 174.1 124.9 176.0 123.0 178.0 125.1 180.0 130.0 L192.0 130.0" style="fill:none;stroke:var(--red);stroke-width:2;marker-end:url(#aR)"/>
+<path d="M208.0 125.0 211.3 126.8 214.3 128.0 216.6 128.0 218.1 126.8 218.9 124.3 219.2 120.8 219.3 117.0 219.5 113.4 220.2 110.6 221.6 109.1 223.7 108.9 226.6 109.9 229.8 111.6 233.2 113.5 236.2 114.8 238.7 115.1 240.4 114.1 241.3 111.9 241.7 108.5 241.8 104.7 241.9 101.0 242.5 98.1 243.7 96.3 245.8 95.8 248.5 96.6 251.7 98.2 255.0 100.1 258.2 101.6 260.8 102.2 262.6 101.5 263.7 99.4 264.2 96.3 264.3 92.5 264.4 88.7 264.9 85.6 265.9 83.5 267.8 82.8 270.4 83.4 273.5 84.9 276.9 86.8 280.1 88.4 282.8 89.2 284.8 88.7 286.1 86.9 286.7 84.0 286.8 80.3 286.9 76.5 287.2 73.1 288.2 70.9 289.9 69.9 292.4 70.2 295.4 71.5 298.7 73.4 302.0 75.1 304.9 76.1 307.0 75.9 308.4 74.4 309.1 71.6 309.3 68.0 309.4 64.2 309.6 60.7 310.5 58.2 312.0 57.0 314.3 57.0 317.3 58.2 320.6 60.0 L331.0 54.0" style="fill:none;stroke:var(--red);stroke-width:2;marker-end:url(#aR)"/>
+<circle cx="200" cy="130" r="9" class="ob"/>
+<line x1="207" y1="137" x2="268" y2="196" class="V"/>
+<path d="M250 130A50 50 0 0 0 243.3 105" class="ln" stroke-width="1.5"/>
+<text x="256" y="122" class="v">θ</text>
+<text x="100" y="112" class="r" text-anchor="middle">X線（波長 <tspan class="v">λ</tspan>）</text>
+<text x="300" y="44" class="r" text-anchor="middle">散乱X線（<tspan class="v">λ'</tspan>：長い）</text>
+<text x="200" y="160" text-anchor="end" style="font-size:13px">静止した電子</text>
+<text x="300" y="222" class="b" text-anchor="middle">電子がはね飛ばされる</text>
+<text x="200" y="248" text-anchor="middle" class="m">衝突の前後で「運動量」も「エネルギー」も保存</text>
+</svg><figcaption>X線を「運動量 $h/\lambda$、エネルギー $hc/\lambda$ をもつ粒」とみて、電子とのビリヤードの衝突として扱う。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>光子は<b>運動量</b> $p=\frac h\lambda$ と<b>エネルギー</b> $E=\frac{hc}\lambda$ をもつ粒</li><li>電子にエネルギーを渡す分、散乱X線のエネルギーは減る → <b>波長が長くなる</b></li><li>運動量保存は<b>2方向（入射方向・垂直方向）</b>に分けて立てる</li><li>結果の式は、散乱角 $\theta$ だけで波長の伸びが決まる</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$\lambda'-\lambda=\frac{h}{mc}(1-\cos\theta)$$</div>
+<p class="trap">入射X線の波長 $\lambda$ にはよらない。$\theta$ が大きいほど伸びが大きく、$\theta=180^\circ$（はね返り）で最大。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>X線が電子に当たり、入射方向から $90^\circ$ の向きに散乱された。波長はいくら長くなるか。（$h=6.6\times10^{-34}\ \mathrm{J\cdot s}$、$m=9.1\times10^{-31}\ \mathrm{kg}$、$c=3.0\times10^{8}\ \mathrm{m/s}$）</p>
+<details><summary>解答を見る</summary><p>$\cos90^\circ=0$ なので $\Delta\lambda=\frac h{mc}=\frac{6.6\times10^{-34}}{9.1\times10^{-31}\times3.0\times10^8}$</p><p>$\Delta\lambda\fallingdotseq\mathbf{2.4\times10^{-12}\ m}$</p></details></div>
+</section>
+
+<h3 class="grp" data-f="atom">X線と電子の波動性<small>X線は波として干渉し、電子も波になる</small></h3>
+<section class="sit" id="s46" data-f="atom">
+<div class="sh"><span class="n">46</span><div><h3>X線管とX線のスペクトル</h3><p class="cue">「加速電圧を2倍にすると最短波長は？」「特性X線の位置は変わる？」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="X線管の模式図と、X線の強さと波長のグラフ（連続X線と特性X線）">
+
+<ellipse cx="110" cy="110" rx="85" ry="50" fill="none" style="stroke:var(--mute);stroke-width:1.5"/>
+<path d="M44 96l6 6-6 6 6 6-6 6" class="ln" stroke-width="2"/>
+<line x1="160" y1="84" x2="174" y2="134" class="th"/>
+<line x1="62" y1="110" x2="150" y2="110" class="F"/>
+<text x="104" y="102" class="r" text-anchor="middle">電子 e⁻</text>
+<text x="34" y="158" text-anchor="middle" style="font-size:12px">陰極</text><text x="198" y="124" style="font-size:12px">陽極</text>
+<path d="M44 96V30H100M120 30H178V84" class="ln" stroke-width="1.5"/>
+<line x1="100" y1="20" x2="100" y2="40" class="ln"/><line x1="110" y1="24" x2="110" y2="36" class="th" style="stroke-width:4"/>
+<text x="105" y="56" text-anchor="middle" class="v">V</text>
+<path d="M170.0 138.0 166.9 141.0 166.5 143.2 169.6 144.3 174.2 145.0 177.5 146.0 177.4 148.1 174.4 151.1 171.2 154.2 170.5 156.5 173.4 157.7 178.0 158.3 181.5 159.3 181.7 161.3 178.8 164.3 175.5 167.4 174.6 169.7 177.2 171.0 181.8 171.6 185.5 172.6 185.9 174.5 183.3 177.4 179.9 180.5 178.7 182.9 181.0 184.3 185.6 184.9 189.4 185.8 190.2 187.7 187.7 190.5 184.2 193.7 182.8 196.2 184.9 197.6 189.4 198.3 193.4 199.1 194.4 200.9 192.1 203.6 188.6 206.8 186.9 209.4 188.7 210.9 193.1 211.6 197.3 212.4 198.6 214.1 196.5 216.8 193.0 219.9 191.1 222.6 192.6 224.2 196.9 224.9 L200.5 236.4" style="fill:none;stroke:var(--red);stroke-width:2;marker-end:url(#aR)"/>
+<text x="160" y="248" class="r" text-anchor="middle">X線</text>
+<line x1="225" y1="220" x2="394" y2="220" class="ln" style="marker-end:url(#aK)"/>
+<line x1="225" y1="226" x2="225" y2="28" class="ln" style="marker-end:url(#aK)"/>
+<text x="392" y="240" class="v" text-anchor="end">λ</text><text x="232" y="38" style="font-size:12px">強さ</text>
+<path d="M245 220C246.7 211.7 251.7 183.3 255 170C258.3 156.7 260.8 148.0 265 140C269.2 132.0 275.0 125.3 280 122C285.0 118.7 290.0 119.0 295 120C300.0 121.0 304.2 123.8 310 128C315.8 132.2 323.3 138.8 330 145C336.7 151.2 343.3 159.2 350 165C356.7 170.8 363.3 175.8 370 180C376.7 184.2 386.7 188.3 390 190" style="fill:none;stroke:var(--blue);stroke-width:2.5"/>
+<path d="M300 121L305 55L310 128M325 141L330 85L335 149" style="fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round"/>
+<text x="245" y="240" class="v" text-anchor="middle">λ<tspan dy="4" style="font-size:11px">min</tspan></text>
+<text x="340" y="72" class="r" style="font-size:13px;font-weight:700">特性X線</text>
+<text x="352" y="158" class="b" style="font-size:13px">連続X線</text>
+</svg><figcaption>左：電圧 $V$ で加速した電子を陽極に当てると X線が出る。右：なだらかな連続X線の上に、鋭い特性X線のピークが立つ。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>電子1個のエネルギー $eV$ が<b>全部1個の光子</b>になったときが最短波長 $\lambda_{\min}$</li><li><b>連続X線</b>：電子が急ブレーキでいろいろなエネルギーの光子を出す</li><li><b>特性X線</b>：陽極の原子の電子がはじき出され、準位の移動で出る → 位置は<b>陽極の金属で決まる</b></li><li>電圧を上げると $\lambda_{\min}$ は短くなるが、特性X線の波長は変わらない</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$eV=\frac{hc}{\lambda_{\min}}\qquad\lambda_{\min}=\frac{hc}{eV}$$</div>
+<p class="trap">特性X線のピーク位置は電圧で動かない（電圧が足りないとピーク自体が出ないことはある）。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>加速電圧 $30\ \mathrm{kV}$ のX線管から出るX線の最短波長は？（$h=6.6\times10^{-34}\ \mathrm{J\cdot s}$、$c=3.0\times10^8\ \mathrm{m/s}$、$e=1.6\times10^{-19}\ \mathrm C$）</p>
+<details><summary>解答を見る</summary><p>$\lambda_{\min}=\frac{hc}{eV}=\frac{6.6\times10^{-34}\times3.0\times10^8}{1.6\times10^{-19}\times3.0\times10^4}$</p><p>$\lambda_{\min}\fallingdotseq\mathbf{4.1\times10^{-11}\ m}$</p></details></div>
+</section>
+
+<section class="sit" id="s47" data-f="atom">
+<div class="sh"><span class="n">47</span><div><h3>結晶でX線が強く反射される（ブラッグ反射）</h3><p class="cue">「格子面の間隔 d」「θ を大きくしていくと最初に強く反射」「何次の反射か」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="平行な原子の面でX線が反射され、下の面で反射した光の経路差が2d sinθになることを示す図">
+
+<circle cx="60" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="90" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="120" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="150" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="180" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="210" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="240" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="270" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="300" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="330" cy="120" r="4" class="ob" style="stroke-width:1"/><circle cx="60" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="90" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="120" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="150" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="180" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="210" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="240" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="270" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="300" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="330" cy="160" r="4" class="ob" style="stroke-width:1"/><circle cx="60" cy="200" r="4" class="ob" style="stroke-width:1"/><circle cx="90" cy="200" r="4" class="ob" style="stroke-width:1"/><circle cx="120" cy="200" r="4" class="ob" style="stroke-width:1"/><circle cx="150" cy="200" r="4" class="ob" style="stroke-width:1"/><circle cx="180" cy="200" r="4" class="ob" style="stroke-width:1"/><circle cx="210" cy="200" r="4" class="ob" style="stroke-width:1"/><circle cx="240" cy="200" r="4" class="ob" style="stroke-width:1"/><circle cx="270" cy="200" r="4" class="ob" style="stroke-width:1"/><circle cx="300" cy="200" r="4" class="ob" style="stroke-width:1"/><circle cx="330" cy="200" r="4" class="ob" style="stroke-width:1"/>
+<line x1="58.8" y1="50" x2="180" y2="120" style="stroke:var(--red);stroke-width:2"/><line x1="180" y1="120" x2="301.2" y2="50" style="stroke:var(--red);stroke-width:2;marker-end:url(#aR)"/>
+<line x1="15.5" y1="65" x2="180" y2="160" style="stroke:var(--red);stroke-width:2"/><line x1="180" y1="160" x2="344.5" y2="65" style="stroke:var(--red);stroke-width:2;marker-end:url(#aR)"/>
+<line x1="180" y1="120" x2="162.7" y2="150" class="aux"/><line x1="180" y1="120" x2="197.3" y2="150" class="aux"/>
+<path d="M162.7 150L180 160L197.3 150" style="fill:none;stroke:var(--red);stroke-width:6;opacity:.35;stroke-linejoin:round"/>
+<path d="M150 120A30 30 0 0 1 154 105" class="ln" stroke-width="1.5"/>
+<text x="128" y="114" class="v">θ</text>
+<text x="186" y="113" style="font-size:12px">A</text><text x="186" y="176" style="font-size:12px">B</text><text x="150" y="150" style="font-size:12px">C</text><text x="204" y="150" style="font-size:12px">D</text>
+<line x1="365" y1="122" x2="365" y2="158" class="K"/><text x="372" y="145" class="v">d</text>
+<text x="200" y="190" class="r" text-anchor="middle" style="font-weight:700">C→B→D が余分 = 2<tspan class="v">d</tspan> sin<tspan class="v">θ</tspan></text>
+<text x="200" y="232" text-anchor="middle" class="m" style="font-size:12px">原子の並んだ面（格子面）</text>
+</svg><figcaption>上の面 A と下の面 B で反射した2本のX線。下の方が C→B→D の分だけ長く進む。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>すべての格子面で反射した光が<b>干渉</b>する</li><li>隣の面との経路差は $2d\sin\theta$（AC、AD は波面）</li><li>経路差が波長の<b>整数倍</b>なら強め合う → 強い反射</li><li>$\theta$ を0から大きくして最初に強くなるのが1次（$n=1$）</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$2d\sin\theta=n\lambda\quad(n=1,2,3,\cdots)$$</div>
+<p class="trap">$\theta$ は格子面から測った角（すれすれの角）。光の屈折や薄膜で使う「法線からの角」と取り違えない。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>格子面の間隔 $0.20\ \mathrm{nm}$ の結晶にX線を当て、$\theta$ を0から大きくしていくと $\theta=30^\circ$ で初めて強い反射が起きた。X線の波長は？</p>
+<details><summary>解答を見る</summary><p>初めて強くなる → $n=1$</p><p>$\lambda=2d\sin\theta=2\times0.20\times\frac12=\mathbf{0.20\ nm}$</p></details></div>
+</section>
+
+<section class="sit" id="s48" data-f="atom">
+<div class="sh"><span class="n">48</span><div><h3>加速した電子が波としてふるまう（電子線の干渉）</h3><p class="cue">「電圧 V で加速した電子のド・ブロイ波長」「電子線でも干渉じまができる」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="電圧Vで加速した電子が二重スリットを通り、スクリーンに干渉じまができる図">
+
+<line x1="50" y1="70" x2="50" y2="150" class="th"/>
+<line x1="130" y1="70" x2="130" y2="102" class="th"/><line x1="130" y1="118" x2="130" y2="150" class="th"/>
+<line x1="58" y1="110" x2="80" y2="110" class="V" style="stroke-width:2"/><line x1="88" y1="110" x2="120" y2="110" class="V" style="stroke-width:2.5"/>
+<path d="M50 150V200H80M100 200H130V150" class="ln" stroke-width="1.5"/>
+<line x1="80" y1="190" x2="80" y2="210" class="th" style="stroke-width:3"/><line x1="100" y1="186" x2="100" y2="214" class="ln"/>
+<text x="90" y="236" text-anchor="middle" style="font-size:13px">加速電圧 <tspan class="v">V</tspan></text>
+<line x1="134" y1="110" x2="250" y2="110" class="V"/>
+<text x="190" y="98" class="b" text-anchor="middle">電子（速さ <tspan class="v">v</tspan>）</text>
+<line x1="260" y1="40" x2="260" y2="96" class="th"/><line x1="260" y1="104" x2="260" y2="116" class="th"/><line x1="260" y1="124" x2="260" y2="180" class="th"/>
+<line x1="262" y1="100" x2="358" y2="60" class="aux" style="stroke-width:1"/><line x1="262" y1="100" x2="358" y2="110" class="aux" style="stroke-width:1"/><line x1="262" y1="100" x2="358" y2="160" class="aux" style="stroke-width:1"/><line x1="262" y1="120" x2="358" y2="60" class="aux" style="stroke-width:1"/><line x1="262" y1="120" x2="358" y2="110" class="aux" style="stroke-width:1"/><line x1="262" y1="120" x2="358" y2="160" class="aux" style="stroke-width:1"/>
+<line x1="360" y1="40" x2="360" y2="180" class="ln"/>
+<line x1="363" y1="110" x2="375" y2="110" style="stroke:var(--blue);stroke-width:6"/><line x1="363" y1="85" x2="375" y2="85" style="stroke:var(--blue);stroke-width:4.5"/><line x1="363" y1="135" x2="375" y2="135" style="stroke:var(--blue);stroke-width:4.5"/><line x1="363" y1="60" x2="375" y2="60" style="stroke:var(--blue);stroke-width:3"/><line x1="363" y1="160" x2="375" y2="160" style="stroke:var(--blue);stroke-width:3"/>
+<text x="260" y="30" text-anchor="middle" style="font-size:12px">二重スリット</text><text x="360" y="30" text-anchor="middle" style="font-size:12px">スクリーン</text>
+<text x="312" y="212" text-anchor="middle" class="b" style="font-weight:700">しま模様 ＝ 波の証拠</text>
+</svg><figcaption>電圧で加速した電子を二重スリットに通すと、光と同じように干渉じまができる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>電子などの粒子も波長 $\lambda=\frac h{mv}$ の<b>波（物質波）</b>としてふるまう</li><li>加速で得た運動エネルギー：$eV=\frac12mv^2$</li><li>2つを組み合わせて $v$ を消すと、電圧から波長が直接出る</li><li>重い・速いほど波長が短い</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$eV=\frac12mv^2,\quad\lambda=\frac h{mv}=\frac{h}{\sqrt{2meV}}$$</div>
+<p class="trap">光子の $\lambda=\frac{hc}{E}$ を電子に使わない。電子は $mv=\sqrt{2mE}$ から求める。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>静止した電子を $100\ \mathrm V$ で加速した。ド・ブロイ波長は？（$h=6.6\times10^{-34}$、$m=9.1\times10^{-31}\ \mathrm{kg}$、$e=1.6\times10^{-19}\ \mathrm C$）</p>
+<details><summary>解答を見る</summary><p>$\sqrt{2meV}=\sqrt{2\times9.1\times10^{-31}\times1.6\times10^{-19}\times100}\fallingdotseq5.4\times10^{-24}$</p><p>$\lambda=\frac{6.6\times10^{-34}}{5.4\times10^{-24}}\fallingdotseq\mathbf{1.2\times10^{-10}\ m}$（X線と同じくらい）</p></details></div>
+</section>
+
+<h3 class="grp" data-f="atom">原子の構造<small>とびとびのエネルギー準位</small></h3>
+<section class="sit" id="s49" data-f="atom">
+<div class="sh"><span class="n">49</span><div><h3>水素原子のエネルギー準位と光</h3><p class="cue">「電子が n=3 から n=2 に移るときに出る光の波長」「イオン化エネルギー」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="水素原子のエネルギー準位図と、遷移による光の放出と吸収">
+<line x1="130" y1="230" x2="370" y2="230" class="ln"/><line x1="130" y1="87.5" x2="370" y2="87.5" class="ln"/><line x1="130" y1="61.1" x2="370" y2="61.1" class="ln"/><line x1="130" y1="51.9" x2="370" y2="51.9" class="ln" stroke-width="1"/><line x1="130" y1="47.6" x2="370" y2="47.6" class="ln" stroke-width="1"/>
+<line x1="130" y1="40" x2="370" y2="40" class="aux"/>
+<text x="122" y="234" text-anchor="end">n=1　−13.6 eV</text>
+<text x="122" y="92" text-anchor="end">n=2　−3.40 eV</text>
+<text x="122" y="66" text-anchor="end">n=3　−1.51 eV</text>
+<text x="122" y="36" text-anchor="end" class="m">n=∞　0</text>
+<line x1="190" y1="61.1" x2="190" y2="85" class="F" style="stroke-width:2.5"/>
+<text x="198" y="112" class="r" style="font-weight:700">放出（可視光）</text>
+<line x1="260" y1="87.5" x2="260" y2="227" class="F" style="stroke-width:2.5"/>
+<text x="268" y="170" class="r">放出（紫外線）</text>
+<line x1="340" y1="230" x2="340" y2="64" class="V" style="stroke-width:2.5"/>
+<text x="332" y="200" class="b" text-anchor="end">吸収</text>
+</svg><figcaption>上の準位から下へ移ると、差のエネルギーをもつ光子を1個出す。下から上へは、ぴったりの光子だけを吸収する。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>エネルギーは<b>とびとびの準位</b> $E_n=-\frac{13.6}{n^2}\ \mathrm{eV}$</li>
+<li>上 → 下で<b>放出</b>、下 → 上で<b>吸収</b>（差とぴったり同じ光子だけ）</li>
+<li>差のエネルギーから波長：$\lambda=\frac{hc}{\Delta E}$</li>
+<li>n=1 から ∞ までが<b>イオン化エネルギー 13.6 eV</b></li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$h\nu=\frac{hc}\lambda=E_n-E_{n'}$$</div>
+<p class="trap">準位の間隔は上にいくほど狭い。差が小さい遷移ほどエネルギーが小さく、波長は長い。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>電子が n=3 から n=2 に移るときに出る光の波長は？（$hc=1240\ \mathrm{eV\cdot nm}$）</p>
+<details><summary>解答を見る</summary><p>$\Delta E=-1.51-(-3.40)=1.89\ \mathrm{eV}$</p><p>$\lambda=\frac{1240}{1.89}\fallingdotseq\mathbf{656\ nm}$（赤い可視光）</p></details></div>
+</section>
+
+<h3 class="grp" data-f="atom">原子核<small>崩壊・半減期・核反応のエネルギー</small></h3>
+<section class="sit" id="s50" data-f="atom">
+<div class="sh"><span class="n">50</span><div><h3>放射性崩壊で原子核が変わる（α崩壊・β崩壊）</h3><p class="cue">「ウランが鉛になるまでに α崩壊・β崩壊を何回？」「崩壊後の原子番号」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="中性子数と陽子数の格子上で、α崩壊とβ崩壊による原子核の移動を示す図">
+
+<line x1="60" y1="40" x2="60" y2="190" style="stroke:var(--mute);stroke-width:.6"/><line x1="90" y1="40" x2="90" y2="190" style="stroke:var(--mute);stroke-width:.6"/><line x1="120" y1="40" x2="120" y2="190" style="stroke:var(--mute);stroke-width:.6"/><line x1="150" y1="40" x2="150" y2="190" style="stroke:var(--mute);stroke-width:.6"/><line x1="180" y1="40" x2="180" y2="190" style="stroke:var(--mute);stroke-width:.6"/><line x1="210" y1="40" x2="210" y2="190" style="stroke:var(--mute);stroke-width:.6"/><line x1="240" y1="40" x2="240" y2="190" style="stroke:var(--mute);stroke-width:.6"/><line x1="60" y1="40" x2="240" y2="40" style="stroke:var(--mute);stroke-width:.6"/><line x1="60" y1="70" x2="240" y2="70" style="stroke:var(--mute);stroke-width:.6"/><line x1="60" y1="100" x2="240" y2="100" style="stroke:var(--mute);stroke-width:.6"/><line x1="60" y1="130" x2="240" y2="130" style="stroke:var(--mute);stroke-width:.6"/><line x1="60" y1="160" x2="240" y2="160" style="stroke:var(--mute);stroke-width:.6"/><line x1="60" y1="190" x2="240" y2="190" style="stroke:var(--mute);stroke-width:.6"/>
+<line x1="171" y1="109" x2="129" y2="151" class="F"/>
+<line x1="173" y1="93" x2="157" y2="77" class="V"/>
+<circle cx="180" cy="100" r="10" class="ob"/><circle cx="120" cy="160" r="10" style="fill:var(--red);opacity:.3;stroke:var(--red);stroke-width:2"/><circle cx="150" cy="70" r="10" style="fill:var(--blue);opacity:.3;stroke:var(--blue);stroke-width:2"/>
+<text x="196" y="104" style="font-size:12px">もとの核</text>
+<text x="140" y="140" class="r" text-anchor="end" style="font-weight:700">α</text><text x="160" y="96" class="b" text-anchor="end" style="font-weight:700">β</text>
+<text x="150" y="212" text-anchor="middle" style="font-size:12px">中性子数 <tspan class="v">N</tspan> →</text>
+<text x="40" y="115" text-anchor="middle" style="font-size:12px" transform="rotate(-90 40 115)">陽子数 <tspan class="v">Z</tspan> →</text>
+<text x="262" y="60" class="r" style="font-weight:700">α崩壊</text><text x="262" y="80" style="font-size:13px"><tspan class="v">A</tspan> −4、<tspan class="v">Z</tspan> −2</text>
+<text x="262" y="114" class="b" style="font-weight:700">β崩壊</text><text x="262" y="134" style="font-size:13px"><tspan class="v">A</tspan> そのまま、<tspan class="v">Z</tspan> +1</text>
+<text x="262" y="168" style="font-weight:700">γ線の放出</text><text x="262" y="188" style="font-size:13px"><tspan class="v">A</tspan>、<tspan class="v">Z</tspan> 変わらず</text>
+<text x="200" y="248" text-anchor="middle" class="m" style="font-size:12px">α線＝He原子核　β線＝電子　γ線＝電磁波</text>
+</svg><figcaption>α崩壊は左下へ2マスずつ、β崩壊は中性子1個が陽子に変わるので左上へ1マス。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>α崩壊：$^4_2\mathrm{He}$ が飛び出す → 質量数 $-4$、原子番号 $-2$</li><li>β崩壊：中性子 → 陽子＋電子 → 質量数そのまま、原子番号 $+1$</li><li><b>質量数を変えるのは α崩壊だけ</b> → まず α の回数を決める</li><li>次に原子番号のずれを β の回数で合わせる</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$A:\ A_0-4x=A\qquad Z:\ Z_0-2x+y=Z$$</div>
+<p class="trap">β崩壊で出る電子は、もともと原子核の中にいたわけではない。中性子が陽子に変わるときに生まれる。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>$^{238}_{92}\mathrm U$ が何回かの α崩壊と β崩壊をくり返して $^{206}_{82}\mathrm{Pb}$ になった。α崩壊・β崩壊はそれぞれ何回？</p>
+<details><summary>解答を見る</summary><p>質量数：$238-4x=206$ → $x=\mathbf 8$ 回（α崩壊）</p><p>原子番号：$92-2\times8+y=82$ → $y=\mathbf 6$ 回（β崩壊）</p></details></div>
+</section>
+
+<section class="sit" id="s51" data-f="atom">
+<div class="sh"><span class="n">51</span><div><h3>放射性原子核の数が減っていく（半減期）</h3><p class="cue">「1/8 になるまでの時間」「年代測定」「何%残っているか」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="放射性原子核の数が半減期Tごとに半分になる減衰曲線">
+
+<line x1="60" y1="220" x2="392" y2="220" class="ln" style="marker-end:url(#aK)"/>
+<line x1="60" y1="226" x2="60" y2="28" class="ln" style="marker-end:url(#aK)"/>
+<path d="M130 220V140H60M200 220V180H60M270 220V200H60" class="aux"/>
+<path d="M60 60.0 64 66.2 68 72.2 72 77.9 76 83.4 80 88.7 84 93.8 88 98.7 92 103.5 96 108.0 100 112.3 104 116.5 108 120.5 112 124.4 116 128.1 120 131.7 124 135.1 128 138.4 132 141.6 136 144.6 140 147.5 144 150.4 148 153.1 152 155.7 156 158.2 160 160.6 164 162.9 168 165.1 172 167.2 176 169.3 180 171.2 184 173.1 188 175.0 192 176.7 196 178.4 200 180.0 204 181.6 208 183.0 212 184.5 216 185.9 220 187.2 224 188.5 228 189.7 232 190.9 236 192.0 240 193.1 244 194.1 248 195.1 252 196.1 256 197.0 260 197.9 264 198.8 268 199.6 272 200.4 276 201.2 280 201.9 284 202.6 288 203.3 292 203.9 296 204.5 300 205.1 304 205.7 308 206.3 312 206.8 316 207.3 320 207.8 324 208.3 328 208.7 332 209.2 336 209.6 340 210.0 344 210.4 348 210.8 352 211.1 356 211.5 360 211.8 364 212.1 368 212.4 372 212.7 376 213.0 380 213.3" style="fill:none;stroke:var(--blue);stroke-width:3"/>
+<text x="54" y="65" class="v" text-anchor="end">N₀</text><text x="54" y="145" text-anchor="end" style="font-size:13px"><tspan class="v">N</tspan>₀/2</text><text x="54" y="184" text-anchor="end" style="font-size:13px"><tspan class="v">N</tspan>₀/4</text>
+<text x="130" y="238" class="v" text-anchor="middle">T</text><text x="200" y="238" class="v" text-anchor="middle">2T</text><text x="270" y="238" class="v" text-anchor="middle">3T</text>
+<text x="390" y="240" text-anchor="end" style="font-size:12px">時間 <tspan class="v">t</tspan></text><text x="68" y="38" style="font-size:12px">残っている数 <tspan class="v">N</tspan></text>
+<text x="190" y="112" class="r" style="font-weight:700"><tspan class="v">T</tspan> ごとに半分</text>
+<text x="240" y="76" class="v" style="font-size:16px">N = N₀ (½)<tspan dy="-7" style="font-size:12px">t/T</tspan></text>
+</svg><figcaption>はじめの数や経過時間によらず、半減期 $T$ がたつごとに残りが半分になる。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>半減期 $T$：<b>残りが半分になるまでの時間</b>（核の種類で決まり、温度や圧力によらない）</li><li>$T$ ごとに $\frac12$ 倍 → $nT$ 後は $\left(\frac12\right)^n$ 倍</li><li>「残り $\frac18$」なら $\left(\frac12\right)^3$ → $3T$ と読みかえる</li><li>崩壊した数は「はじめ − 残り」</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$N=N_0\left(\frac12\right)^{\frac tT}$$</div>
+<p class="trap">$2T$ でゼロになるのではない。$2T$ で $\frac14$、$3T$ で $\frac18$ と、半分ずつ減り続ける。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>遺跡の木片の $^{14}\mathrm C$ の割合が、生きている木の $\frac14$ だった。$^{14}\mathrm C$ の半減期を $5.7\times10^3$ 年とすると、何年前の木か。</p>
+<details><summary>解答を見る</summary><p>$\frac14=\left(\frac12\right)^2$ → 半減期2回分</p><p>$2\times5.7\times10^3\fallingdotseq\mathbf{1.1\times10^4\ 年}$ 前</p></details></div>
+</section>
+
+<section class="sit" id="s52" data-f="atom">
+<div class="sh"><span class="n">52</span><div><h3>原子核反応でエネルギーが出る（質量欠損・核融合・核分裂）</h3><p class="cue">「反応で放出されるエネルギーは何 MeV？」「なぜ核融合でも核分裂でもエネルギーが出る？」</p></div></div>
+<div class="body">
+<figure class="dg"><svg class="d" viewBox="0 0 400 260" role="img" aria-label="質量数と核子1個あたりの結合エネルギーのグラフ。鉄付近が最大で、軽い核の核融合と重い核の核分裂がそこへ向かう">
+
+<line x1="55" y1="220" x2="392" y2="220" class="ln" style="marker-end:url(#aK)"/>
+<line x1="55" y1="226" x2="55" y2="28" class="ln" style="marker-end:url(#aK)"/>
+<path d="M62.6 200C62.8 191.7 63.3 165.0 64 150C64.7 135.0 65.7 120.0 67 110C68.3 100.0 69.7 95.6 72 90C74.3 84.4 76.3 80.2 80.8 76.4C85.3 72.6 90.3 69.4 99 67C107.7 64.6 117.6 62.1 132.8 61.8C148.0 61.5 169.6 63.7 190 65.2C210.4 66.7 233.3 68.5 255 70.6C276.7 72.7 300.9 75.6 320 77.8C339.1 80.0 361.2 82.7 369.4 83.7" style="fill:none;stroke:var(--blue);stroke-width:3"/>
+<circle cx="132.8" cy="61.8" r="4" style="fill:var(--blue)"/>
+<text x="390" y="240" text-anchor="end" style="font-size:12px">質量数 <tspan class="v">A</tspan></text><text x="63" y="38" style="font-size:12px">核子1個あたりの結合エネルギー</text>
+<text x="135" y="98" style="font-size:13px">Fe（<tspan class="v">A</tspan>≈56）付近が最も安定</text>
+<line x1="75" y1="180" x2="128" y2="180" class="F"/><text x="100" y="202" class="r" text-anchor="middle" style="font-weight:700">核融合</text>
+<line x1="355" y1="125" x2="262" y2="125" class="F"/><text x="308" y="148" class="r" text-anchor="middle" style="font-weight:700">核分裂</text>
+<text x="240" y="196" text-anchor="middle" class="m" style="font-size:12px">どちらも「グラフの上の方」へ進む反応</text>
+</svg><figcaption>核子1個あたりの結合エネルギーは Fe 付近で最大。軽い核はくっつく（核融合）、重い核は割れる（核分裂）ことで上へ進み、差のエネルギーを放出する。</figcaption></figure>
+<div class="txt">
+<h4>構造をつかむ</h4>
+<ol class="pt">
+<li>ばらばらの核子より原子核の方が<b>質量が小さい</b>（質量欠損 $\Delta m$）</li><li>質量の減少分がエネルギーになる：$E=\Delta mc^2$</li><li>反応の前後で<b>質量の合計</b>を比べ、減った分が放出エネルギー</li><li>$1\ \mathrm u$ の質量 ↔ $931\ \mathrm{MeV}$ を使うと速い</li>
+</ol>
+<h4>立てる式</h4>
+<div class="eq">$$E=\Delta m\,c^2\qquad 1\ \mathrm u\ \leftrightarrow\ 931\ \mathrm{MeV}$$</div>
+<p class="trap">反応の前後で保存するのは<b>質量数と電荷（原子番号）の合計</b>。質量そのものは保存しない。</p>
+</div></div>
+<div class="ex"><h4>例題</h4><p>$^2_1\mathrm H+{}^3_1\mathrm H\to{}^4_2\mathrm{He}+{}^1_0\mathrm n$ の反応で、質量の合計が $0.0188\ \mathrm u$ 減った。放出されるエネルギーは何 MeV か。（$1\ \mathrm u$ は $931\ \mathrm{MeV}$ に相当）</p>
+<details><summary>解答を見る</summary><p>$E=0.0188\times931\fallingdotseq\mathbf{17.5\ MeV}$</p><p>質量数 $2+3=4+1$、原子番号 $1+1=2+0$ と保存していることも確認できる</p></details></div>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p>数値は有効数字2〜3桁で丸めています。符号の取り方（熱力学第一法則の $W$、ドップラー効果の速度の向きなど）は教科書によって違うことがあるので、自分の教科書の定義に合わせてください。</p>
+</div></footer>
+
+<script>
+{
+  const map=document.getElementById('map');
+  const sits=[...document.querySelectorAll('.sit')];
+  const fname={mech:'力学',heat:'熱',wave:'波',elec:'電磁気',atom:'原子'};
+  sits.forEach(s=>{
+    const a=document.createElement('a');a.className='tile';a.href='#'+s.id;a.dataset.f=s.dataset.f;
+    const tp=document.createElement('div');tp.className='tp';
+    const sv=s.querySelector('svg.d').cloneNode(true);sv.removeAttribute('aria-label');sv.setAttribute('role','presentation');sv.setAttribute('aria-hidden','true');
+    sv.querySelectorAll('clipPath[id]').forEach(e=>{const o=e.id;e.id=o+'-t';sv.querySelectorAll('[clip-path]').forEach(c=>{if(c.getAttribute('clip-path')==='url(#'+o+')')c.setAttribute('clip-path','url(#'+o+'-t)')})});
+    tp.appendChild(sv);
+    const tt=document.createElement('div');tt.className='tt';
+    const no=document.createElement('span');no.className='no';no.textContent=s.querySelector('.n').textContent+'　'+fname[s.dataset.f];
+    if(s.querySelector('.deep')){const d=document.createElement('span');d.className='dp';d.textContent='＋もう一歩';no.appendChild(d)}const b=document.createElement('b');b.textContent=s.querySelector('h3').textContent;
+    const sm=document.createElement('small');sm.textContent=s.querySelector('.cue').textContent;
+    tt.append(no,b,sm);a.append(tp,tt);map.appendChild(a);
+  });
+  const btns=[...document.querySelectorAll('.chips button')];
+  const setF=f=>{
+    btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+    document.querySelectorAll('.tile,.sit,.fh,.grp').forEach(e=>e.classList.toggle('hide',f!=='all'&&e.dataset.f!==f));
+    try{localStorage.setItem('phys-sit-f',f)}catch(e){}
+  };
+  btns.forEach(b=>b.addEventListener('click',()=>setF(b.dataset.f)));
+  try{const f=localStorage.getItem('phys-sit-f');if(f&&btns.some(b=>b.dataset.f===f))setF(f)}catch(e){}
+  const showHash=()=>{const t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('hide'))setF('all')};
+  window.addEventListener('hashchange',showHash);showHash();
+}
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</body>
+</html>
